@@ -6,12 +6,14 @@ import { useState } from 'react';
 import { AudioStudioModal } from './components/AudioStudioModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PWAInstallButton } from './components/PWAInstallButton';
+import { VideoPromoModal } from './components/VideoPromoModal';
 import { shouldShowPreviewTools } from './preview_mode';
 import { downloadStandaloneGameHtml, injectSavedCustomizations } from './utils/standaloneDownload';
 
 export default function App() {
   const [status, setStatus] = useState<string>('');
   const [studioOpen, setStudioOpen] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
   const [gameVersion, setGameVersion] = useState(0);
   const showPreviewBar = shouldShowPreviewTools(
     import.meta.env.DEV,
@@ -137,6 +139,14 @@ export default function App() {
             >
               📄 Prompt PDF
             </button>
+            <button
+              type="button"
+              onClick={() => setVideoOpen(true)}
+              title="Guarda e scarica il video promozionale per i social (MP4 HD)"
+              className="inline-flex h-6 shrink-0 cursor-pointer items-center gap-1 rounded-md border border-emerald-400/70 bg-gradient-to-b from-emerald-600 to-emerald-700 px-2 text-[11px] leading-none font-bold whitespace-nowrap text-white shadow-md transition hover:from-emerald-500 hover:to-emerald-600 active:scale-95 sm:px-2.5 sm:text-xs"
+            >
+              🎬 Video Social
+            </button>
             <PWAInstallButton variant="header" />
           </div>
         </header>
@@ -154,11 +164,17 @@ export default function App() {
         />
       </main>
       {showPreviewBar && (
-        <AudioStudioModal
-          open={studioOpen}
-          onClose={() => setStudioOpen(false)}
-          onCommitted={() => setGameVersion(v => v + 1)}
-        />
+        <>
+          <AudioStudioModal
+            open={studioOpen}
+            onClose={() => setStudioOpen(false)}
+            onCommitted={() => setGameVersion(v => v + 1)}
+          />
+          <VideoPromoModal
+            open={videoOpen}
+            onClose={() => setVideoOpen(false)}
+          />
+        </>
       )}
     </div>
   );

@@ -170,40 +170,10 @@
       "dur": 2.6,
       "ts": 1796294505311
     },
-    "samira_no_vowels": {
-      "data": "/assets/aistudio/voices/samira_no_vowels.wav",
-      "dur": 4.9,
-      "ts": 1796404198284
-    },
     "samira_minus_3s": {
       "data": "/assets/aistudio/voices/samira_minus_3s.wav",
       "dur": 2.7,
       "ts": 1796294530306
-    },
-    "samira_your_turn": {
-      "data": "/assets/aistudio/voices/samira_your_turn.wav",
-      "dur": 2.2,
-      "ts": 1796404276358
-    },
-    "samira_great_call": {
-      "data": "/assets/aistudio/voices/samira_great_call.wav",
-      "dur": 2.5,
-      "ts": 1796404276358
-    },
-    "samira_no_letter": {
-      "data": "/assets/aistudio/voices/samira_no_letter.wav",
-      "dur": 2.5,
-      "ts": 1796404276359
-    },
-    "samira_time_low": {
-      "data": "/assets/aistudio/voices/samira_time_low.wav",
-      "dur": 2.7,
-      "ts": 1796404200807
-    },
-    "samira_compliments": {
-      "data": "/assets/aistudio/voices/samira_compliments.wav",
-      "dur": 2.7,
-      "ts": 1796404200808
     },
     "crowd_applause_win": {
       "data": "/assets/aistudio/voices/crowd_applause_win.wav",
@@ -219,6 +189,36 @@
       "data": "/assets/aistudio/voices/crowd_ooh.wav",
       "dur": 2.2,
       "ts": 1796329724000
+    },
+    "samira_no_vowels": {
+      "data": "/assets/aistudio/voices/samira_no_vowels.wav",
+      "dur": 5,
+      "ts": 1796482099425
+    },
+    "samira_your_turn": {
+      "data": "/assets/aistudio/voices/samira_your_turn.wav",
+      "dur": 2.2,
+      "ts": 1796482101166
+    },
+    "samira_great_call": {
+      "data": "/assets/aistudio/voices/samira_great_call.wav",
+      "dur": 2.4,
+      "ts": 1796482102909
+    },
+    "samira_no_letter": {
+      "data": "/assets/aistudio/voices/samira_no_letter.wav",
+      "dur": 2.3,
+      "ts": 1796482104596
+    },
+    "samira_time_low": {
+      "data": "/assets/aistudio/voices/samira_time_low.wav",
+      "dur": 3,
+      "ts": 1796482106168
+    },
+    "samira_compliments": {
+      "data": "/assets/aistudio/voices/samira_compliments.wav",
+      "dur": 3,
+      "ts": 1796482202080
     }
   },
   "texts": {}

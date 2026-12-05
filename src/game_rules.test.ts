@@ -3724,9 +3724,15 @@ test('Audio backup ZIP exports all server and browser clips cleanly and restores
   assert.equal(matchCueIdFromFileName('unknown_random.wav', allowedIds), null);
 });
 
-test('Promo landing page and video are removed while WhatsApp OpenGraph share metadata remains valid on index.html', () => {
+test('Social promo MP4 video, preview-only modal, and WhatsApp OpenGraph share metadata are valid', () => {
   assert.equal(fs.existsSync('src/components/PromoLandingPage.tsx'), false);
-  assert.equal(fs.existsSync('public/assets/aistudio/gira-la-ruota-promo.mp4'), false);
+  assert.equal(fs.existsSync('src/components/VideoPromoModal.tsx'), true);
+
+  const mp4Path = 'public/assets/aistudio/Gira_la_ruota_Social_Promo.mp4';
+  assert.equal(fs.existsSync(mp4Path), true, 'Missing social promo MP4 video');
+  const mp4Buf = fs.readFileSync(mp4Path);
+  assert.ok(mp4Buf.byteLength > 1_000_000, `Social promo MP4 unexpectedly small: ${mp4Buf.byteLength}`);
+  assert.equal(mp4Buf.subarray(4, 8).toString('ascii'), 'ftyp', 'Social promo video must have valid MP4 ftyp header');
 
   const ogPath = 'public/assets/aistudio/promo_og_card.jpg';
   assert.equal(fs.existsSync(ogPath), true, 'Missing OpenGraph preview image');
@@ -3734,6 +3740,9 @@ test('Promo landing page and video are removed while WhatsApp OpenGraph share me
   assert.ok(buf.byteLength > 20_000);
   assert.equal(buf[0], 0xff);
   assert.equal(buf[1], 0xd8);
+
+  const appSrc = fs.readFileSync('src/App.tsx', 'utf8');
+  assert.ok(appSrc.includes('VideoPromoModal') && appSrc.includes('showPreviewBar'));
 
   const idx = fs.readFileSync('index.html', 'utf8');
   assert.ok(idx.includes('property="og:image" content="/assets/aistudio/promo_og_card.jpg"'), 'index.html must expose og:image for WhatsApp share cards');
