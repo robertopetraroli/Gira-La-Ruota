@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": [],
+    "skipLibCheck": true,
+    "moduleDetection": "auto",
+    "isolatedModules": false,
+    "noImplicitAny": true,
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true
+  },
+  "include": [
+    "src/game/types.d.ts",
+    "src/game/modules/*.ts"
+  ]
+}

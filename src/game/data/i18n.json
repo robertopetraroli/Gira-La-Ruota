@@ -1,0 +1,1546 @@
+{
+  "THEME": {
+    "it": [
+      "DAI PATRIARCHI A GIOSUÈ",
+      "GIUDICI E REGNO DI DAVIDE",
+      "RE, PROFETI ED ESILIO",
+      "TEMPI DI GESÙ E DEI CRISTIANI"
+    ],
+    "en": [
+      "FROM THE PATRIARCHS TO JOSHUA",
+      "JUDGES AND DAVID’S KINGDOM",
+      "KINGS, PROPHETS AND EXILE",
+      "TIMES OF JESUS AND THE CHRISTIANS"
+    ]
+  },
+  "ENP": [
+    [
+      "Nessun argomento selezionato: toccane almeno uno oppure premi TUTTI.",
+      "No topics selected: tap at least one or press ALL."
+    ],
+    [
+      "✏️ Modifica",
+      "✏️ Edit"
+    ],
+    [
+      "✓ Fine",
+      "✓ Done"
+    ],
+    [
+      "Scegli argomenti e avvia partita",
+      "Choose topics & start game"
+    ],
+    [
+      " punti alla Ruota delle Meraviglie, per un montepremi totale di ",
+      " points on the Wheel of Wonders, for a total prize of "
+    ],
+    [
+      " punti alla Ruota delle Meraviglie + ",
+      " points on the Wheel of Wonders + "
+    ],
+    [
+      " delle manche precedenti = montepremi totale ",
+      " from previous rounds = total prize "
+    ],
+    [
+      " conclude con un montepremi totale di ",
+      " finishes with a total prize of "
+    ],
+    [
+      " ha il tabellone tutto per sé: chiama una lettera per volta (+500 a consonante, vocali gratis) o risolvi. Se sbagli perdi tutto!",
+      " gets the board all to themselves: call one letter at a time (+500 per consonant, free vowels) or solve. One miss loses all!"
+    ],
+    [
+      " Consonanti finite: chiama una vocale o risolvi!",
+      " No consonants left: call a vowel or solve!"
+    ],
+    [
+      " Chiama un’altra lettera o risolvi!",
+      " Call another letter or solve!"
+    ],
+    [
+      " perde tutto il montepremi!",
+      " loses their entire prize pot!"
+    ],
+    [
+      " (vocale gratis: 0 punti).",
+      " (free vowel: 0 points)."
+    ],
+    [
+      "ROUND EXPRESS · ",
+      "EXPRESS ROUND · "
+    ],
+    [
+      "Round Express",
+      "Express Round"
+    ],
+    [
+      "Vuoi ripristinare fonti e argomenti predefiniti? Le modifiche personalizzate andranno perse.",
+      "Restore default sources and topics? Your custom changes will be lost."
+    ],
+    [
+      " Parità in testa: si va allo spareggio!",
+      " Tied for the lead: tiebreaker ahead!"
+    ],
+    [
+      " vince lo spareggio e incassa ",
+      " wins the tiebreaker and collects "
+    ],
+    [
+      "Le lettere compaiono una alla volta ogni 2 secondi: premi «Do la soluzione» o il tuo nome quando sai la risposta! ",
+      "Letters appear one at a time every 2 seconds: press “Give the solution” or your name when you know the answer! "
+    ],
+    [
+      " Si va a un altro tabellone di spareggio!",
+      " On to another tiebreaker board!"
+    ],
+    [
+      "Chi vince guadagna 1.000 punti. ",
+      "Winner earns 1,000 points. "
+    ],
+    [
+      "Spareggio tra ",
+      "Tiebreaker between "
+    ],
+    [
+      "SPAREGGIO · ",
+      "TIEBREAKER · "
+    ],
+    [
+      "SPAREGGIO!",
+      "TIEBREAKER!"
+    ],
+    [
+      "Peccato, non è stata la scelta migliore. Ma ti aspettiamo alla prossima puntata per riprovarci! Non ti demoralizzare e goditi la cifra che hai vinto nel corso della partita!",
+      "What a pity, it wasn’t the best choice. We look forward to seeing you on the next episode to try again! Don’t get discouraged and enjoy what you won during the match!"
+    ],
+    [
+      "Grazie a tutti per aver seguito il programma, vi aspettiamo alla prossima partita!",
+      "Thank you all for watching the show, see you at the next match!"
+    ],
+    [
+      "Vediamo se migliora la situazione, quanto ci sarà?",
+      "Let’s see if things improve, how much will it be?"
+    ],
+    [
+      "Bravissimo/a, hai fatto benissimo. Complimenti! Hai vinto ",
+      "Fantastic, you did amazingly well. Congratulations! You won "
+    ],
+    [
+      "Peccato, hai trovato una cifra più bassa! Qui ci sono ",
+      "What a pity, you found a lower amount! Here are "
+    ],
+    [
+      "Vuoi cambiare busta o tenere questo premio?",
+      "Want to swap envelopes or keep this prize?"
+    ],
+    [
+      "Non ci sono altre buste tra cui scegliere.",
+      "There are no other envelopes to choose from."
+    ],
+    [
+      "Bravo/a, hai fatto bene! Hai trovato ",
+      "Well done, good call! You found "
+    ],
+    [
+      ". Scegli una delle buste sbloccate",
+      ". Choose one of the unlocked envelopes"
+    ],
+    [
+      "; potrai cambiarla con un’altra.",
+      "; you can swap it for another."
+    ],
+    [
+      " Che vuoi fare, vuoi cambiare?",
+      " What do you want to do, swap?"
+    ],
+    [
+      "Avrà fatto bene a cambiare?",
+      "Did they do the right thing by swapping?"
+    ],
+    [
+      "Vediamo cosa ha trovato!",
+      "Let’s see what they found!"
+    ],
+    [
+      "Vediamo cosa troverà!",
+      "Let’s see what they find!"
+    ],
+    [
+      "✅ TIENI LA BUSTA ",
+      "✅ KEEP ENVELOPE "
+    ],
+    [
+      "Scegli una busta!",
+      "Pick an envelope!"
+    ],
+    [
+      "Tabellone 3: chiama le lettere una alla volta (una sola vocale). Ogni lettera sbagliata toglie 3 secondi. Un solo tentativo: premi «Do la soluzione» quando vuoi.",
+      "Board 3: call letters one at a time (only one vowel). Each wrong letter costs 3 seconds. One attempt only: press “Give the solution” whenever you like."
+    ],
+    [
+      "Tabellone 2: la CPU scopre la prima e l’ultima lettera di ogni parola. Un solo tentativo: premi «Do la soluzione» prima che scada il tempo.",
+      "Board 2: the CPU reveals the first and last letter of every word. One attempt only: press “Give the solution” before time runs out."
+    ],
+    [
+      "Round veloce! Le lettere compaiono una alla volta, una ogni 2 secondi. Tocca il tuo nome per risolvere: prima indovini, più punti vinci. ",
+      "Speed round! Letters appear one at a time, one every 2 seconds. Tap your name to solve: the sooner you guess, the more points you win. "
+    ],
+    [
+      "Premio +2.000 se indovini tutte e 3 le frasi! ",
+      "Bonus +2,000 if you solve all 3 phrases! "
+    ],
+    [
+      "Tabellone 1: la CPU scopre R, S, T ed E. Scegli 3 consonanti e 1 vocale: il tempo non scorre finché non le hai scelte. Un solo tentativo.",
+      "Board 1: the CPU reveals R, S, T and E. Pick 3 consonants and 1 vowel: the clock does not run until you have chosen them. One attempt only."
+    ],
+    [
+      " punti): tre tabelloni in 2 minuti. Un solo tentativo per tabellone; ogni tabellone indovinato sblocca il premio corrispondente.",
+      " points): three boards in 2 minutes. One attempt per board; each board you solve unlocks the matching prize."
+    ],
+    [
+      "Consonanti esaurite sul tabellone: la ruota è disattivata! Compra una vocale o dai la soluzione.",
+      "No consonants left on the board: the wheel is disabled! Buy a vowel or give the solution."
+    ],
+    [
+      "Nessuno ha indovinato: nessuno si aggiudica il premio della manche. La frase era: ",
+      "Nobody guessed it: nobody wins the round’s prize. The phrase was: "
+    ],
+    [
+      "Gioca la partita completa o collauda un solo round: a fine round si torna qui.",
+      "Play the full game or test a single round: you come back here after each round."
+    ],
+    [
+      " frasi disponibili. Se i quesiti non bastano, completo con altri argomenti.",
+      " phrases available. If there aren’t enough, I’ll add other topics."
+    ],
+    [
+      "Nessuno ha indovinato: tabellone annullato, nessun punto. La frase era: ",
+      "Nobody guessed it: board cancelled, no points. The phrase was: "
+    ],
+    [
+      "Sul tabellone non ci sono più consonanti! Ruota disattivata. Tocca a ",
+      "No consonants left on the board! Wheel disabled. Up next: "
+    ],
+    [
+      "Pochi quesiti per gli argomenti scelti: completo con altri argomenti.",
+      "Few questions for the chosen topics: adding others."
+    ],
+    [
+      "vocali esaurite o crediti insufficienti. Dai la soluzione o passa.",
+      "no vowels or credits left. Give the solution or pass."
+    ],
+    [
+      "Siti non raggiungibili/CORS o nessuna frase adatta trovata.",
+      "Sites unreachable/CORS or no suitable phrases found."
+    ],
+    [
+      "Sei sicuro di voler azzerare la classifica generale?",
+      "Are you sure you want to reset the overall ranking?"
+    ],
+    [
+      "Tutti i giocatori hanno esaurito il loro tentativo di soluzione!",
+      "All players have used up their solution attempt!"
+    ],
+    [
+      "Se il gioco ti piace e vuoi sostenere sviluppo e aggiornamenti (senza pubblicità né costi), puoi fare una donazione libera:",
+      "If you enjoy the game and want to support development and updates (ad-free and free to play), you can make a voluntary donation:"
+    ],
+    [
+      "Nessun metodo configurato. Usa «⚙ Configura metodi» qui sotto per aggiungere PayPal, Ko-fi, Satispay, IBAN o altri recapiti.",
+      "No methods configured yet. Use “⚙ Configure methods” below to add PayPal, Ko-fi, Satispay, IBAN, or other details."
+    ],
+    [
+      "I metodi salvati restano nel dispositivo e vengono inclusi quando scarichi l'HTML.",
+      "Saved methods stay on this device and are included when you download the HTML."
+    ],
+    [
+      "Link non consentito: usa https:// oppure un recapito testuale.",
+      "Link not allowed: use https:// or a text detail."
+    ],
+    [
+      "Link https://... oppure IBAN / @tag / email",
+      "Link https://... or IBAN / @tag / email"
+    ],
+    [
+      "Inserisci prima un link o recapito valido.",
+      "Please enter a valid link or detail first."
+    ],
+    [
+      "Nota o intestatario (opzionale)",
+      "Note or account holder (optional)"
+    ],
+    [
+      "➕ Aggiungi metodo di donazione",
+      "➕ Add donation method"
+    ],
+    [
+      "Nome metodo (es. PayPal)",
+      "Method name (e.g. PayPal)"
+    ],
+    [
+      "✅ Copiato negli appunti!",
+      "✅ Copied to clipboard!"
+    ],
+    [
+      "Iscriviti per rimanere aggiornato sugli sviluppi su:",
+      "Subscribe to stay updated on developments at:"
+    ],
+    [
+      "Vorrei iscrivermi agli aggiornamenti.",
+      "I would like to subscribe to updates."
+    ],
+    [
+      "Iscrizione aggiornamenti",
+      "Updates subscription"
+    ],
+    [
+      "✅ Invio pronto verso ",
+      "✅ Ready to email "
+    ],
+    [
+      "Email non valida.",
+      "Invalid email."
+    ],
+    [
+      "La tua email",
+      "Your email"
+    ],
+    [
+      "Apri email ↗",
+      "Open mail ↗"
+    ],
+    [
+      "✅ Salvata: ",
+      "✅ Saved: "
+    ],
+    [
+      "✉️ Invia email",
+      "✉️ Send email"
+    ],
+    [
+      "nessuna frase ripetuta da sostituire (",
+      "no repeated phrases to replace ("
+    ],
+    [
+      "ciclo frasi rinnovato (",
+      "phrase cycle refreshed ("
+    ],
+    [
+      " usate più volte sostituite",
+      " repeated replaced"
+    ],
+    [
+      " frasi ripetute sostituite",
+      " repeated phrases replaced"
+    ],
+    [
+      " frase ripetuta sostituita",
+      " repeated phrase replaced"
+    ],
+    [
+      "⏳ Aggiornamento frasi: ",
+      "⏳ Refreshing phrases: "
+    ],
+    [
+      "⏳ Aggiornamento frasi…",
+      "⏳ Refreshing phrases…"
+    ],
+    [
+      " frasi dalle fonti",
+      " phrases from sources"
+    ],
+    [
+      " pronte).",
+      " ready)."
+    ],
+    [
+      "(classifica non salvabile su questo dispositivo)",
+      "(ranking cannot be saved on this device)"
+    ],
+    [
+      "↺ Fonti e argomenti iniziali ripristinati.",
+      "↺ Default sources and topics restored."
+    ],
+    [
+      "compra una vocale o passa (tentativo di soluzione già usato).",
+      "buy a vowel or pass (solution attempt already used)."
+    ],
+    [
+      "Il jolly di questa partita è già stato assegnato. Gira ancora.",
+      "This game’s joker has already been awarded. Spin again."
+    ],
+    [
+      "Il tempo parte ora! Premi «Do la soluzione» prima che scada.",
+      "The clock starts now! Press “Give the solution” before time runs out."
+    ],
+    [
+      "Vocali finite o crediti esauriti. Dai la soluzione o passa.",
+      "No vowels or credits left. Give the solution or pass."
+    ],
+    [
+      "Nessun giocatore può dare la soluzione o comprare vocali.",
+      "No player can give the solution or buy vowels."
+    ],
+    [
+      "Scrivi la frase o detta con il microfono della tastiera.",
+      "Write the phrase or dictate it with your keyboard microphone."
+    ],
+    [
+      "La conduttrice gira la ruota (5.000 o cifra + 1.000).",
+      "The host spins the wheel (5,000 or amount + 1,000)."
+    ],
+    [
+      "È uscito 5.000! Ogni consonante vale 5.000 punti.",
+      "It landed on 5,000! Every consonant is worth 5,000 points."
+    ],
+    [
+      " 5 secondi per premere «DO LA SOLUZIONE»!",
+      " 5 seconds to press “GIVE THE SOLUTION”!"
+    ],
+    [
+      ": la conduttrice gira di nuovo la ruota!",
+      ": the host spins the wheel again!"
+    ],
+    [
+      " (+1.000): ogni consonante vale ",
+      " (+1,000): every consonant is worth "
+    ],
+    [
+      ": chiama una lettera.",
+      ": pick a letter."
+    ],
+    [
+      " (vocale: 0 punti)",
+      " (vowel: 0 points)"
+    ],
+    [
+      "Ultimo round!",
+      "Final Spin!"
+    ],
+    [
+      "ULTIMO ROUND",
+      "FINAL SPIN"
+    ],
+    [
+      "Ultimo round",
+      "Final spin"
+    ],
+    [
+      "È uscito ",
+      "It landed on "
+    ],
+    [
+      "Jolly usato: i tuoi punti restano intatti. Gira ancora.",
+      "Joker used: your points are safe. Spin again."
+    ],
+    [
+      " sbaglia: tutti i tentativi di soluzione sono esauriti!",
+      " gets it wrong: all solution attempts are exhausted!"
+    ],
+    [
+      "Vocali finite. Tentativo di soluzione già usato. Passa.",
+      "No vowels left. Solution attempt already used. Pass."
+    ],
+    [
+      " prova a risolvere e sbaglia: è fuori da questa frase.",
+      " tries to solve and gets it wrong: out for this phrase."
+    ],
+    [
+      ", hai il jolly! Vuoi usarlo per mantenere il turno?",
+      ", you have the joker! Use it to keep your turn?"
+    ],
+    [
+      "Hai già usato il tuo tentativo per questo tabellone",
+      "You have already used your attempt for this board"
+    ],
+    [
+      "Tutti i giocatori hanno esaurito mosse e tentativi.",
+      "All players have run out of moves and attempts."
+    ],
+    [
+      "Tempo scaduto! Non si può più dare la soluzione.",
+      "Time’s up! You can no longer give the solution."
+    ],
+    [
+      "Scrivi o detta la risposta prima di confermare.",
+      "Type or dictate the answer before confirming."
+    ],
+    [
+      "Tempo scaduto! Ecco la soluzione del tabellone.",
+      "Time’s up! Here is the board’s solution."
+    ],
+    [
+      "Tempo scaduto!",
+      "Time’s up!"
+    ],
+    [
+      "Scrivi o detta con il microfono della tastiera",
+      "Type or dictate with your keyboard microphone"
+    ],
+    [
+      "Stai tornando al menù principale, sei sicuro?",
+      "You are returning to the main menu, are you sure?"
+    ],
+    [
+      "Jolly usato: mantieni il turno! Gira ancora.",
+      "Joker used: keep your turn! Spin again."
+    ],
+    [
+      "Il tempo parte dopo la scelta delle lettere.",
+      "The clock starts after you choose the letters."
+    ],
+    [
+      "Servono 250 crediti per comprare una vocale",
+      "You need 250 credits to buy a vowel"
+    ],
+    [
+      "Nessun tabellone indovinato: nessun premio.",
+      "No board solved: no prize."
+    ],
+    [
+      " Compra un’altra vocale o dai la soluzione.",
+      " Buy another vowel or give the solution."
+    ],
+    [
+      " sbaglia! Tentativo di soluzione esaurito.",
+      " gets it wrong! Solution attempt used."
+    ],
+    [
+      "Fonti: indicate a fine di ogni tabellone.",
+      "Sources: shown after each board."
+    ],
+    [
+      " punti per ogni consonante. Scegline una.",
+      " points per consonant. Pick one."
+    ],
+    [
+      "Usanze e Origini (Religiose e Culturali)",
+      "Customs and origins (religious and cultural)"
+    ],
+    [
+      "Lingua Italiana, Proverbi ed Etimologia",
+      "Italian language, proverbs and etymology"
+    ],
+    [
+      ": compra una vocale o dai la soluzione.",
+      ": buy a vowel or give the solution."
+    ],
+    [
+      "compra una vocale o dai la soluzione.",
+      "buy a vowel or give the solution."
+    ],
+    [
+      "Nessuna vocale rimasta sul tabellone",
+      "No vowels left on the board"
+    ],
+    [
+      "Tocca 🎤 sulla tastiera per dettare.",
+      "Tap 🎤 on your keyboard to dictate."
+    ],
+    [
+      "Soluzione sbagliata: premio 3 perso.",
+      "Wrong solution: prize 3 lost."
+    ],
+    [
+      "Impossibile copiare automaticamente.",
+      "Could not copy automatically."
+    ],
+    [
+      "Nome nuovo argomento (es. Storia)",
+      "New topic name (e.g. History)"
+    ],
+    [
+      "⚙ Argomenti, caselle & più fonti",
+      "⚙ Topics, squares & multiple sources"
+    ],
+    [
+      "⚙ Fonti & Quesiti (Live / JSON)",
+      "⚙ Sources & Questions (Live / JSON)"
+    ],
+    [
+      "⭐ Salva tra i predefiniti",
+      "⭐ Save as default"
+    ],
+    [
+      "Sostituisci frasi iniziali",
+      "Replace built-in phrases"
+    ],
+    [
+      "➕ Aggiungi nuovo argomento",
+      "➕ Add new topic"
+    ],
+    [
+      "Nessun URL valido inserito.",
+      "No valid URL entered."
+    ],
+    [
+      "Come si chiamano i giocatori reali?",
+      "What are the real players called?"
+    ],
+    [
+      ", hai il jolly! Vuoi usarlo contro ",
+      ", you have the joker! Use it against "
+    ],
+    [
+      "nessuna mossa disponibile. Passa.",
+      "no moves left. Pass."
+    ],
+    [
+      "Classifica copiata negli appunti!",
+      "Ranking copied to clipboard!"
+    ],
+    [
+      "Consonanti finite sul tabellone!",
+      "No consonants left on the board!"
+    ],
+    [
+      "Nessun punteggio da condividere.",
+      "No scores to share yet."
+    ],
+    [
+      "Livello di difficoltà della CPU",
+      "CPU difficulty level"
+    ],
+    [
+      "VERSO LA RUOTA DELLE MERAVIGLIE",
+      "ON TO THE WHEEL OF WONDERS"
+    ],
+    [
+      "Ruota delle Meraviglie (finale)",
+      "Wheel of Wonders (final)"
+    ],
+    [
+      "FINALE · RUOTA DELLE MERAVIGLIE",
+      "FINAL · WHEEL OF WONDERS"
+    ],
+    [
+      "Jolly usato: mantieni il turno!",
+      "Joker used: keep your turn!"
+    ],
+    [
+      "Compra un’altra vocale o passa.",
+      "Buy another vowel or pass."
+    ],
+    [
+      " sceglie di non usare il jolly…",
+      " chooses not to use the joker…"
+    ],
+    [
+      "Cinema, Serie TV e Spettacolo",
+      "Cinema, TV series and entertainment"
+    ],
+    [
+      "Scegli una vocale. Costa 250.",
+      "Pick a vowel. It costs 250."
+    ],
+    [
+      "Avrà fatto bene ad accettare?",
+      "Did they do the right thing by accepting?"
+    ],
+    [
+      "Ora scopro le lettere scelte…",
+      "Now revealing the chosen letters…"
+    ],
+    [
+      "Geografia e Record del Mondo",
+      "Geography and world records"
+    ],
+    [
+      "Nessun punteggio registrato.",
+      "No scores recorded yet."
+    ],
+    [
+      "Soluzione sbagliata: premio ",
+      "Wrong solution: prize "
+    ],
+    [
+      "Tocca ancora per confermare",
+      "Tap again to confirm"
+    ],
+    [
+      "Ha fatto bene ad accettare!",
+      "They did well to accept!"
+    ],
+    [
+      "Tabellone completo! Premio ",
+      "Board complete! Prize "
+    ],
+    [
+      "Benvenuti a Gira la ruota!",
+      "Welcome to Spin the Wheel!"
+    ],
+    [
+      " prenota! Scrivi la frase.",
+      " buzzes in! Write the phrase."
+    ],
+    [
+      ": è fuori da questa frase.",
+      ": out for this phrase."
+    ],
+    [
+      " lettere ancora nascoste).",
+      " letters still hidden)."
+    ],
+    [
+      "Tabellone saltato: premio ",
+      "Board skipped: prize "
+    ],
+    [
+      "compra una vocale o passa.",
+      "buy a vowel or pass."
+    ],
+    [
+      "Notizie e Fatti dal Mondo",
+      "World news and facts"
+    ],
+    [
+      "dai la soluzione o passa.",
+      "give the solution or pass."
+    ],
+    [
+      " Ora scrivi la soluzione.",
+      " Now write the solution."
+    ],
+    [
+      "Ruota delle Meraviglie! ",
+      "Wheel of Wonders! "
+    ],
+    [
+      "Classifica della partita",
+      "Game ranking"
+    ],
+    [
+      "Vediamo cosa lascia qua…",
+      "Let’s see what they’re leaving behind…"
+    ],
+    [
+      "Che peccato: nel premio ",
+      "What a pity: prize "
+    ],
+    [
+      "Importazione completata!",
+      "Import completed!"
+    ],
+    [
+      "Scegli gli argomenti e avvia la partita completa.",
+      "Choose the topics and start the full game."
+    ],
+    [
+      "Collauda un solo round:",
+      "Test a single round:"
+    ],
+    [
+      " Vocale disponibile: 1.",
+      " Vowel available: 1."
+    ],
+    [
+      "📋 Condividi classifica",
+      "📋 Share ranking"
+    ],
+    [
+      "🏆 Classifica generale",
+      "🏆 Overall ranking"
+    ],
+    [
+      "Round veloce (3 frasi)",
+      "Speed round (3 phrases)"
+    ],
+    [
+      "Salvataggio esportato!",
+      "Save exported!"
+    ],
+    [
+      "Scegli gli argomenti:",
+      "Choose the topics:"
+    ],
+    [
+      " tabelloni indovinati",
+      " boards solved"
+    ],
+    [
+      " tabellone indovinato",
+      " board solved"
+    ],
+    [
+      "Classifica condivisa!",
+      "Ranking shared!"
+    ],
+    [
+      " indovina e incassa ",
+      " guesses it and collects "
+    ],
+    [
+      "Ritorno al menu tra ",
+      "Back to the menu in "
+    ],
+    [
+      "🗑 Azzera classifica",
+      "🗑 Reset ranking"
+    ],
+    [
+      "🎡 Partita completa",
+      "🎡 Full game"
+    ],
+    [
+      "Classifica generale",
+      "Overall ranking"
+    ],
+    [
+      " prova a risolvere…",
+      " tries to solve…"
+    ],
+    [
+      " chiama la lettera ",
+      " calls the letter "
+    ],
+    [
+      " compra una vocale…",
+      " buys a vowel…"
+    ],
+    [
+      " sceglie il premio ",
+      " picks prize "
+    ],
+    [
+      "Cibo e Gastronomia",
+      "Food and gastronomy"
+    ],
+    [
+      "Azzera classifica",
+      "Reset ranking"
+    ],
+    [
+      "La tua risposta: ",
+      "Your answer: "
+    ],
+    [
+      " dà la soluzione…",
+      " gives the solution…"
+    ],
+    [
+      " tiene il premio ",
+      " keeps prize "
+    ],
+    [
+      " dal tabellone + ",
+      " from the board + "
+    ],
+    [
+      "Lettera assente.",
+      "Letter not on the board."
+    ],
+    [
+      " (non sbloccato)",
+      " (locked)"
+    ],
+    [
+      "File non valido.",
+      "Invalid file."
+    ],
+    [
+      "giocatori reali",
+      "real players"
+    ],
+    [
+      "Menu principale",
+      "Main menu"
+    ],
+    [
+      "TENTATIVO USATO",
+      "ATTEMPT USED"
+    ],
+    [
+      "🃏 USA IL JOLLY",
+      "🃏 USE THE JOKER"
+    ],
+    [
+      "Esatto! Premio ",
+      "Correct! Prize "
+    ],
+    [
+      "Round concluso!",
+      "Round finished!"
+    ],
+    [
+      "DO LA SOLUZIONE",
+      "GIVE THE SOLUTION"
+    ],
+    [
+      " gira la ruota…",
+      " spins the wheel…"
+    ],
+    [
+      " cambia premio…",
+      " swaps prize…"
+    ],
+    [
+      "PROSSIMA FRASE",
+      "NEXT PHRASE"
+    ],
+    [
+      " porta a casa ",
+      " takes home "
+    ],
+    [
+      " ha risposto: ",
+      " answered: "
+    ],
+    [
+      " · tempo fermo",
+      " · clock stopped"
+    ],
+    [
+      " consonanti e ",
+      " consonants and "
+    ],
+    [
+      " consonante e ",
+      " consonant and "
+    ],
+    [
+      "➕ Aggiungi argomento",
+      "➕ Add topic"
+    ],
+    [
+      "https://... (fonte)",
+      "https://... (source)"
+    ],
+    [
+      "Classifica azzerata.",
+      "Ranking reset."
+    ],
+    [
+      "✅ JSON importato!",
+      "✅ JSON imported!"
+    ],
+    [
+      "⏳ Estrazione da ",
+      "⏳ Fetching from "
+    ],
+    [
+      " frasi live da ",
+      " live phrases from "
+    ],
+    [
+      "Elimina argomento",
+      "Delete topic"
+    ],
+    [
+      "Includi argomento",
+      "Include topic"
+    ],
+    [
+      "+ Aggiungi fonte",
+      "+ Add source"
+    ],
+    [
+      " Vocale usata.",
+      " Vowel used."
+    ],
+    [
+      " usa il jolly…",
+      " uses the joker…"
+    ],
+    [
+      " bonus round + ",
+      " round bonus + "
+    ],
+    [
+      " premio 3/3, ",
+      " 3/3 sweep bonus, "
+    ],
+    [
+      " bonus round).",
+      " round bonus)."
+    ],
+    [
+      " bonus round, ",
+      " round bonus, "
+    ],
+    [
+      "Regno Animale",
+      "Animal kingdom"
+    ],
+    [
+      "Gira la ruota",
+      "Spin the Wheel"
+    ],
+    [
+      "giocatori CPU",
+      "CPU players"
+    ],
+    [
+      "GIRA LA RUOTA",
+      "SPIN THE WHEEL"
+    ],
+    [
+      "VOCALE (−250)",
+      "VOWEL (−250)"
+    ],
+    [
+      "TORNA AL MENU",
+      "BACK TO MENU"
+    ],
+    [
+      "REGNO ANIMALE",
+      "ANIMAL KINGDOM"
+    ],
+    [
+      "Regno animale",
+      "Animal kingdom"
+    ],
+    [
+      " · TABELLONE ",
+      " · BOARD "
+    ],
+    [
+      "ROUND VELOCE ",
+      "SPEED ROUND "
+    ],
+    [
+      "la Bancarotta",
+      "Bankrupt"
+    ],
+    [
+      "😎 Difficile",
+      "😎 Hard"
+    ],
+    [
+      "No, riprova!",
+      "No, try again!"
+    ],
+    [
+      " indovina! +",
+      " gets it! +"
+    ],
+    [
+      " −3 secondi.",
+      " −3 seconds."
+    ],
+    [
+      "📋 Condividi",
+      "📋 Share"
+    ],
+    [
+      "NO, ACCETTO",
+      "NO, ACCEPT"
+    ],
+    [
+      "Ti ascolto…",
+      "Listening…"
+    ],
+    [
+      " sbloccato.",
+      " unlocked."
+    ],
+    [
+      "Bancarotta!",
+      "Bankrupt!"
+    ],
+    [
+      "Soluzione: ",
+      "Solution: "
+    ],
+    [
+      "FINE ROUND",
+      "END OF ROUND"
+    ],
+    [
+      "Giocatore ",
+      "Player "
+    ],
+    [
+      "BANCAROTTA",
+      "BANKRUPT"
+    ],
+    [
+      "Jolly per ",
+      "Joker for "
+    ],
+    [
+      "🎁 Busta ",
+      "🎁 Envelope "
+    ],
+    [
+      "🔒 Busta ",
+      "🔒 Envelope "
+    ],
+    [
+      "Busta ",
+      "Envelope "
+    ],
+    [
+      "Classifica",
+      "Ranking"
+    ],
+    [
+      "Sbagliato!",
+      "Wrong!"
+    ],
+    [
+      "📤 Esporta",
+      "📤 Export"
+    ],
+    [
+      "📥 Importa",
+      "📥 Import"
+    ],
+    [
+      "🎵 Musica",
+      "🎵 Music"
+    ],
+    [
+      "🔇 Musica",
+      "🔇 Music"
+    ],
+    [
+      "😊 Facile",
+      "😊 Easy"
+    ],
+    [
+      " Riprova!",
+      " Try again!"
+    ],
+    [
+      " rinuncia",
+      " gives up"
+    ],
+    [
+      " c’erano ",
+      " held "
+    ],
+    [
+      " vittorie",
+      " wins"
+    ],
+    [
+      " vittoria",
+      " win"
+    ],
+    [
+      "▶ INIZIA",
+      "▶ START"
+    ],
+    [
+      "(da 0 a ",
+      "(from 0 to "
+    ],
+    [
+      "Indietro",
+      "Back"
+    ],
+    [
+      "🙂 Media",
+      "🙂 Medium"
+    ],
+    [
+      "Conferma",
+      "Confirm"
+    ],
+    [
+      "🎤 Detta",
+      "🎤 Dictate"
+    ],
+    [
+      "Tocca a ",
+      "Next up: "
+    ],
+    [
+      "il Passa",
+      "Pass"
+    ],
+    [
+      "Ci sono ",
+      "There are "
+    ],
+    [
+      "Nessuna frase trovata.",
+      "No phrases found."
+    ],
+    [
+      "Nessuna ",
+      "No "
+    ],
+    [
+      " sbaglia",
+      " gets it wrong"
+    ],
+    [
+      " punti (",
+      " points ("
+    ],
+    [
+      " partite",
+      " games"
+    ],
+    [
+      " partita",
+      " game"
+    ],
+    [
+      " punti. ",
+      " points. "
+    ],
+    [
+      "Scelte: ",
+      "Chosen: "
+    ],
+    [
+      " Ancora ",
+      " Still "
+    ],
+    [
+      " vocali.",
+      " vowels."
+    ],
+    [
+      " vocale.",
+      " vowel."
+    ],
+    [
+      "Record: ",
+      "Best: "
+    ],
+    [
+      "Finale: ",
+      "Final: "
+    ],
+    [
+      "Vittorie",
+      "Wins"
+    ],
+    [
+      "⏭ Salta",
+      "⏭ Skip"
+    ],
+    [
+      "🔊 Voci",
+      "🔊 Voices"
+    ],
+    [
+      "🔇 Voci",
+      "🔇 Voices"
+    ],
+    [
+      "Quanti ",
+      "How many "
+    ],
+    [
+      "RISOLVI",
+      "SOLVE"
+    ],
+    [
+      "Annulla",
+      "Cancel"
+    ],
+    [
+      "Salta ▶",
+      "Skip ▶"
+    ],
+    [
+      "Totale ",
+      "Total "
+    ],
+    [
+      "MANCHE ",
+      "ROUND "
+    ],
+    [
+      "Manche ",
+      "Round "
+    ],
+    [
+      " punti.",
+      " points."
+    ],
+    [
+      "Premio ",
+      "Prize "
+    ],
+    [
+      " punti!",
+      " points!"
+    ],
+    [
+      "Premi: ",
+      "Prizes: "
+    ],
+    [
+      "Fonte: ",
+      "Source: "
+    ],
+    [
+      " perso.",
+      " lost."
+    ],
+    [
+      " passa.",
+      " passes."
+    ],
+    [
+      " manche",
+      " rounds"
+    ],
+    [
+      "AVANTI",
+      "NEXT"
+    ],
+    [
+      "Tema: ",
+      "Topic: "
+    ],
+    [
+      "Passa!",
+      "Pass!"
+    ],
+    [
+      "Record",
+      "Best"
+    ],
+    [
+      "Finale",
+      "Final"
+    ],
+    [
+      "Tutti gli argomenti",
+      "All topics"
+    ],
+    [
+      "Tutti",
+      "All"
+    ],
+    [
+      "TUTTI",
+      "ALL"
+    ],
+    [
+      "PASSA",
+      "PASS"
+    ],
+    [
+      "JOLLY",
+      "JOKER"
+    ],
+    [
+      "PASSO",
+      "I PASS"
+    ],
+    [
+      "Nome argomento",
+      "Topic name"
+    ],
+    [
+      "Schermo intero",
+      "Fullscreen"
+    ],
+    [
+      "📤 Esporta JSON",
+      "📤 Export JSON"
+    ],
+    [
+      "📥 Importa JSON",
+      "📥 Import JSON"
+    ],
+    [
+      "Rimuovi fonte",
+      "Remove source"
+    ],
+    [
+      "✅ Argomento ",
+      "✅ Topic "
+    ],
+    [
+      "✅ Estratte ",
+      "✅ Extracted "
+    ],
+    [
+      "🗑 Ripristina",
+      "🗑 Reset"
+    ],
+    [
+      "🔄 Aggiorna",
+      "🔄 Update"
+    ],
+    [
+      " aggiunto!",
+      " added!"
+    ],
+    [
+      " fonti…",
+      " sources…"
+    ],
+    [
+      " fonte…",
+      " source…"
+    ],
+    [
+      " fonti!",
+      " sources!"
+    ],
+    [
+      " fonte!",
+      " source!"
+    ],
+    [
+      "⚙ Configura metodi",
+      "⚙ Configure methods"
+    ],
+    [
+      "☕ Sostieni il gioco",
+      "☕ Support the game"
+    ],
+    [
+      "Bonifico / IBAN",
+      "Bank transfer / IBAN"
+    ],
+    [
+      "Rimuovi metodo",
+      "Remove method"
+    ],
+    [
+      "Altro metodo",
+      "Other method"
+    ],
+    [
+      "✅ Copiato!",
+      "✅ Copied!"
+    ],
+    [
+      "➕ Aggiungi frase",
+      "➕ Add phrase"
+    ],
+    [
+      "➕ Aggiungi",
+      "➕ Add"
+    ],
+    [
+      " frasi! Se non parte il download, usa «📋 Copia JSON» o «📝 Apri testo JSON».",
+      " phrases! If download fails, use «📋 Copy JSON» or «📝 Open JSON text»."
+    ],
+    [
+      "📋 Copia JSON",
+      "📋 Copy JSON"
+    ],
+    [
+      "📋 Copia",
+      "📋 Copy"
+    ],
+    [
+      "Apri ↗",
+      "Open ↗"
+    ],
+    [
+      "Punti",
+      "Points"
+    ],
+    [
+      "Menù",
+      "Menu"
+    ],
+    [
+      "👁 Vedi / Modifica frasi",
+      "👁 View / Edit phrases"
+    ],
+    [
+      "✖ Chiudi elenco frasi",
+      "✖ Close phrase list"
+    ],
+    [
+      "📝 Apri testo JSON",
+      "📝 Open JSON text"
+    ],
+    [
+      "✅ Applica JSON",
+      "✅ Apply JSON"
+    ],
+    [
+      "💾 Salva nel gioco",
+      "💾 Save to game"
+    ],
+    [
+      " · per Publish",
+      " · for Publish"
+    ],
+    [
+      "💾 Salva",
+      "💾 Save"
+    ],
+    [
+      "Cerca frase o tema...",
+      "Search phrase or topic..."
+    ],
+    [
+      "Frase salvata!",
+      "Phrase saved!"
+    ],
+    [
+      "Frase aggiunta!",
+      "Phrase added!"
+    ],
+    [
+      "Frase rimossa!",
+      "Phrase removed!"
+    ],
+    [
+      "Testo non valido (4-52 caratteri, senza numeri, parole max 14 lettere).",
+      "Invalid text (4-52 chars, no digits, max 14 letters per word)."
+    ],
+    [
+      "✅ JSON esportato con tutte le ",
+      "✅ JSON exported with all "
+    ],
+    [
+      "✅ Tutte le frasi copiate negli appunti in JSON!",
+      "✅ All phrases copied to clipboard as JSON!"
+    ],
+    [
+      "Che peccato.",
+      "What a pity."
+    ],
+    [
+      "Jolly!",
+      "Joker!"
+    ]
+  ],
+  "LET_IT": {
+    "A": "a",
+    "B": "bi",
+    "C": "ci",
+    "D": "di",
+    "E": "e",
+    "F": "effe",
+    "G": "gi",
+    "H": "acca",
+    "I": "i",
+    "J": "i lunga",
+    "K": "cappa",
+    "L": "elle",
+    "M": "emme",
+    "N": "enne",
+    "O": "o",
+    "P": "pi",
+    "Q": "cu",
+    "R": "erre",
+    "S": "esse",
+    "T": "ti",
+    "U": "u",
+    "V": "vi",
+    "W": "doppia vu",
+    "X": "ics",
+    "Y": "ipsilon",
+    "Z": "zeta"
+  },
+  "CPU": [
+    "Marco",
+    "Giulia",
+    "Luca",
+    "Sofia",
+    "Matteo",
+    "Chiara",
+    "Davide",
+    "Elena",
+    "Paolo",
+    "Anna"
+  ]
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gira la ruota</title>
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<div id="intro"><div class="stars" id="istars"></div><canvas id="iw" width="760" height="760"></canvas><div class="ib">Gira la ruota</div><button id="ib2" onclick="startIntro()">▶ INIZIA</button></div>
+<div id="hdr"><h1>✦ Gira la ruota ✦</h1><div class="tb"><button id="bMenu" class="hid" onclick="askMenu()">Menù</button><button id="bFs" onclick="togFs()" title="Schermo intero">⛶</button><button id="bSnd" onclick="tog('s')">🔊 Voci</button><button id="bMus" onclick="tog('m')">🎵 Musica</button><button id="bLang" onclick="togLang()">🌐 IT</button></div></div>
+<div id="menuDlg" class="hid" role="dialog" aria-modal="true" onclick="if(event.target===this)closeMenuDlg()"><div class="card"><p id="menuMsg" style="margin:0 0 6px;font-weight:bold"></p><div class="mdB"><button id="bMenuYes" onclick="confirmMenu()">SI</button><button id="bMenuNo" class="alt" onclick="closeMenuDlg()">NO</button></div></div></div>
+<div id="start" class="card">
+  <div id="s1"><p>Quanti <b>giocatori reali</b>?</p><div id="np" style="display:flex;flex-wrap:wrap;justify-content:center"></div></div>
+  <div id="s1b" class="hid"><p>Quanti <b>giocatori CPU</b>? <small class="ref" id="cpuHint"></small></p><div id="npc" style="display:flex;flex-wrap:wrap;justify-content:center"></div><button class="alt" onclick="back('s1')">Indietro</button></div>
+  <div id="s1c" class="hid"><p>Livello di difficoltà della CPU</p><button onclick="pickDiff(0)">😊 Facile</button><button onclick="pickDiff(1)">🙂 Media</button><button onclick="pickDiff(2)">😎 Difficile</button><div><button class="alt" onclick="back('s1b')">Indietro</button></div></div>
+  <div id="s2" class="hid"><p>Come si chiamano i giocatori reali?</p><div id="ni"></div><button onclick="begin()">AVANTI</button><button class="alt" onclick="back('s1')">Indietro</button></div>
+  <div id="s3" class="hid"><p><b>Menu principale</b><br><small class="ref">{{MENU_SUBTITLE}}</small></p>
+    <div id="tp"><div class="tp-hd"><p class="mh">Scegli gli argomenti:</p>{{TOPIC_EDIT_BTN_HTML}}</div><div id="tpl" class="grid2"></div><p><small class="ref" id="tpn"></small></p></div>
+    <button id="bPlayFull" class="wide btn-gold" onclick="play('full')">Scegli argomenti e avvia partita</button>
+    {{ROUND_TEST_HTML}}
+    {{TOPICS_EDITOR_HTML}}
+    {{VOICE_EDITOR_HTML}}
+    {{SAMIRA_EDITOR_HTML}}
+    <button class="alt wide" onclick="back('s2')">Indietro</button>
+    <div id="donBox"></div>
+    <div id="subBox"></div>
+  </div>
+  <small class="ref">Fonti: indicate a fine di ogni tabellone.</small>
+</div>
+<div id="game" class="hid">
+  <div class="sc" id="sc"></div>
+  <div class="card" id="bc"><div id="cat"></div><div id="board"></div><div id="card" class="hid"></div><div id="cmp" class="hid"></div><small class="ref" id="ref"></small></div>
+  <div id="sol" class="hid card"><input id="ans" placeholder="Scrivi o detta con il microfono della tastiera" autocomplete="off"></div>
+  <div id="playrow">
+    <div id="lcol">
+      <div id="mrow"><div id="host" aria-label="Presentatrice">{{HOST_IMAGES}}</div><div id="msg"></div></div>
+      <div id="wheelbox"><div id="tilt"><svg id="ptr" viewBox="0 0 22 48" aria-hidden="true"><defs><linearGradient id="ptrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff099"/><stop offset="45%" stop-color="#ffd400"/><stop offset="100%" stop-color="#b87a00"/></linearGradient></defs><polygon points="11,46 2,3 20,3" fill="url(#ptrG)" stroke="#e2e8f5" stroke-width="2.6" stroke-linejoin="round"/></svg><div id="disc" onclick="tapWheel()" role="button" aria-label="Gira la ruota" tabindex="-1"><canvas id="wheel" width="600" height="600"></canvas></div><div id="whint" class="hid" aria-hidden="true">👆</div></div></div>
+    </div>
+    <div id="rcol">
+      <div id="kb" class="hid"></div>
+      <div id="act"><button id="bVow" onclick="buyV()">VOCALE (−250)</button><button id="bSol" onclick="solveUI()">RISOLVI</button><button id="bAv" class="hid" onclick="avanti()">AVANTI ▶</button><button id="bPass" class="hid alt" onclick="lastPass()">PASSO</button><button id="bJol" class="hid" onclick="useJ()">🃏 USA IL JOLLY</button><button id="bAcc" class="hid" onclick="applyPen()" style="background:var(--key);color:var(--fg)">NO, ACCETTO</button></div>
+      <div id="solBtns" class="hid"><button onclick="solve()">Conferma</button><button onclick="dict()">🎤 Detta</button><button id="bCan" onclick="cancelS()" style="background:var(--key);color:var(--fg)">Annulla</button></div>
+    </div>
+  </div>
+  <div id="tm" class="hid"><div id="tb"></div></div><div id="tt" class="hid"></div>
+  <div id="fb" class="hid"></div>
+  <button id="bNext" class="hid" onclick="nextP()">PROSSIMA FRASE</button>
+  <div id="fin" class="hid card"><div id="fm"></div><div id="fe" style="margin:8px 0"></div><div id="fr"></div><div id="cd" style="color:var(--mut);font-size:.9rem;margin:6px 0"></div><div class="finB" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px"><button id="bShareFin" class="alt hid" onclick="shareCurrentRank()">📋 Condividi classifica</button><button id="bNew" class="hid" onclick="menu()">TORNA AL MENU</button></div><small id="finSt" class="edst" style="margin-top:6px"></small></div>
+</div>
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>

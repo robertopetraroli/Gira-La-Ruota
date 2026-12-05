@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gira la ruota — Cronologia Lavori &amp; Prompt Completo</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 15mm 14mm 16mm 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 10.2pt;
+      line-height: 1.48;
+      color: #171a26;
+      background: #ffffff;
+    }
+    .doc {
+      max-width: 100%;
+    }
+    .hero {
+      border: 2px solid #1e3a8a;
+      border-radius: 10px;
+      padding: 16px 18px;
+      background: linear-gradient(135deg, #f5f7ff 0%, #fffbeb 100%);
+      margin-bottom: 16px;
+    }
+    .hero-eyebrow {
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1e40af;
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 20pt;
+      line-height: 1.15;
+      color: #0f172a;
+    }
+    .hero-sub {
+      margin: 0;
+      font-size: 10pt;
+      color: #334155;
+    }
+    .callout {
+      border-left: 4px solid #d97706;
+      background: #fffbeb;
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin: 12px 0 16px 0;
+      font-size: 9.6pt;
+      break-inside: avoid;
+    }
+    .callout strong {
+      color: #92400e;
+    }
+    h2 {
+      font-size: 13.5pt;
+      color: #1e3a8a;
+      border-bottom: 2px solid #dbeafe;
+      padding-bottom: 4px;
+      margin: 20px 0 10px 0;
+      break-after: avoid;
+    }
+    h3 {
+      font-size: 11pt;
+      color: #0f172a;
+      margin: 12px 0 4px 0;
+      break-after: avoid;
+    }
+    .timeline {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .step {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 9px 12px;
+      background: #f8fafc;
+      break-inside: avoid;
+    }
+    .step-title {
+      font-weight: 800;
+      color: #1e3a8a;
+      font-size: 10pt;
+      margin-bottom: 3px;
+    }
+    .step p {
+      margin: 0;
+      font-size: 9.4pt;
+      color: #334155;
+    }
+    .page-break {
+      break-before: page;
+    }
+    .prompt-box {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #f8fafc;
+    }
+    .prompt-section {
+      margin-bottom: 12px;
+      break-inside: avoid;
+    }
+    .prompt-section:last-child {
+      margin-bottom: 0;
+    }
+    .prompt-section h4 {
+      margin: 0 0 4px 0;
+      font-size: 10.2pt;
+      color: #0f172a;
+      background: #e0e7ff;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+    ul {
+      margin: 4px 0 6px 18px;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 3px;
+      font-size: 9.5pt;
+      color: #1e293b;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 8.8pt;
+      background: #e2e8f0;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+    .footer-note {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 8.6pt;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <div class="hero">
+      <div class="hero-eyebrow">Documento di backup e specifica di ricostruzione</div>
+      <h1>✦ Gira la ruota — Evoluzione &amp; Prompt Completo</h1>
+      <p class="hero-sub">
+        Riepilogo di tutti i passaggi di sviluppo realizzati finora e prompt completo per ricostruire il gioco televisivo bilingue (IT/EN) in tutte le sue regole, modalità ed editor.
+      </p>
+    </div>
+
+    <div class="callout">
+      <strong>Nota importante sulle voci e sugli audio:</strong><br />
+      Sì, hai capito benissimo! Senza i file <code>.wav</code> preregistrati, il gioco utilizza automaticamente la
+      <strong>sintesi vocale integrata del browser</strong> (con selezione delle voci naturali italiane/inglesi,
+      conversione dei numeri grandi in parole italiane, es. <em>5.000 → cinquemila</em>, <em>225.000 → duecentoventicinquemila</em>,
+      rimozione delle emoji e intonazione gioiosa o triste). I file <code>.wav</code> registrati a parte e le reazioni del pubblico
+      sono un miglioramento opzionale aggiuntivo: quando sono presenti sostituiscono la voce sintetica sulle frasi corrispondenti,
+      altrimenti il gioco parla comunque senza bloccarsi.<br /><br />
+      <strong>Consiglio pratico di backup:</strong> per conservare anche i tuoi file audio già caricati insieme all’intero gioco,
+      usa il pulsante <strong>⬇ Completo</strong> nella barra superiore dell’anteprima.
+    </div>
+
+    <h2>Parte 1 — Tutti i passaggi e miglioramenti fatti nel corso dei giorni</h2>
+    <div class="timeline">
+      <div class="step">
+        <div class="step-title">1. Base del gioco televisivo e bilinguismo (IT / EN)</div>
+        <p>Creazione di <em>Gira la ruota / Spin the Wheel</em> come gioco HTML standalone reattivo (mobile verticale/orizzontale e desktop), con 1–10 giocatori umani e CPU (3 livelli di difficoltà), schermata iniziale con sigla animata, tabellone 4×14 con lettere maiuscole ad alto contrasto e cambio lingua istantaneo IT/EN.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">2. Ruota grafica a 24 spicchi, colori unici e luci LED</div>
+        <p>Ruota canvas ad alta definizione con 24 spicchi (<code>100–1000</code>, <code>PASSA</code>, <code>BANCAROTTA</code>, <code>JOLLY</code>, <code>EXPRESS</code>), gradiente cromatico distinto per ogni importo numerico, cornice con luci LED animate a modulazione continua (50%–100%) e fisica di rotazione fluida a tocco o clic.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">3. Struttura completa della partita in 10 tabelloni + Spareggio + Finale</div>
+        <p>Sequenza completa: <strong>Manche 1–4</strong> standard, <strong>Manche 5 · Regno Animale</strong>, <strong>Round Express</strong>, <strong>Round Veloce (3 frasi)</strong>, <strong>Ultimo Round</strong>, eventuale <strong>Spareggio</strong> in caso di parità in testa e <strong>Ruota delle Meraviglie (Finale)</strong> per il vincitore.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">4. Regole avanzate di turni, Jolly e Round Express</div>
+        <p>Un solo <strong>Jolly</strong> per tutta la partita dalla Manche 1 al Round Express (conservato tra i tabelloni finché non usato, poi rimosso da Round Veloce al Finale). Nel <strong>Round Express</strong> due spicchi <code>600</code> diventano dorati <code>EXPRESS</code>: <code>500</code> per ogni consonante, vocali gratis a <code>0</code>, errore = azzeramento montepremi manche e banca del giocatore con ripresa regolare per tutti. Blocco automatico ruota quando finiscono le consonanti.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">5. Round Veloce, Ultimo Round e Spareggio</div>
+        <p><strong>Round Veloce</strong> a 3 frasi con svelamento CPU ogni 2 secondi, buzzer per giocatore e bonus <code>+2.000</code> per tripletta. <strong>Ultimo Round</strong> con giro della conduttrice (<code>5.000</code> o <code>1.000 + giro</code>), vocali gratuite e timer di <code>5s</code> per premere «Do la soluzione». <strong>Spareggio</strong> automatico con tabellone extra riservato ai soli giocatori primi a pari merito.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">6. Ruota delle Meraviglie (Finale a 3 tabelloni e 3 buste)</div>
+        <p>Tre tabelloni in 2 minuti totali: <em>Tabellone 1</em> (R, S, T, E + scelta 3 consonanti e 1 vocale prima dell’avvio timer), <em>Tabellone 2</em> (prima e ultima lettera di ogni parola), <em>Tabellone 3</em> (lettere una alla volta con penalità <code>−3s</code> su errore e 1 sola vocale). Buste premio da <code>100</code> a <code>200.000</code> sbloccate dai tabelloni indovinati, suspense cambio/conferma, somma col montepremi precedente e saluto finale.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">7. 11 Argomenti, 220 frasi verificate ed Editor Completo</div>
+        <p>11 categorie tematiche verificate per entrare nel tabellone 4×14 senza tagli o duplicati: Domande bibliche (51), Sport (17), Attualità (17), Notizie e Fatti dal Mondo (17), Usanze e Origini (17), Mobilità (17), Regno Animale (20), Cinema/TV/Spettacolo (16), Lingua Italiana/Proverbi/Etimologia (16), Geografia e Record (16), Cibo e Gastronomia (16). Chip uniformi senza spunte, tasto <code>TUTTI</code>, fonti manuali aggiornabili, export/import JSON di tutte le 220 frasi e modifica inline.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">8. Audio iOS/Safari, Sigla TV e Sintesi Vocale naturale</div>
+        <p>Sblocco Web Audio e SpeechSynthesis su iPhone/iPad (<code>audioSession</code> playback, ripresa <code>AudioContext</code> interrotti), musica procedurale (sigla iniziale, sottofondo calmo e suspense, fanfare) con abbassamento automatico durante il parlato, e pronuncia italiana naturale di cifre, ordinali e sigle.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">9. Voci preregistrate (Conduttore + Samira + Pubblico) e fix di regia</div>
+        <p>Catalogo di 44 clip audio (31 Conduttore, 10 Samira tra attuali e suggerite, 3 applausi/reazioni del pubblico sovrapposte senza interrompere la voce). Regia migliorata: frasi ripetitive (<em>exp_hit</em>, <em>ult_5s</em>) limitate a 1–2 volte, silenzio quando si rifiuta il Jolly, ruota disattivata a fine manche con avanzamento automatico dopo 5 secondi con Samira («Andiamo alla prossima frase.»).</p>
+      </div>
+      <div class="step">
+        <div class="step-title">10. Doppia Build (Preview/Completo vs Pubblico bloccato) + Donazioni + PWA</div>
+        <p>Separazione netta tra copia <strong>Completo</strong> (con editor argomenti, test singoli round, modifica donazioni, studio voci) e versione <strong>Pubblico</strong> (bloccata contro modifiche <code>localStorage</code> e priva di editor/strumenti dev), box donazioni configurabile (PayPal), classifica persistente, modalità offline e installabilità PWA.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">11. Studio Audio AI direttamente nell’app</div>
+        <p>Menu dedicato <strong>🎙️ Studio Audio AI</strong> in cima all’anteprima con <em>Generatore Rapido</em> per creare e scaricare file <code>.wav</code> da qualsiasi frase libera (scelta voce <code>Fenrir</code>/<code>Zephyr</code>/altre e tono), gestione completa delle 44 frasi di gioco, generatore locale di applausi/ovazioni <code>.wav</code> e pulsante <strong>Salva nel gioco · per Publish</strong>.</p>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+    <h2>Parte 2 — Prompt Completo per Ricostruire il Gioco</h2>
+    <p style="margin:0 0 10px 0;font-size:9.5pt;color:#475569;">
+      Puoi copiare e incollare questo testo come prompt unico (in futuro puoi aggiungere alla fine eventuali nuove richieste o allegare i tuoi file audio <code>.wav</code>).
+    </p>
+
+    <div class="prompt-box">
+      <div class="prompt-section">
+        <h4>1. Obiettivo e Architettura Generale</h4>
+        <ul>
+          <li>Crea l’applicazione web <strong>«Gira la ruota»</strong> (bilingue Italiano / Inglese «Spin the Wheel» con auto-rilevamento della lingua e toggle IT/EN), ispirata al game show televisivo serale italiano, giocabile da desktop e smartphone (verticale e orizzontale) e installabile come PWA offline.</li>
+          <li>Il motore di gioco deve compilare in due file HTML standalone auto-contenuti: una build <strong>Completa / Anteprima</strong> (con editor, test round singoli, studio audio) e una build <strong>Pubblica / Publish</strong> bloccata (<code>APP_LOCKED = true</code>, senza editor, senza strumenti dev e immune a manomissioni di <code>localStorage</code>).</li>
+          <li>In modalità Anteprima mostra una barra superiore compatta con i pulsanti: <strong>Studio Audio AI</strong>, <strong>Scarica Pubblico</strong>, <strong>Copia Pubblico</strong>, <strong>Scarica Completo</strong> e installazione PWA. In Publish (o URL condivisi pubblici) la barra superiore deve sparire completamente.</li>
+        </ul>
+      </div>
+
+      <div class="prompt-section">
+        <h4>2. Giocatori, Difficoltà CPU e Menu Iniziale</h4>
+        <ul>
+          <li>Schermata iniziale scenografica con titolo luminoso, anteprima ruota animata e tasto <strong>START</strong> che avvia e sblocca subito l’audio (anche su iOS/Safari).</li>
+          <li>Configurazione guidata: scelta giocatori umani (<code>1–10</code>), eventuali giocatori CPU (fino a un massimo totale di 10) con 3 livelli di difficoltà (Facile, Normale, Difficile), inserimento nomi e selezione argomenti.</li>
+          <li>Nel menu argomenti mostra chip tutti della stessa altezza con testo centrato (senza checkbox interne) e un pulsante <strong>TUTTI</strong> che attiva o disattiva tutti gli argomenti insieme; impedisci l’avvio se sono selezionati 0 argomenti.</li>
+        </ul>
+      </div>
+
+      <div class="prompt-section">
+        <h4>3. Tabellone 4×14, Ruota a 24 Spicchi e Regole Base</h4>
+        <ul>
+          <li>Tabellone a 4 righe × 14 colonne con centratura automatica delle parole e ritorno a capo intelligente (nessuna parola spezzata, lettere maiuscole senza accenti nel confronto, tolleranza per accenti/punteggiatura/spazi in soluzione).</li>
+          <li>Ruota canvas a 24 spicchi con gradiente cromatico distinto per ogni valore numerico (<code>100, 200, 300, 400, 500, 600, 700, 800, 1000</code>), <code>PASSA</code>, <code>BANCAROTTA</code> e <code>JOLLY</code>, circondata da luci LED perimetrali con brillantezza modulata in modo continuo (50%–100%).</li>
+          <li>Meccanica turno: gira la ruota, chiama una consonante (<code>valore × occorrenze</code>) o acquista una vocale per <code>250</code> crediti; chi risolve vince il montepremi di manche + <code>1.000</code> punti bonus (un solo tentativo di soluzione per giocatore per manche; è consentito risolvere anche subito a inizio turno senza girare).</li>
+          <li><strong>Consonanti esaurite:</strong> quando non restano consonanti da chiamare sul tabellone, disattiva il tocco della ruota, avvisa il giocatore e consenti solo acquisto vocali o soluzione.</li>
+          <li><strong>Regola del Jolly:</strong> esiste un solo <code>JOLLY</code> in tutta la partita (dalla Manche 1 al Round Express); chi lo conquista lo conserva tra un tabellone e l’altro finché non lo usa per salvarsi da Passa, Bancarotta o lettera assente. Se il giocatore sceglie di NON usarlo, interrompi qualsiasi parlato ripetuto del conduttore e passa immediatamente il turno.</li>
+          <li><strong>Fine manche:</strong> al termine della manche rendi inattivo il tocco della ruota; se nessun giocatore preme il tasto «Manche successiva» entro 5 secondi, fai dire a Samira «Andiamo alla prossima frase.» e passa automaticamente al round successivo.</li>
+        </ul>
+      </div>
+
+      <div class="prompt-section">
+        <h4>4. Struttura Completa della Partita (10 Tabelloni + Spareggio + Finale)</h4>
+        <ul>
+          <li><strong>Manche 1–4:</strong> round classici dagli argomenti selezionati.</li>
+          <li><strong>Manche 5 — Regno Animale:</strong> round dedicato al tema animali con sfondo dedicato.</li>
+          <li><strong>Round Express:</strong> dopo Regno Animale, trasforma i due spicchi <code>600</code> in <code>EXPRESS</code> dorati. Chi ci finisce gioca da solo sul tabellone: <code>500</code> punti per ogni consonante, vocali gratuite (<code>0</code> punti); se chiama una lettera assente o sbaglia la soluzione perde sia il montepremi della manche sia tutta la banca accumulata, mentre le lettere già scoperte restano visibili e il gioco riprende normalmente per tutti.</li>
+          <li><strong>Round Veloce (3 frasi):</strong> la CPU svela una lettera ogni 2 secondi; i giocatori premono il proprio pulsante per risolvere (più lettere mancanti = più punti); chi indovina tutte e 3 le frasi riceve un bonus extra di <code>+2.000</code> punti.</li>
+          <li><strong>Ultimo Round:</strong> gira la conduttrice (spicchi speciali da <code>5.000</code> o <code>1.000 + giro</code>), niente Jolly, vocali gratuite, timer di 5 secondi dopo lettera esatta per premere «Do la soluzione».</li>
+          <li><strong>Spareggio automatico:</strong> se al termine dell’Ultimo Round c’è parità al primo posto, avvia automaticamente un tabellone veloce di spareggio (<code>+1.000</code> al vincitore) riservato solo ai giocatori in parità.</li>
+          <li><strong>Ruota delle Meraviglie (Finale):</strong> accede il primo classificato. 3 tabelloni in 2 minuti totali: (1) scoperti <code>R, S, T, E</code> + scelta 3 consonanti e 1 vocale prima che parta il tempo; (2) prima e ultima lettera di ogni parola; (3) lettere una alla volta con <code>−3s</code> per ogni lettera assente e max 1 vocale. Ogni tabellone risolto sblocca una delle 3 buste premio (tra <code>100</code> e <code>200.000</code> punti) con possibilità di cambiare o tenere la busta, rivelazione finale delle buste non scelte, somma totale con il montepremi già vinto e classifica generale salvata.</li>
+        </ul>
+      </div>
+
+      <div class="prompt-section">
+        <h4>5. Argomenti (220 frasi), CPU e Temi Visivi Dinamici</h4>
+        <ul>
+          <li>Includi <strong>11 argomenti integrati</strong> (220 frasi totali verificate per stare comodamente in 4×14 senza numeri né parole troppo lunghe): <em>Domande bibliche</em> (51), <em>Sport</em> (17), <em>Attualità</em> (17), <em>Notizie e Fatti dal Mondo</em> (17), <em>Usanze e Origini (Religiose e Culturali)</em> (17), <em>Mobilità</em> (17), <em>Regno Animale</em> (20), <em>Cinema, Serie TV e Spettacolo</em> (16), <em>Lingua Italiana, Proverbi ed Etimologia</em> (16), <em>Geografia e Record del Mondo</em> (16), <em>Cibo e Gastronomia</em> (16).</li>
+          <li>Traccia le frasi già viste per giocatore per evitare ripetizioni; assegna un tema visivo distinto (<code>data-ctx</code>) per ogni argomento e fase speciale.</li>
+        </ul>
+      </div>
+
+      <div class="prompt-section">
+        <h4>6. Musica, Sintesi Vocale Naturale (Fallback) e Voci/Pubblico WAV</h4>
+        <ul>
+          <li><strong>Audio &amp; Musica procedurale:</strong> sigla iniziale, sottofondo calmo e di suspense, effetti sonori di spicchi/lettere/vittoria/errore via Web Audio API con sblocco iOS/Safari.</li>
+          <li><strong>Sintesi vocale intelligente (sempre attiva senza file WAV):</strong> se non esiste una clip <code>.wav</code> associata, usa <code>speechSynthesis</code> scegliendo le voci naturali più realistiche, rimuovendo emoji (es. 🤖), convertendo cifre grandi e ordinali in parole italiane naturali, evitando frasi ripetitive ossessive (max 1–2 volte per <code>exp_hit</code> e <code>ult_5s</code>) e applicando tono allegro/dispiaciuto dove adatto.</li>
+          <li><strong>Supporto clip WAV + Pubblico:</strong> supporta clip audio per Conduttore (31 frasi), Samira co-conduttrice (10 frasi attuali e suggerite) e 3 effetti Pubblico &amp; Applausi (riprodotti in sovrapposizione su un canale dedicato senza mai interrompere la voce).</li>
+          <li><strong>Studio Audio AI (solo Anteprima):</strong> pannello accessibile dalla barra superiore con Generatore Rapido per creare e scaricare <code>.wav</code> di qualsiasi frase personalizzata (scelta voce <code>Fenrir</code>/<code>Zephyr</code>/altre e preset di tono via Gemini TTS server-side), lista completa delle 44 frasi con upload/ascolto/download, sintesi locale WAV per gli applausi e salvataggio definitivo nei file di progetto per Publish.</li>
+        </ul>
+      </div>
+
+      <div class="prompt-section">
+        <h4>7. Editor, Donazioni, Classifica e Verifica Automatica</h4>
+        <ul>
+          <li>Solo nella build Completa/Anteprima: editor argomenti e frasi inline, aggiornamento manuale fonti URL, esportazione/importazione JSON di tutte le 220 frasi, collaudo rapido di ogni singolo round e configurazione donazioni (con PayPal predefinito).</li>
+          <li>Classifica generale persistente con conferma prima dell’azzeramento e condivisione risultato finale.</li>
+          <li>Suite di test automatici (Node test runner) che verifichi regole di ogni fase, tabellone 4×14, bilinguismo, blocco versione Pubblica e riproduzione/fallback audio.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Gira la ruota · Documento generato automaticamente come promemoria completo dell’applicazione (voci sintetiche sempre integrate; clip WAV e applausi salvabili a parte).
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Gira la ruota",
+  "description": "Gira la ruota - Gioco a quiz e tabelloni multigiocatore.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

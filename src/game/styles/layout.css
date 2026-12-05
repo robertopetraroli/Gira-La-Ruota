@@ -1,0 +1,228 @@
+#playrow { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 4px; }
+#lcol { flex: 1; min-width: 0; max-width: none; display: flex; flex-direction: column; align-items: stretch; }
+#lcol #mrow { margin: 0 0 4px; align-items: stretch; }
+{{HOST_EMPTY_RULE}}#lcol #msg { min-height: {{MSG_MIN_H_BASE}}; padding: 6px 10px; }
+#playrow #wheelbox { --w: min(100%, 404px); flex: none; margin: 8px auto 10px; }
+#sol { width: 100%; margin: 0 0 6px; padding: 6px; border-radius: 11px; border-color: rgba(255, 212, 0, .48); }
+#sol #ans { width: 100%; margin: 0; font-size: 16px; min-height: 44px; padding: 10px 12px; background: rgba(12, 10, 42, .88); border: 2px solid rgba(255, 212, 0, .65); }
+#sol #ans:focus { outline: none; border-color: #ffd400; box-shadow: 0 0 10px rgba(255, 212, 0, .35); }
+#rcol { flex: 0 0 132px; width: 132px; min-width: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; padding-top: 2px; }
+#playrow #kb { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; align-content: start; gap: 3px; }
+#playrow #kb button { width: 100%; min-height: 0; height: 43.7px; padding: 0; margin: 0; font-size: .92rem; display: flex; align-items: center; justify-content: center; }
+.kb-br { display: none; }
+#act, #solBtns { display: flex; flex-direction: column; align-items: stretch; gap: 4px; width: 100%; }
+#act button, #solBtns button { width: 100%; font-size: .72rem; padding: 8px 6px; min-height: 34px; margin: 0; line-height: 1.15; white-space: normal; }
+
+@media (max-width: 460px) {
+  #hdr h1 { font-size: clamp(.88rem, 3.8vw, 1.08rem); padding: 4px 10px; border-width: 2px; }
+  .tb { gap: 2px; }
+  .tb button { min-height: 0; height: 24px; padding: 1px 5px; font-size: .6rem; border-radius: 7px; }
+  #bc { margin: 6px 0; }
+  #playrow { gap: 6px; margin: 0 0 4px; }
+  #lcol { flex: 1; min-width: 0; max-width: none; }
+  #lcol #mrow { gap: 6px; margin: 0 0 2px; align-items: stretch; }
+  #lcol #msg { min-height: {{MSG_MIN_H_MOBILE}}; padding: 5px 8px; font-size: clamp(.78rem, 3.2vw, .9rem); line-height: 1.18; }
+  #playrow #wheelbox { --w: 88%; margin: 6px auto 6px; }
+  #ptr { top: -24px; }
+  #rcol { flex: 0 0 106px; width: 106px; padding-top: 2px; gap: 4px; }
+  #playrow #kb { gap: 2px; }
+  #playrow #kb button { width: 100%; min-height: 0; height: 43.7px; padding: 0; font-size: .82rem; }
+  #act button, #solBtns button { font-size: .66rem; padding: 6px 4px; min-height: 30px; }
+  #host { width: 34px; height: 69px; }
+  #whint { font-size: 1.65rem; }
+  #cat { font-size: clamp(.58rem, 2.4vw, .68rem); letter-spacing: .01em; padding: 3px 7px; margin-bottom: 4px; }
+}
+
+html, body { min-height: 100dvh; }
+body { max-width: min(97vw, 760px); padding: 8px 10px; }
+#intro { min-height: 100dvh; padding: 16px; gap: clamp(12px, 2.5dvh, 22px); }
+#iw { width: min(88vw, 48dvh, 420px); }
+.sc { display: grid; grid-template-columns: repeat(auto-fit, minmax(clamp(88px, 22vw, 128px), 1fr)); gap: 5px; }
+body[data-ctx="final"] #sc { grid-template-columns: min(100%, 260px); justify-content: center; }
+.p { flex: none; width: auto; }
+#lcol #mrow { gap: 6px; margin: 0 0 3px; }
+{{MSG_MIN_H_CLAMP}}#playrow #wheelbox { --w: min(100%, 42dvh, 404px); margin: 4px auto 8px; }
+#rcol { flex: 0 0 clamp(104px, 26vw, 148px); width: clamp(104px, 26vw, 148px); }
+#rcol:not(:has(> :not(.hid))) { display: none; }
+#playrow #kb button { height: clamp(30px, 5.1dvh, 44px); }
+
+@media (max-width: 819px) {
+  #game:not(.hid) { display: flex; flex-direction: column; align-items: stretch; }
+  #sc { order: 1; }
+  #bc { order: 2; }
+  #tm { order: 3; margin: 4px 0; }
+  #tt { order: 4; margin: 0 0 6px; }
+  #sol { order: 5; }
+  #fb { order: 6; margin: 2px 0 6px; }
+  #bNext { order: 7; }
+  #playrow { order: 8; }
+  #fin { order: 9; }
+  #game:has(#sol:not(.hid)) #playrow { flex-direction: column; align-items: stretch; gap: 6px; }
+  #game:has(#sol:not(.hid)) #playrow #wheelbox { display: none; }
+  #game:has(#sol:not(.hid)) #rcol { order: -1; flex: none; width: 100%; padding-top: 0; }
+  #game:has(#sol:not(.hid)) #solBtns { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 6px; }
+  #game:has(#sol:not(.hid)) #solBtns button { min-height: 42px; font-size: .84rem; padding: 8px 6px; }
+  #game:has(#wheelbox.hid) #playrow { flex-direction: column; align-items: stretch; gap: 6px; }
+  #game:has(#wheelbox.hid) #rcol { width: 100%; flex: none; padding-top: 0; }
+  #game:has(#wheelbox.hid) #kb { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  #game:has(#wheelbox.hid) #kb button { height: clamp(36px, 5.1dvh, 44px); font-size: .95rem; }
+  #game:has(#wheelbox.hid) #act { flex-direction: row; flex-wrap: wrap; }
+  #game:has(#wheelbox.hid) #act button { flex: 1; min-height: 40px; font-size: .84rem; }
+}
+
+@media (max-width: 539px) {
+  body { max-width: 100vw; padding: 4px 6px; }
+  #bc { padding: 4px; margin: 4px 0; }
+  #board { padding: 3px; border-width: 2px; }
+  .sc { grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); gap: 4px; }
+  .p { padding: 3px; border-width: 2px; }
+  .nme { font-size: .72rem; padding: 1px 3px; }
+  .amt { font-size: 1rem; padding: 2px; }
+  .p small { font-size: .7rem; }
+  #fb { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 6px; }
+  #fb button { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; font-size: .92rem; }
+  #cat { font-size: clamp(.6rem, 2.5vw, .74rem); letter-spacing: .015em; padding: 3px 8px; margin-bottom: 4px; }
+  body[data-ctx="final"] #sc .p { padding: 2px 4px; }
+  body[data-ctx="final"] #fin { padding: 6px 8px; margin: 4px 0; font-size: .78rem; line-height: 1.25; }
+  body[data-ctx="final"] #game:has(#wheelbox.hid) #kb button { height: clamp(32px, 4.5dvh, 40px); font-size: .88rem; }
+}
+
+@media (max-width: 539px) and (max-height: 539px) {
+  body { padding: 4px 6px; }
+  #hdr { margin-bottom: 3px; }
+  #sc { gap: 4px; margin-bottom: 4px; }
+  .p { padding: 2px 3px; border-width: 2px; }
+  .nme { font-size: .66rem; padding: 1px 3px; }
+  .amt { font-size: .88rem; padding: 1px 2px; }
+  .p small { font-size: .62rem; }
+  #bc { padding: 4px; margin: 0 0 4px; }
+  #cat { font-size: .68rem; padding: 2px 8px; margin-bottom: 3px; }
+  #board { padding: 3px; gap: 2px; border-width: 2px; }
+  #sol { margin: 0 0 4px; padding: 4px 5px; }
+  #sol #ans { font-size: 16px; min-height: 40px; padding: 7px 10px; }
+  #game:has(#sol:not(.hid)) #sc .p:not(.on) { display: none; }
+  #game:has(#sol:not(.hid)) #sc .p.on { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 6px; }
+  #game:has(#sol:not(.hid)) #sc .p.on .amt { padding: 1px 8px; border-radius: 4px; font-size: .85rem; }
+  #game:has(#sol:not(.hid)) #solBtns button { min-height: 36px; font-size: .78rem; padding: 5px 4px; }
+  #lcol #mrow { margin: 0; gap: 4px; }
+  #game:has(#sol:not(.hid)) #host { display: none; }
+  #lcol #msg { min-height: 0; padding: 5px 8px; font-size: .76rem; line-height: 1.18; }
+}
+
+@media (max-width: 539px) and (max-height: 410px) {
+  #game:has(#sol:not(.hid)) #mrow { display: none; }
+}
+
+@media (min-width: 600px) and (orientation: portrait) {
+  body { max-width: min(96vw, 820px); padding: 8px 14px; }
+  #hdr { margin-bottom: 6px; }
+  #bc { padding: 8px; margin-bottom: 6px; }
+  #start .grid2 { grid-template-columns: repeat(3, 1fr); }
+  .sc { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
+  #lcol #mrow { margin: 0 0 4px; }
+  #rcol { flex: 0 0 152px; width: 152px; gap: 5px; }
+  #playrow #kb button { height: clamp(36px, 4.3dvh, 44px); font-size: .98rem; }
+  #act button, #solBtns button { font-size: .78rem; min-height: 36px; padding: 7px 8px; }
+  #playrow #wheelbox { --w: min(100%, 38dvh, 400px); margin: 6px auto 6px; }
+}
+
+@media (min-width: 820px) and (min-height: 540px) {
+  body { max-width: min(97vw, 1860px); padding: 8px 20px; }
+  #hdr { margin-bottom: 8px; }
+  #iw { width: min(88vw, 50dvh, 520px); }
+  #start { max-width: clamp(840px, 66vw, 1240px); margin: 10px auto; padding: 16px 20px; }
+  #start .grid2 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  #game:not(.hid) { display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(350px, 1fr); column-gap: clamp(14px, 1.6vw, 28px); row-gap: 0; align-items: start; }
+  #sc { grid-column: 1 / -1; grid-row: 1; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .t, .bl, .nc { aspect-ratio: 3/4; }
+  #bc { grid-column: 1; grid-row: 2 / span 2; margin: 0 0 6px; padding: clamp(8px, 1vw, 14px); }
+  #cat { font-size: clamp(.82rem, 1vw, 1.02rem); padding: 6px 12px; margin-bottom: 8px; }
+  #board { gap: clamp(3px, .35vw, 6px); padding: clamp(6px, .6vw, 10px); border-width: 4px; }
+  #sol { grid-column: 1; grid-row: 4; margin: 0 0 8px; }
+  #sol #ans { font-size: .96rem; padding: 8px 11px; }
+  #tm { grid-column: 1; grid-row: 5; margin: 0 0 6px; }
+  #tt { grid-column: 1; grid-row: 6; margin: 0 0 6px; }
+  #fb { grid-column: 1; grid-row: 7; margin: 0 0 8px; }
+  #bNext { grid-column: 1; grid-row: 8; margin: 0 0 8px; }
+  #fin { grid-column: 1; grid-row: 9; margin: 0 0 8px; }
+  #playrow, #lcol { display: contents; }
+  #lcol #mrow { grid-column: 2; grid-row: 2; margin: 0 0 8px; gap: 10px; align-items: stretch; }
+  #host { width: clamp(50px, 3.8vw, 72px); height: clamp(99px, 12.6dvh, 140px); }
+  #lcol #msg { min-height: {{MSG_MIN_H_DESKTOP}}; padding: clamp(7px, .8vw, 11px) clamp(10px, 1.2vw, 16px); font-size: clamp(.9rem, 1.1vw, 1.14rem); }
+  #playrow #wheelbox { grid-column: 1; grid-row: 10; --w: min(100%, 51dvh, 600px); height: calc(var(--w) * .74); margin: 0 auto 14px; }
+  #playrow #wheelbox #tilt { margin-top: calc(var(--w) * -.14); }
+  #rcol:has(> :not(.hid)) { grid-column: 2; grid-row: 3 / span 8; width: 100%; flex: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(10px, 1.1vw, 18px); align-items: start; padding-top: 0; }
+  #rcol:has(#kb:not(.hid)):has(#act:not(.hid) > button:not(.hid), #solBtns:not(.hid)) { grid-template-columns: minmax(0, 1.65fr) minmax(136px, 1fr); }
+  #rcol:has(#kb.hid) #act, #rcol:has(#kb.hid) #solBtns { width: 100%; }
+  #playrow #kb { gap: clamp(5px, .55vw, 10px); }
+  #playrow #kb button { height: clamp(44px, 6.1dvh, 68px); font-size: clamp(1.12rem, 1.45vw, 1.68rem); border-radius: 11px; }
+  #act, #solBtns { gap: clamp(6px, .7dvh, 10px); }
+  #act button, #solBtns button { font-size: clamp(.86rem, 1vw, 1.12rem); padding: clamp(10px, 1.2dvh, 16px) 10px; min-height: clamp(44px, 5.8dvh, 62px); }
+  #game:has(#bc.hid) #mrow { grid-column: 1 / -1; grid-row: 2; max-width: 860px; width: 100%; justify-self: center; }
+  #game:has(#bc.hid) #fin { grid-column: 1 / -1; grid-row: 3; max-width: 860px; width: 100%; justify-self: center; margin: 0; }
+}
+
+@media (min-width: 540px) and (orientation: landscape) and (max-height: 539px) {
+  body { max-width: 100vw; padding: 4px 10px; }
+  #hdr { margin-bottom: 4px; gap: 4px; }
+  #hdr h1 { font-size: .88rem; padding: 3px 10px; border-width: 2px; }
+  .tb button { height: 24px; padding: 1px 6px; font-size: .62rem; }
+  #intro { display: grid; grid-template-columns: auto auto; grid-template-rows: 1fr auto auto 1fr; column-gap: 28px; row-gap: 12px; align-items: center; justify-content: center; padding: 10px 18px; }
+  #iw { grid-column: 1; grid-row: 1 / -1; width: min(42vw, 72dvh, 280px); height: auto; }
+  #intro .ib { grid-column: 2; grid-row: 2; padding: 10px 22px; font-size: clamp(1.25rem, 4.8dvh, 1.75rem); }
+  #ib2 { grid-column: 2; grid-row: 3; justify-self: center; padding: 10px 22px; min-height: 40px; margin: 0; }
+  #start { max-width: min(98vw, 860px); margin: 4px auto; padding: 8px 10px; }
+  #start .grid2 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px; }
+  #start .grid2 button { min-height: 36px; padding: 5px 6px; font-size: .78rem; }
+  #game:not(.hid) { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(244px, 1fr); column-gap: 8px; row-gap: 4px; align-items: start; }
+  #game:not(.hid) > * { order: 0; }
+  #game:has(#sol:not(.hid)) { grid-template-columns: minmax(0, 1.55fr) minmax(200px, 1fr); }
+  #sc { grid-column: 1; grid-template-columns: repeat(auto-fit, minmax(66px, 1fr)); gap: 4px; }
+  .p { padding: 2px 3px; border-width: 2px; }
+  .nme { font-size: .66rem; padding: 1px 3px; }
+  .amt { font-size: .86rem; padding: 1px 2px; }
+  .p small { font-size: .62rem; }
+  #bc, #sol, #tm, #tt, #fb, #bNext, #fin { grid-column: 1; margin: 0; }
+  #fb { display: flex; flex-wrap: wrap; gap: 4px; }
+  #fb button { width: auto; min-width: 96px; min-height: 34px; padding: 5px 8px; font-size: .8rem; }
+  #bc { padding: 4px; }
+  #cat { font-size: clamp(.56rem, 1.5vw, .68rem); letter-spacing: .015em; padding: 2px 8px; margin-bottom: 3px; }
+  .t, .bl, .nc { aspect-ratio: 3/4; }
+  #board { padding: 3px; gap: 2px; border-width: 2px; }
+  #card { margin-top: 4px; padding: 6px; gap: 8px; }
+  #card .cem { font-size: 1.7rem; }
+  #card .cnt { font-size: .78rem; }
+  #sol { padding: 4px 6px; }
+  #sol #ans { font-size: .92rem; min-height: 36px; padding: 6px 9px; }
+  #tm { height: 7px; margin: 2px 0; }
+  #tt { font-size: .74rem; margin: 0 0 2px; }
+  #fin { padding: 6px 8px; font-size: .76rem; line-height: 1.25; }
+  #bNext { padding: 7px 10px; min-height: 32px; font-size: .82rem; }
+  #game:has(#bc.hid) #fin { grid-column: 1 / -1; max-width: 640px; width: 100%; justify-self: center; }
+  #playrow { grid-column: 2; grid-row: 1 / span 7; margin: 0; gap: 5px; align-items: flex-start; }
+  #game:has(#sol:not(.hid)) #playrow { flex-direction: column; align-items: stretch; gap: 5px; }
+  #game:has(#sol:not(.hid)) #playrow #wheelbox { display: none; }
+  #game:has(#sol:not(.hid)) #rcol { width: 100%; flex: none; order: -1; }
+  #game:has(#sol:not(.hid)) #solBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  #game:has(#sol:not(.hid)) #solBtns button:first-child { grid-column: 1 / -1; min-height: 38px; }
+  #game:has(#sol:not(.hid)) #solBtns button { min-height: 34px; font-size: .78rem; padding: 6px 8px; }
+  #game:has(#wheelbox.hid) #playrow { flex-direction: column; align-items: stretch; gap: 5px; }
+  #game:has(#wheelbox.hid) #rcol { width: 100%; flex: none; }
+  #game:has(#wheelbox.hid) #kb { grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  #game:has(#wheelbox.hid) #kb button { height: clamp(26px, 7.2dvh, 34px); font-size: .82rem; }
+  #game:has(#wheelbox.hid) #act { flex-direction: row; }
+  #lcol #mrow { gap: 4px; margin: 0 0 2px; }
+  #host { width: 26px; height: 51px; }
+  #lcol #msg { min-height: {{MSG_MIN_H_LANDSCAPE}}; padding: 4px 7px; font-size: .72rem; line-height: 1.15; }
+  #playrow #wheelbox { --w: min(100%, 60dvh, 252px); margin: 4px auto 2px; }
+  #ptr { top: -18px; width: 13px; height: 28px; }
+  #whint { font-size: 1.4rem; }
+  #rcol { flex: 0 0 96px; width: 96px; gap: 3px; padding-top: 0; }
+  #playrow #kb { gap: 2px; }
+  #playrow #kb button { height: clamp(22px, 6.4dvh, 31px); font-size: .78rem; border-radius: 6px; }
+  #act button, #solBtns button { font-size: .62rem; padding: 4px 4px; min-height: 26px; border-radius: 7px; }
+}
+
+@media (min-width: 540px) and (orientation: landscape) and (max-height: 329px) {
+  #game:has(#sol:not(.hid)) #sc, #game:has(#sol:not(.hid)) #mrow { display: none; }
+}

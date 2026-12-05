@@ -1,0 +1,4186 @@
+{
+  "TOPICS": [
+    {
+      "k": "bib",
+      "em": "📖",
+      "nm": {
+        "it": "Domande bibliche",
+        "en": "Bible questions"
+      },
+      "ds": "wol.jw.org · jw.org",
+      "srcs": [
+        "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+        "https://www.jw.org",
+        "https://wol.jw.org"
+      ],
+      "ph": [
+        {
+          "id": "b1",
+          "cn": 1,
+          "t": {
+            "it": "ENOC CAMMINÒ CON DIO",
+            "en": "ENOCH WALKED WITH GOD"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 1",
+            "en": "Chapter 1 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b2",
+          "cn": 2,
+          "t": {
+            "it": "NOÈ CONDANNÒ IL MONDO",
+            "en": "NOAH CONDEMNED THE WORLD"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 2",
+            "en": "Chapter 2 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b3",
+          "cn": 3,
+          "t": {
+            "it": "SARA NON SI GUARDÒ INDIETRO",
+            "en": "SARAH DID NOT LOOK BACK"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 3",
+            "en": "Chapter 3 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b4",
+          "cn": 4,
+          "t": {
+            "it": "ABRAAMO COMBATTÉ UNA GUERRA DI GEOVA",
+            "en": "ABRAHAM FOUGHT A WAR OF JEHOVAH"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 4",
+            "en": "Chapter 4 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b5",
+          "cn": 5,
+          "t": {
+            "it": "ABRAAMO AFFRONTÒ LA SUA PROVA PIÙ GRANDE",
+            "en": "ABRAHAM FACED HIS GREATEST TEST"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 5",
+            "en": "Chapter 5 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b6",
+          "cn": 6,
+          "t": {
+            "it": "REBECCA LASCIÒ LE SUE CERTEZZE",
+            "en": "REBEKAH LEFT HER CERTAINTIES"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 6",
+            "en": "Chapter 6 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b7",
+          "cn": 7,
+          "t": {
+            "it": "GIACOBBE PROTESSE LA SUA FAMIGLIA",
+            "en": "JACOB PROTECTED HIS FAMILY"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 7",
+            "en": "Chapter 7 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b8",
+          "cn": 8,
+          "t": {
+            "it": "GIUSEPPE NON CEDETTE ALLA TENTAZIONE",
+            "en": "JOSEPH DID NOT GIVE IN TO TEMPTATION"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 8",
+            "en": "Chapter 8 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b10",
+          "cn": 10,
+          "t": {
+            "it": "MOSÈ FECE LA SCELTA GIUSTA",
+            "en": "MOSES MADE THE RIGHT CHOICE"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 10",
+            "en": "Chapter 10 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b11",
+          "cn": 11,
+          "t": {
+            "it": "MOSÈ ANDÒ DAL FARAONE",
+            "en": "MOSES WENT TO PHARAOH"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 11",
+            "en": "Chapter 11 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b12",
+          "cn": 12,
+          "t": {
+            "it": "CALEB RIMASE LEALE AL SUO DIO",
+            "en": "CALEB REMAINED LOYAL TO HIS GOD"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 12",
+            "en": "Chapter 12 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b13",
+          "cn": 13,
+          "t": {
+            "it": "GIOSUÈ SEGUÌ ISTRUZIONI INSOLITE",
+            "en": "JOSHUA FOLLOWED UNUSUAL INSTRUCTIONS"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 13",
+            "en": "Chapter 13 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b14",
+          "cn": 14,
+          "t": {
+            "it": "RAAB SI SCHIERÒ DALLA PARTE DI GEOVA",
+            "en": "RAHAB SIDED WITH JEHOVAH"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 14",
+            "en": "Chapter 14 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b15",
+          "cn": 15,
+          "t": {
+            "it": "NAOMI E RUT AFFRONTARONO INSIEME LE DIFFICOLTÀ",
+            "en": "NAOMI AND RUTH FACED HARDSHIPS TOGETHER"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 15",
+            "en": "Chapter 15 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b17",
+          "cn": 17,
+          "t": {
+            "it": "IAEL FU BENEDETTA FRA LE DONNE",
+            "en": "JAEL WAS BLESSED AMONG WOMEN"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 17",
+            "en": "Chapter 17 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b18",
+          "cn": 18,
+          "t": {
+            "it": "GEDEONE FU CORAGGIOSO E CAUTO",
+            "en": "GIDEON WAS COURAGEOUS AND CAUTIOUS"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 18",
+            "en": "Chapter 18 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b19",
+          "cn": 19,
+          "t": {
+            "it": "IEFTE E SUA FIGLIA TENNERO FEDE A UN VOTO",
+            "en": "JEPHTHAH AND HIS DAUGHTER KEPT A VOW"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 19",
+            "en": "Chapter 19 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b20",
+          "cn": 20,
+          "t": {
+            "it": "SANSONE RITROVÒ IL CORAGGIO",
+            "en": "SAMSON REGAINED HIS COURAGE"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 20",
+            "en": "Chapter 20 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b21",
+          "cn": 21,
+          "t": {
+            "it": "SAMUELE TRASMISE UN MESSAGGIO DI GEOVA",
+            "en": "SAMUEL DELIVERED A MESSAGE FROM JEHOVAH"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 21",
+            "en": "Chapter 21 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b22",
+          "cn": 22,
+          "t": {
+            "it": "GIONATAN MOSTRÒ LEALTÀ",
+            "en": "JONATHAN SHOWED LOYALTY"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 22",
+            "en": "Chapter 22 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b23",
+          "cn": 23,
+          "t": {
+            "it": "DAVIDE AFFRONTÒ UN GIGANTE",
+            "en": "DAVID FACED A GIANT"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 23",
+            "en": "Chapter 23 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b24",
+          "cn": 24,
+          "t": {
+            "it": "ABIGAIL INTERVENNE IN UNA SITUAZIONE DELICATA",
+            "en": "ABIGAIL STEPPED INTO A DELICATE SITUATION"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 24",
+            "en": "Chapter 24 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b25",
+          "cn": 25,
+          "t": {
+            "it": "DAVIDE EBBE IL CORAGGIO DI FARE CIÒ CHE È GIUSTO",
+            "en": "DAVID HAD THE COURAGE TO DO WHAT IS RIGHT"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 25",
+            "en": "Chapter 25 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b26",
+          "cn": 26,
+          "t": {
+            "it": "NATAN CORRESSE UN RE",
+            "en": "NATHAN CORRECTED A KING"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 26",
+            "en": "Chapter 26 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b27",
+          "cn": 27,
+          "t": {
+            "it": "MEFIBOSET NON SI INASPRÌ",
+            "en": "MEPHIBOSHETH DID NOT BECOME BITTER"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 27",
+            "en": "Chapter 27 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b28",
+          "cn": 28,
+          "t": {
+            "it": "ASA FU DEVOTO A GEOVA",
+            "en": "ASA WAS DEVOTED TO JEHOVAH"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 28",
+            "en": "Chapter 28 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b29",
+          "cn": 29,
+          "t": {
+            "it": "ELIA DISSE: IL MIO DIO È GEOVA",
+            "en": "ELIJAH SAID: JEHOVAH IS MY GOD"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 29",
+            "en": "Chapter 29 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b30",
+          "cn": 30,
+          "t": {
+            "it": "LA VEDOVA DI SAREPTA MOSTRÒ CORAGGIO",
+            "en": "THE WIDOW OF ZAREPHATH SHOWED COURAGE"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 30",
+            "en": "Chapter 30 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b31",
+          "cn": 31,
+          "t": {
+            "it": "UNA BAMBINA ISRAELITA PARLÒ DEL SUO DIO",
+            "en": "AN ISRAELITE GIRL SPOKE ABOUT HER GOD"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 31",
+            "en": "Chapter 31 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b33",
+          "cn": 33,
+          "t": {
+            "it": "IEOIADA PROTESSE L’EREDE AL TRONO",
+            "en": "JEHOIADA PROTECTED THE RIGHTFUL HEIR"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 33",
+            "en": "Chapter 33 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b34",
+          "cn": 34,
+          "t": {
+            "it": "EZECHIA SI TENNE STRETTO A GEOVA",
+            "en": "HEZEKIAH HELD TIGHT TO JEHOVAH"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 34",
+            "en": "Chapter 34 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b35",
+          "cn": 35,
+          "t": {
+            "it": "MANASSE EBBE IL CORAGGIO DI CAMBIARE",
+            "en": "MANASSEH HAD THE COURAGE TO CHANGE"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 35",
+            "en": "Chapter 35 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b36",
+          "cn": 36,
+          "t": {
+            "it": "GIOSIA AIUTÒ IL POPOLO A TORNARE DA GEOVA",
+            "en": "JOSIAH HELPED THE PEOPLE RETURN TO JEHOVAH"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 36",
+            "en": "Chapter 36 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b37",
+          "cn": 37,
+          "t": {
+            "it": "DANIELE NON SI SAREBBE CONTAMINATO",
+            "en": "DANIEL WOULD NOT DEFILE HIMSELF"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 37",
+            "en": "Chapter 37 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b38",
+          "cn": 38,
+          "t": {
+            "it": "I TRE EBREI SPENSERO LA VIOLENZA DEL FUOCO",
+            "en": "THE THREE HEBREWS QUENCHED FIRE’S POWER"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 38",
+            "en": "Chapter 38 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b39",
+          "cn": 39,
+          "t": {
+            "it": "ESTER DISSE: SE DOVRÒ MORIRE, MORIRÒ",
+            "en": "ESTHER SAID: IF I MUST DIE, I WILL DIE"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 39",
+            "en": "Chapter 39 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b40",
+          "cn": 40,
+          "t": {
+            "it": "NEEMIA RICOSTRUÌ LE MURA",
+            "en": "NEHEMIAH REBUILT THE WALLS"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 40",
+            "en": "Chapter 40 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b41",
+          "cn": 41,
+          "t": {
+            "it": "ZACCARIA ED ELISABETTA ERANO GIUSTI",
+            "en": "ZECHARIAH AND ELIZABETH WERE RIGHTEOUS BEFORE GOD"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 41",
+            "en": "Chapter 41 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b42",
+          "cn": 42,
+          "t": {
+            "it": "MARIA EBBE IL CORAGGIO DI DIRE DI SÌ",
+            "en": "MARY HAD THE COURAGE TO SAY YES"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 42",
+            "en": "Chapter 42 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b43",
+          "cn": 43,
+          "t": {
+            "it": "GIUSEPPE FU UN MARITO E UN PADRE CORAGGIOSO",
+            "en": "JOSEPH WAS A COURAGEOUS HUSBAND AND FATHER"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 43",
+            "en": "Chapter 43 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b44",
+          "cn": 44,
+          "t": {
+            "it": "NESSUNO È MAGGIORE DI GIOVANNI BATTISTA",
+            "en": "THERE IS NO ONE GREATER THAN JOHN THE BAPTIST"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 44",
+            "en": "Chapter 44 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b45",
+          "cn": 45,
+          "t": {
+            "it": "PIETRO DISSE: SONO UN PECCATORE",
+            "en": "PETER SAID: I AM A SINNER"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 45",
+            "en": "Chapter 45 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b46",
+          "cn": 46,
+          "t": {
+            "it": "MARIA MADDALENA: HO VISTO IL SIGNORE!",
+            "en": "MARY MAGDALENE: I HAVE SEEN THE LORD!"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 46",
+            "en": "Chapter 46 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b47",
+          "cn": 47,
+          "t": {
+            "it": "MARIA, SORELLA DI LAZZARO, FECE IL POSSIBILE",
+            "en": "MARY, SISTER OF LAZARUS, DID WHAT SHE COULD"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 47",
+            "en": "Chapter 47 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b48",
+          "cn": 48,
+          "t": {
+            "it": "STEFANO ERA PIENO DI FEDE E SPIRITO SANTO",
+            "en": "STEPHEN WAS FULL OF FAITH AND HOLY SPIRIT"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 48",
+            "en": "Chapter 48 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b49",
+          "cn": 49,
+          "t": {
+            "it": "PIETRO DIVENTÒ UNA ROCCIA",
+            "en": "PETER BECAME A ROCK"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 49",
+            "en": "Chapter 49 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b50",
+          "cn": 50,
+          "t": {
+            "it": "SAULO DI TARSO CAMBIÒ RADICALMENTE",
+            "en": "SAUL OF TARSUS CHANGED RADICALLY"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 50",
+            "en": "Chapter 50 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b51",
+          "cn": 51,
+          "t": {
+            "it": "BARNABA FU FIGLIO DI CONFORTO",
+            "en": "BARNABAS WAS A SON OF COMFORT"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 51",
+            "en": "Chapter 51 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b52",
+          "cn": 52,
+          "t": {
+            "it": "MARCO FU UTILE NEL MINISTERO",
+            "en": "MARK WAS USEFUL IN THE MINISTRY"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 52",
+            "en": "Chapter 52 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b53",
+          "cn": 53,
+          "t": {
+            "it": "PAOLO ESORTÒ A FARSI CORAGGIO",
+            "en": "PAUL URGED OTHERS TO TAKE COURAGE"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 53",
+            "en": "Chapter 53 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        },
+        {
+          "id": "b54",
+          "cn": 54,
+          "t": {
+            "it": "L’APOSTOLO GIOVANNI EBBE CORAGGIO IN TEMPI BUI",
+            "en": "THE APOSTLE JOHN HAD COURAGE IN DARK TIMES"
+          },
+          "em": "📖",
+          "s": "https://wol.jw.org/it/wol/publication/r6/lp-i/wcg",
+          "w": "wol.jw.org",
+          "n": {
+            "it": "Cammina coraggiosamente con Dio, cap. 54",
+            "en": "Chapter 54 of the Italian book «Cammina coraggiosamente con Dio» (wol.jw.org)"
+          }
+        }
+      ]
+    },
+    {
+      "k": "spo",
+      "em": "⚽",
+      "nm": {
+        "it": "Sport",
+        "en": "Sports"
+      },
+      "ds": "Gazzetta · Treccani · Eurosport",
+      "srcs": [
+        "https://www.gazzetta.it/storie/",
+        "https://www.treccani.it/enciclopedia/sport/",
+        "https://www.eurosport.it/"
+      ],
+      "ph": [
+        {
+          "id": "spo1",
+          "t": {
+            "it": "IL GIRO D’ITALIA PARTÌ DA MILANO",
+            "en": "THE GIRO D’ITALIA LEFT FROM MILAN"
+          },
+          "em": "🚴",
+          "s": "https://www.gazzetta.it/storie/",
+          "w": "Gazzetta dello Sport",
+          "n": {
+            "it": "Il 13 maggio 1909, otto tappe.",
+            "en": "On 13 May 1909, eight stages."
+          }
+        },
+        {
+          "id": "spo2",
+          "t": {
+            "it": "LA GAZZETTA NACQUE DA DUE GIORNALI DI CICLISMO",
+            "en": "LA GAZZETTA WAS BORN FROM TWO CYCLING PAPERS"
+          },
+          "em": "📰",
+          "s": "https://www.gazzetta.it/storie/",
+          "w": "Gazzetta dello Sport",
+          "n": {
+            "it": "Nata nel 1896 da Il Ciclista e La Tripletta.",
+            "en": "Born in 1896 from Il Ciclista and La Tripletta."
+          }
+        },
+        {
+          "id": "spo3",
+          "t": {
+            "it": "LA MARATONA NON ERA NELLE OLIMPIADI ANTICHE",
+            "en": "THE MARATHON DID NOT EXIST IN THE ANCIENT OLYMPICS"
+          },
+          "em": "🏃",
+          "s": "https://www.treccani.it/enciclopedia/sport/",
+          "w": "Treccani",
+          "n": {
+            "it": "Fu inventata a fine Ottocento.",
+            "en": "It was invented in the late 1800s."
+          }
+        },
+        {
+          "id": "spo4",
+          "t": {
+            "it": "LA MARATONA OLIMPICA NACQUE AD ATENE",
+            "en": "THE OLYMPIC MARATHON BEGAN IN ATHENS"
+          },
+          "em": "🏛️",
+          "s": "https://www.treccani.it/enciclopedia/sport/",
+          "w": "Treccani",
+          "n": {
+            "it": "Alle prime Olimpiadi moderne.",
+            "en": "At the first modern Olympics."
+          }
+        },
+        {
+          "id": "spo5",
+          "t": {
+            "it": "AD ANVERSA LA MARATONA FU PIÙ LUNGA",
+            "en": "AT ANTWERP THE MARATHON WAS LONGER"
+          },
+          "em": "🏅",
+          "s": "https://www.eurosport.it/",
+          "w": "Eurosport",
+          "n": {
+            "it": "Anversa 1920: 42 km e 750 m.",
+            "en": "Antwerp 1920: 42 km 750 m."
+          }
+        },
+        {
+          "id": "spo6",
+          "t": {
+            "it": "FAUSTO COPPI VINSE CINQUE GIRI D’ITALIA",
+            "en": "FAUSTO COPPI WON FIVE GIRO D’ITALIA"
+          },
+          "em": "🚴",
+          "s": "https://www.gazzetta.it/storie/",
+          "w": "Gazzetta dello Sport",
+          "n": {
+            "it": "Campione leggendario del ciclismo italiano.",
+            "en": "Legendary Italian cycling champion."
+          }
+        },
+        {
+          "id": "spo7",
+          "t": {
+            "it": "LA MAGLIA ROSA DEBUTTÒ A MILANO",
+            "en": "THE PINK JERSEY DEBUTED IN MILAN"
+          },
+          "em": "🩷",
+          "s": "https://www.gazzetta.it/storie/",
+          "w": "Gazzetta dello Sport",
+          "n": {
+            "it": "Indossata per la prima volta nel 1931 da Learco Guerra.",
+            "en": "First worn in 1931 by Learco Guerra."
+          }
+        },
+        {
+          "id": "spo8",
+          "t": {
+            "it": "IL TENNIS SI GIOCA ANCHE SULL’ERBA",
+            "en": "TENNIS IS ALSO PLAYED ON GRASS COURTS"
+          },
+          "em": "🎾",
+          "s": "https://www.eurosport.it/",
+          "w": "Eurosport",
+          "n": {
+            "it": "Superficie storica dei tornei su prato.",
+            "en": "Historic surface of lawn tournaments."
+          }
+        },
+        {
+          "id": "spo9",
+          "t": {
+            "it": "WIMBLEDON È IL TORNEO PIÙ ANTICO",
+            "en": "WIMBLEDON IS THE OLDEST TENNIS TOURNAMENT"
+          },
+          "em": "🎾",
+          "s": "https://www.treccani.it/enciclopedia/sport/",
+          "w": "Treccani",
+          "n": {
+            "it": "Prima edizione a Londra nel 1877.",
+            "en": "First held in London in 1877."
+          }
+        },
+        {
+          "id": "spo10",
+          "t": {
+            "it": "GINO BARTALI PEDALÒ PER SALVARE VITE",
+            "en": "GINO BARTALI CYCLED TO SAVE MANY LIVES"
+          },
+          "em": "🚴",
+          "s": "https://www.gazzetta.it/storie/",
+          "w": "Gazzetta dello Sport",
+          "n": {
+            "it": "Giusto tra le Nazioni per il coraggio in guerra.",
+            "en": "Honored for his wartime courage."
+          }
+        },
+        {
+          "id": "spo11",
+          "t": {
+            "it": "IL CALCIO HA UNDICI GIOCATORI PER SQUADRA",
+            "en": "FOOTBALL HAS ELEVEN PLAYERS PER TEAM"
+          },
+          "em": "⚽",
+          "s": "https://www.treccani.it/enciclopedia/sport/",
+          "w": "Treccani",
+          "n": {
+            "it": "Regola fondamentale del gioco regolamentare.",
+            "en": "Core rule of association football."
+          }
+        },
+        {
+          "id": "spo12",
+          "t": {
+            "it": "LA FIACCOLA OLIMPICA PARTE DA OLIMPIA",
+            "en": "THE OLYMPIC TORCH STARTS IN OLYMPIA"
+          },
+          "em": "🔥",
+          "s": "https://www.treccani.it/enciclopedia/sport/",
+          "w": "Treccani",
+          "n": {
+            "it": "Accesa in Grecia prima di ogni edizione.",
+            "en": "Lit in Greece before every Games."
+          }
+        },
+        {
+          "id": "spo13",
+          "t": {
+            "it": "PIETRO MENNEA VOLÒ SUI DUECENTO METRI",
+            "en": "PIETRO MENNEA FLEW TWO HUNDRED METERS"
+          },
+          "em": "🏃",
+          "s": "https://www.eurosport.it/",
+          "w": "Eurosport",
+          "n": {
+            "it": "Record mondiale stabilito a Città del Messico nel 1979.",
+            "en": "World record set in Mexico City in 1979."
+          }
+        },
+        {
+          "id": "spo14",
+          "t": {
+            "it": "LA PALLAVOLO NACQUE NEGLI STATI UNITI",
+            "en": "VOLLEYBALL BEGAN IN THE UNITED STATES"
+          },
+          "em": "🏐",
+          "s": "https://www.treccani.it/enciclopedia/sport/",
+          "w": "Treccani",
+          "n": {
+            "it": "Ideata nel 1895 da William Morgan.",
+            "en": "Created in 1895 by William Morgan."
+          }
+        },
+        {
+          "id": "spo15",
+          "t": {
+            "it": "FEDERICA PELLEGRINI REGINA DEL NUOTO",
+            "en": "FEDERICA PELLEGRINI QUEEN OF SWIMMING"
+          },
+          "em": "🏊",
+          "s": "https://www.eurosport.it/",
+          "w": "Eurosport",
+          "n": {
+            "it": "Cinque finali olimpiche consecutive nei 200 stile.",
+            "en": "Five consecutive Olympic finals in 200m freestyle."
+          }
+        },
+        {
+          "id": "spo16",
+          "t": {
+            "it": "IL CANESTRO NEL BASKET È A TRE METRI",
+            "en": "A BASKETBALL HOOP STANDS TEN FEET HIGH"
+          },
+          "em": "🏀",
+          "s": "https://www.eurosport.it/",
+          "w": "Eurosport",
+          "n": {
+            "it": "Altezza ufficiale a 3,05 metri dal suolo.",
+            "en": "Official height at 3.05 meters above the floor."
+          }
+        },
+        {
+          "id": "spo17",
+          "t": {
+            "it": "VALENTINO ROSSI VINSE NOVE TITOLI",
+            "en": "VALENTINO ROSSI WON NINE WORLD TITLES"
+          },
+          "em": "🏍️",
+          "s": "https://www.gazzetta.it/storie/",
+          "w": "Gazzetta dello Sport",
+          "n": {
+            "it": "Carriera leggendaria nel Motomondiale.",
+            "en": "Legendary Grand Prix motorcycle career."
+          }
+        }
+      ]
+    },
+    {
+      "k": "att",
+      "em": "📰",
+      "nm": {
+        "it": "Attualità",
+        "en": "Current affairs"
+      },
+      "ds": "Focus.it · Il Post · TGcom24",
+      "srcs": [
+        "https://www.focus.it/speciali/quante-ne-sai-i-quiz-di-focus",
+        "https://www.ilpost.it/",
+        "https://www.tgcom24.mediaset.it/"
+      ],
+      "ph": [
+        {
+          "id": "att1",
+          "t": {
+            "it": "HARRY KANE VINCE IL PALLONE D’ORO",
+            "en": "HARRY KANE WINS THE BALLON D’OR"
+          },
+          "em": "🏆",
+          "s": "https://www.focusjunior.it/news/harry-kane-vince-il-pallone-doro-2026-chi-e-e-perche-ha-vinto/",
+          "w": "Focus Junior",
+          "n": {
+            "it": "Notizia del 27 ottobre 2026.",
+            "en": "News from 27 October 2026."
+          }
+        },
+        {
+          "id": "att2",
+          "t": {
+            "it": "A DODICI ANNI CREA UNA CITTÀ DA GUINNESS",
+            "en": "AT TWELVE HE BUILDS A RECORD CITY"
+          },
+          "em": "🎮",
+          "s": "https://www.focusjunior.it/news/minecraft-davide-12-anni-citta-da-guinness/",
+          "w": "Focus Junior",
+          "n": {
+            "it": "Notizia del 27 ottobre 2026: Davide, 12 anni.",
+            "en": "News from 27 October 2026: Davide, aged 12."
+          }
+        },
+        {
+          "id": "att3",
+          "t": {
+            "it": "WEBB OSSERVA LE GALASSIE LONTANE",
+            "en": "THE WEBB TELESCOPE SPOTS DISTANT GALAXIES"
+          },
+          "em": "🔭",
+          "s": "https://www.focus.it/speciali/quante-ne-sai-i-quiz-di-focus",
+          "w": "Focus.it",
+          "n": {
+            "it": "Osservazioni nell’infrarosso profondo.",
+            "en": "Deep infrared space observations."
+          }
+        },
+        {
+          "id": "att4",
+          "t": {
+            "it": "CRESCE L’ENERGIA SOLARE IN TUTTA EUROPA",
+            "en": "SOLAR POWER GROWS ACROSS EUROPE"
+          },
+          "em": "☀️",
+          "s": "https://www.ilpost.it/",
+          "w": "Il Post",
+          "n": {
+            "it": "Nuovi impianti fotovoltaici in espansione.",
+            "en": "New solar installations expanding."
+          }
+        },
+        {
+          "id": "att5",
+          "t": {
+            "it": "NUOVE SONDE PREPARANO IL RITORNO SULLA LUNA",
+            "en": "NEW MISSIONS PREPARE THE RETURN TO THE MOON"
+          },
+          "em": "🚀",
+          "s": "https://www.focus.it/speciali/quante-ne-sai-i-quiz-di-focus",
+          "w": "Focus.it",
+          "n": {
+            "it": "Programmi spaziali internazionali verso l’orbita lunare.",
+            "en": "International space programs heading to lunar orbit."
+          }
+        },
+        {
+          "id": "att6",
+          "t": {
+            "it": "PIÙ PARCHI IN CITTÀ CONTRO IL CALDO",
+            "en": "CITIES EXPAND PARKS TO REDUCE URBAN HEAT"
+          },
+          "em": "🌳",
+          "s": "https://www.ilpost.it/",
+          "w": "Il Post",
+          "n": {
+            "it": "Aree verdi per mitigare le isole di calore.",
+            "en": "Green areas to mitigate urban heat islands."
+          }
+        },
+        {
+          "id": "att7",
+          "t": {
+            "it": "LE AUTO ELETTRICHE CRESCONO IN CITTÀ",
+            "en": "ELECTRIC CARS GROW IN MODERN CITIES"
+          },
+          "em": "🔌",
+          "s": "https://www.tgcom24.mediaset.it/",
+          "w": "TGcom24",
+          "n": {
+            "it": "Diffusione delle reti di ricarica urbana.",
+            "en": "Expansion of urban charging networks."
+          }
+        },
+        {
+          "id": "att8",
+          "t": {
+            "it": "LA STAZIONE SPAZIALE GIRA ATTORNO ALLA TERRA",
+            "en": "THE SPACE STATION ORBITS THE EARTH"
+          },
+          "em": "🛰️",
+          "s": "https://www.focus.it/speciali/quante-ne-sai-i-quiz-di-focus",
+          "w": "Focus.it",
+          "n": {
+            "it": "Compie circa sedici orbite ogni giorno.",
+            "en": "Completes around sixteen orbits each day."
+          }
+        },
+        {
+          "id": "att9",
+          "t": {
+            "it": "I TRENI AD ALTA VELOCITÀ UNISCONO LE CITTÀ",
+            "en": "HIGH SPEED TRAINS CONNECT BIG CITIES"
+          },
+          "em": "🚄",
+          "s": "https://www.ilpost.it/",
+          "w": "Il Post",
+          "n": {
+            "it": "Collegamenti rapidi su tutta la rete ferroviaria.",
+            "en": "Fast connections across the rail network."
+          }
+        },
+        {
+          "id": "att10",
+          "t": {
+            "it": "L’ENERGIA EOLICA SFRUTTA LA FORZA DEL VENTO",
+            "en": "WIND POWER HARNESSES THE FORCE OF WIND"
+          },
+          "em": "🌬️",
+          "s": "https://www.focus.it/speciali/quante-ne-sai-i-quiz-di-focus",
+          "w": "Focus.it",
+          "n": {
+            "it": "Fonte rinnovabile pulita diffusa su terra e mare.",
+            "en": "Clean renewable source on land and offshore."
+          }
+        },
+        {
+          "id": "att11",
+          "t": {
+            "it": "IL RICICLO DEL VETRO RISPARMIA ENERGIA",
+            "en": "GLASS RECYCLING SAVES LOTS OF ENERGY"
+          },
+          "em": "♻️",
+          "s": "https://www.ilpost.it/",
+          "w": "Il Post",
+          "n": {
+            "it": "Il vetro si può riciclare infinite volte.",
+            "en": "Glass can be recycled endlessly."
+          }
+        },
+        {
+          "id": "att12",
+          "t": {
+            "it": "MOLTE BIBLIOTECHE OFFRONO LIBRI DIGITALI",
+            "en": "MANY LIBRARIES OFFER DIGITAL EBOOKS"
+          },
+          "em": "📱",
+          "s": "https://www.tgcom24.mediaset.it/",
+          "w": "TGcom24",
+          "n": {
+            "it": "Prestito online accessibile da casa.",
+            "en": "Online book lending accessible from home."
+          }
+        },
+        {
+          "id": "att13",
+          "t": {
+            "it": "I SATELLITI STUDIANO IL CLIMA DEGLI OCEANI",
+            "en": "SATELLITES MONITOR OCEAN TEMPERATURES"
+          },
+          "em": "🛰️",
+          "s": "https://www.focus.it/speciali/quante-ne-sai-i-quiz-di-focus",
+          "w": "Focus.it",
+          "n": {
+            "it": "Rilevano correnti, livello dei mari e temperature.",
+            "en": "Track currents, sea level, and temperatures."
+          }
+        },
+        {
+          "id": "att14",
+          "t": {
+            "it": "I PANNELLI SOLARI PRODUCONO LUCE PULITA",
+            "en": "SOLAR PANELS PRODUCE CLEAN ENERGY"
+          },
+          "em": "🔆",
+          "s": "https://www.ilpost.it/",
+          "w": "Il Post",
+          "n": {
+            "it": "Trasformano la radiazione solare in elettricità.",
+            "en": "Convert sunlight directly into electricity."
+          }
+        },
+        {
+          "id": "att15",
+          "t": {
+            "it": "LA ROBOTICA AIUTA I MEDICI IN SALA OPERATORIA",
+            "en": "ROBOTICS HELPS DOCTORS DURING SURGERY"
+          },
+          "em": "🩺",
+          "s": "https://www.tgcom24.mediaset.it/",
+          "w": "TGcom24",
+          "n": {
+            "it": "Interventi di precisione guidati dai chirurghi.",
+            "en": "High-precision procedures guided by surgeons."
+          }
+        },
+        {
+          "id": "att16",
+          "t": {
+            "it": "NUOVI TELESCOPI ESPLORANO LO SPAZIO",
+            "en": "NEW TELESCOPES SEARCH FOR EXOPLANETS"
+          },
+          "em": "🪐",
+          "s": "https://www.focus.it/speciali/quante-ne-sai-i-quiz-di-focus",
+          "w": "Focus.it",
+          "n": {
+            "it": "Migliaia di esopianeti scoperti fuori dal sistema solare.",
+            "en": "Thousands of exoplanets found beyond our solar system."
+          }
+        },
+        {
+          "id": "att17",
+          "t": {
+            "it": "GLI OCEANI DANNO METÀ DEL NOSTRO OSSIGENO",
+            "en": "OCEANS PRODUCE HALF OF OUR OXYGEN"
+          },
+          "em": "🌊",
+          "s": "https://www.focus.it/speciali/quante-ne-sai-i-quiz-di-focus",
+          "w": "Focus.it",
+          "n": {
+            "it": "Grazie al fitoplancton che vive nelle acque.",
+            "en": "Thanks to ocean phytoplankton."
+          }
+        }
+      ]
+    },
+    {
+      "k": "not",
+      "em": "🌍",
+      "nm": {
+        "it": "Notizie e Fatti dal Mondo",
+        "en": "World news and facts"
+      },
+      "ds": "ANSA · BBC News World",
+      "srcs": [
+        "https://www.ansa.it/",
+        "https://www.bbc.com/news/world"
+      ],
+      "ph": [
+        {
+          "id": "not1",
+          "t": {
+            "it": "GUTENBERG INVENTÒ LA STAMPA A CARATTERI",
+            "en": "GUTENBERG INVENTED THE PRINTING PRESS"
+          },
+          "em": "🖨️",
+          "s": "https://www.ansa.it/",
+          "w": "ANSA",
+          "n": {
+            "it": "Rivoluzionò la diffusione dei libri nel Quattrocento.",
+            "en": "Transformed book publishing in the 15th century."
+          }
+        },
+        {
+          "id": "not2",
+          "t": {
+            "it": "MARCONI TRASMISE IL PRIMO SEGNALE RADIO",
+            "en": "MARCONI SENT THE FIRST RADIO SIGNAL"
+          },
+          "em": "📻",
+          "s": "https://www.ansa.it/",
+          "w": "ANSA",
+          "n": {
+            "it": "Premio Nobel per la Fisica nel 1909.",
+            "en": "Nobel Prize in Physics in 1909."
+          }
+        },
+        {
+          "id": "not3",
+          "t": {
+            "it": "IL CANALE DI SUEZ UNISCE DUE MARI",
+            "en": "THE SUEZ CANAL CONNECTS TWO SEAS"
+          },
+          "em": "🚢",
+          "s": "https://www.bbc.com/news/world",
+          "w": "BBC News",
+          "n": {
+            "it": "Collega il Mar Mediterraneo al Mar Rosso.",
+            "en": "Links the Mediterranean Sea and the Red Sea."
+          }
+        },
+        {
+          "id": "not4",
+          "t": {
+            "it": "NEIL ARMSTRONG CAMMINÒ SULLA LUNA",
+            "en": "NEIL ARMSTRONG WALKED ON THE MOON"
+          },
+          "em": "🌕",
+          "s": "https://www.bbc.com/news/world",
+          "w": "BBC News",
+          "n": {
+            "it": "Missione Apollo 11 del luglio 1969.",
+            "en": "Apollo 11 mission in July 1969."
+          }
+        },
+        {
+          "id": "not5",
+          "t": {
+            "it": "LA TORRE EIFFEL APRÌ A PARIGI PER LA FIERA",
+            "en": "THE EIFFEL TOWER OPENED FOR A WORLD FAIR"
+          },
+          "em": "🗼",
+          "s": "https://www.bbc.com/news/world",
+          "w": "BBC News",
+          "n": {
+            "it": "Inaugurata a Parigi nel 1889.",
+            "en": "Opened in Paris in 1889."
+          }
+        },
+        {
+          "id": "not6",
+          "t": {
+            "it": "IL MURO DI BERLINO CADDE IN AUTUNNO",
+            "en": "THE BERLIN WALL FELL IN NOVEMBER"
+          },
+          "em": "🧱",
+          "s": "https://www.bbc.com/news/world",
+          "w": "BBC News",
+          "n": {
+            "it": "Il 9 novembre 1989 segnò una svolta storica.",
+            "en": "9 November 1989 marked a historic turning point."
+          }
+        },
+        {
+          "id": "not7",
+          "t": {
+            "it": "MARIE CURIE VINSE DUE PREMI NOBEL",
+            "en": "MARIE CURIE WON TWO NOBEL PRIZES"
+          },
+          "em": "🧪",
+          "s": "https://www.bbc.com/news/world",
+          "w": "BBC News",
+          "n": {
+            "it": "Premiata in Fisica nel 1903 e in Chimica nel 1911.",
+            "en": "Awarded in Physics (1903) and Chemistry (1911)."
+          }
+        },
+        {
+          "id": "not8",
+          "t": {
+            "it": "IL TUNNEL DELLA MANICA UNISCE DUE PAESI",
+            "en": "THE CHANNEL TUNNEL LINKS TWO NATIONS"
+          },
+          "em": "🚆",
+          "s": "https://www.bbc.com/news/world",
+          "w": "BBC News",
+          "n": {
+            "it": "Collega Regno Unito e Francia sotto il mare dal 1994.",
+            "en": "Connects the UK and France beneath the sea since 1994."
+          }
+        },
+        {
+          "id": "not9",
+          "t": {
+            "it": "IL PRIMO TELEGRAMMA VIAGGIÒ IN CODICE MORSE",
+            "en": "THE FIRST TELEGRAM USED MORSE CODE"
+          },
+          "em": "✉️",
+          "s": "https://www.ansa.it/",
+          "w": "ANSA",
+          "n": {
+            "it": "Trasmesso da Samuel Morse nel 1844.",
+            "en": "Transmitted by Samuel Morse in 1844."
+          }
+        },
+        {
+          "id": "not10",
+          "t": {
+            "it": "ROALD AMUNDSEN RAGGIUNSE IL POLO SUD",
+            "en": "ROALD AMUNDSEN REACHED THE SOUTH POLE"
+          },
+          "em": "🧭",
+          "s": "https://www.bbc.com/news/world",
+          "w": "BBC News",
+          "n": {
+            "it": "Prima spedizione a raggiungere il Polo Sud nel 1911.",
+            "en": "First expedition to reach the South Pole in 1911."
+          }
+        },
+        {
+          "id": "not11",
+          "t": {
+            "it": "IL PALAZZO DELL’ONU SORGE A NEW YORK",
+            "en": "THE UNITED NATIONS OPENED IN NEW YORK"
+          },
+          "em": "🇺🇳",
+          "s": "https://www.ansa.it/",
+          "w": "ANSA",
+          "n": {
+            "it": "Organizzazione fondata nel 1945.",
+            "en": "Organization founded in 1945."
+          }
+        },
+        {
+          "id": "not12",
+          "t": {
+            "it": "CRISTOFORO COLOMBO SALPÒ DALLA SPAGNA",
+            "en": "CHRISTOPHER COLUMBUS SAILED FROM SPAIN"
+          },
+          "em": "⛵",
+          "s": "https://www.ansa.it/",
+          "w": "ANSA",
+          "n": {
+            "it": "La spedizione partì nell’agosto 1492.",
+            "en": "The voyage departed in August 1492."
+          }
+        },
+        {
+          "id": "not13",
+          "t": {
+            "it": "MAGELLANO GUIDÒ IL PRIMO GIRO DEL MONDO",
+            "en": "MAGELLAN LED THE FIRST WORLD VOYAGE"
+          },
+          "em": "🗺️",
+          "s": "https://www.bbc.com/news/world",
+          "w": "BBC News",
+          "n": {
+            "it": "Impresa completata da Elcano nel 1522.",
+            "en": "Circumnavigation completed in 1522."
+          }
+        },
+        {
+          "id": "not14",
+          "t": {
+            "it": "LO SBARCO IN NORMANDIA CAMBIÒ LA STORIA",
+            "en": "THE NORMANDY LANDINGS CHANGED HISTORY"
+          },
+          "em": "🌍",
+          "s": "https://www.bbc.com/news/world",
+          "w": "BBC News",
+          "n": {
+            "it": "Operazione alleata del 6 giugno 1944.",
+            "en": "Allied operation on 6 June 1944."
+          }
+        },
+        {
+          "id": "not15",
+          "t": {
+            "it": "LA CARTA FU INVENTATA NELL’ANTICA CINA",
+            "en": "PAPER WAS FIRST INVENTED IN ANCIENT CHINA"
+          },
+          "em": "📜",
+          "s": "https://www.ansa.it/",
+          "w": "ANSA",
+          "n": {
+            "it": "Tradizione attribuita a Cai Lun nel II secolo.",
+            "en": "Credited to Cai Lun in the 2nd century."
+          }
+        },
+        {
+          "id": "not16",
+          "t": {
+            "it": "IL FARO DI ALESSANDRIA GUIDAVA LE NAVI",
+            "en": "THE LIGHTHOUSE OF ALEXANDRIA GUIDED SHIPS"
+          },
+          "em": "🏮",
+          "s": "https://www.ansa.it/",
+          "w": "ANSA",
+          "n": {
+            "it": "Una delle sette meraviglie del mondo antico.",
+            "en": "One of the Seven Wonders of the Ancient World."
+          }
+        },
+        {
+          "id": "not17",
+          "t": {
+            "it": "LA PRIMA OLIMPIADE NACQUE AD ATENE",
+            "en": "THE FIRST MODERN OLYMPICS WERE IN ATHENS"
+          },
+          "em": "🏟️",
+          "s": "https://www.ansa.it/",
+          "w": "ANSA",
+          "n": {
+            "it": "Nel 1896 con quattordici nazioni partecipanti.",
+            "en": "Held in 1896 with fourteen participating nations."
+          }
+        }
+      ]
+    },
+    {
+      "k": "usa",
+      "em": "🎎",
+      "nm": {
+        "it": "Usanze e Origini (Religiose e Culturali)",
+        "en": "Customs and origins (religious and cultural)"
+      },
+      "ds": "Treccani · Finestre sull’Arte · Borghi",
+      "srcs": [
+        "https://www.treccani.it/",
+        "https://www.finestresullarte.info/",
+        "https://borghipiubelliditalia.it/"
+      ],
+      "ph": [
+        {
+          "id": "usa1",
+          "t": {
+            "it": "LA PAROLA BEFANA DERIVA DA EPIFANIA",
+            "en": "THE WORD BEFANA COMES FROM EPIPHANY"
+          },
+          "em": "🧹",
+          "s": "https://www.treccani.it/",
+          "w": "Treccani",
+          "n": {
+            "it": "L’origine del nome sembra essere la parola Epifania.",
+            "en": "The name seems to come from the word Epiphany."
+          }
+        },
+        {
+          "id": "usa2",
+          "t": {
+            "it": "EPIFANIA SIGNIFICA APPARIZIONE",
+            "en": "EPIPHANY MEANS REVELATION"
+          },
+          "em": "⭐",
+          "s": "https://www.treccani.it/",
+          "w": "Treccani",
+          "n": {
+            "it": "Dal greco «Epiphaneia», apparizione.",
+            "en": "From the Greek “Epiphaneia”, revelation."
+          }
+        },
+        {
+          "id": "usa3",
+          "t": {
+            "it": "FERRAGOSTO DERIVA DALLE FERIE DI AUGUSTO",
+            "en": "FERRAGOSTO COMES FROM AUGUSTUS’S HOLIDAYS"
+          },
+          "em": "🏛️",
+          "s": "https://www.treccani.it/",
+          "w": "Treccani",
+          "n": {
+            "it": "Dalle «Feriae Augusti» istituite nel 18 a.C.",
+            "en": "From the “Feriae Augusti” established in 18 BC."
+          }
+        },
+        {
+          "id": "usa4",
+          "t": {
+            "it": "IL CARNEVALE DI VENEZIA HA ORIGINI MEDIEVALI",
+            "en": "THE VENICE CARNIVAL HAS MEDIEVAL ORIGINS"
+          },
+          "em": "🎭",
+          "s": "https://www.finestresullarte.info/",
+          "w": "Finestre sull’Arte",
+          "n": {
+            "it": "Documentato già nel XI secolo.",
+            "en": "Documented as early as the 11th century."
+          }
+        },
+        {
+          "id": "usa5",
+          "t": {
+            "it": "IL BRINDISI RICORDA L’USO DEL PANE TOSTATO",
+            "en": "THE TOAST COMES FROM TOASTED BREAD"
+          },
+          "em": "🥂",
+          "s": "https://www.treccani.it/",
+          "w": "Treccani",
+          "n": {
+            "it": "Si immergeva un crostino di pane nel vino.",
+            "en": "A piece of toasted bread was dipped in wine."
+          }
+        },
+        {
+          "id": "usa6",
+          "t": {
+            "it": "LA PAROLA CIAO DERIVA DAL SALUTO VENETO",
+            "en": "THE GREETING CIAO HAS VENETIAN ORIGINS"
+          },
+          "em": "👋",
+          "s": "https://www.treccani.it/",
+          "w": "Treccani",
+          "n": {
+            "it": "Dall’espressione «s-ciào vostro», cioè schiavo vostro.",
+            "en": "From “s-ciào vostro”, meaning at your service."
+          }
+        },
+        {
+          "id": "usa7",
+          "t": {
+            "it": "IL PALIO DI SIENA SI CORRE IN PIAZZA",
+            "en": "THE PALIO OF SIENA RUNS IN THE SQUARE"
+          },
+          "em": "🐎",
+          "s": "https://borghipiubelliditalia.it/",
+          "w": "Borghi d’Italia",
+          "n": {
+            "it": "Tradizione secolare in Piazza del Campo.",
+            "en": "Centuries-old race in Piazza del Campo."
+          }
+        },
+        {
+          "id": "usa8",
+          "t": {
+            "it": "LA TARANTELLA È UNA DANZA POPOLARE",
+            "en": "TARANTELLA IS A FOLK DANCE FROM THE SOUTH"
+          },
+          "em": "💃",
+          "s": "https://www.treccani.it/",
+          "w": "Treccani",
+          "n": {
+            "it": "Ballo tradizionale legato alle feste popolari.",
+            "en": "Traditional dance rooted in southern festivals."
+          }
+        },
+        {
+          "id": "usa9",
+          "t": {
+            "it": "LE MASCHERE DI VENEZIA SONO DI CARTAPESTA",
+            "en": "VENICE MASKS ARE MADE OF PAPER MACHE"
+          },
+          "em": "🎭",
+          "s": "https://www.finestresullarte.info/",
+          "w": "Finestre sull’Arte",
+          "n": {
+            "it": "Antica arte dei mascherai veneziani.",
+            "en": "Ancient craft of Venetian mask makers."
+          }
+        },
+        {
+          "id": "usa10",
+          "t": {
+            "it": "IL VISCHIO PORTA FORTUNA NELLA TRADIZIONE",
+            "en": "MISTLETOE BRINGS GOOD LUCK IN TRADITION"
+          },
+          "em": "🌿",
+          "s": "https://www.treccani.it/",
+          "w": "Treccani",
+          "n": {
+            "it": "Pianta considerata di buon auspicio fin dall’antichità.",
+            "en": "Plant considered lucky since ancient times."
+          }
+        },
+        {
+          "id": "usa11",
+          "t": {
+            "it": "LO SCAMBIO DEGLI ANELLI SEGNA LE NOZZE",
+            "en": "EXCHANGING RINGS MARKS A WEDDING DAY"
+          },
+          "em": "💍",
+          "s": "https://www.treccani.it/",
+          "w": "Treccani",
+          "n": {
+            "it": "Il cerchio simbolizza un legame senza fine.",
+            "en": "The circle symbolizes an unbroken bond."
+          }
+        },
+        {
+          "id": "usa12",
+          "t": {
+            "it": "I FUOCHI D’ARTIFICIO NACQUERO IN CINA",
+            "en": "FIREWORKS WERE FIRST INVENTED IN CHINA"
+          },
+          "em": "🎆",
+          "s": "https://www.treccani.it/",
+          "w": "Treccani",
+          "n": {
+            "it": "Usati anticamente per scacciare la sfortuna.",
+            "en": "Originally used to ward off bad fortune."
+          }
+        },
+        {
+          "id": "usa13",
+          "t": {
+            "it": "L’ALBERO DI NATALE VIENE DAL NORD EUROPA",
+            "en": "THE CHRISTMAS TREE CAME FROM GERMANY"
+          },
+          "em": "🎄",
+          "s": "https://www.finestresullarte.info/",
+          "w": "Finestre sull’Arte",
+          "n": {
+            "it": "Usanza diffusa in Europa dal XVI secolo.",
+            "en": "Tradition spread across Europe since the 16th century."
+          }
+        },
+        {
+          "id": "usa14",
+          "t": {
+            "it": "IL CORTEO STORICO SFILA NEI BORGHI ANTICHI",
+            "en": "HISTORIC PARADES MARCH IN OLD VILLAGES"
+          },
+          "em": "🏰",
+          "s": "https://borghipiubelliditalia.it/",
+          "w": "Borghi d’Italia",
+          "n": {
+            "it": "Rievocazioni in costume nei centri medievali.",
+            "en": "Costumed pageants in medieval Italian towns."
+          }
+        },
+        {
+          "id": "usa15",
+          "t": {
+            "it": "IL LANCIO DEL RISO AUGURA PROSPERITÀ",
+            "en": "THROWING RICE WISHES COUPLES PROSPERITY"
+          },
+          "em": "🌾",
+          "s": "https://www.treccani.it/",
+          "w": "Treccani",
+          "n": {
+            "it": "Antico rito beneaugurante fuori dalla cerimonia.",
+            "en": "Ancient good-fortune custom after weddings."
+          }
+        },
+        {
+          "id": "usa16",
+          "t": {
+            "it": "LA CORONA D’ALLORO PREMIA I NEOLAUREATI",
+            "en": "LAUREL WREATHS HONOR NEW GRADUATES"
+          },
+          "em": "🎓",
+          "s": "https://www.finestresullarte.info/",
+          "w": "Finestre sull’Arte",
+          "n": {
+            "it": "Nell’antichità incoronava poeti e sapienti.",
+            "en": "In antiquity it crowned poets and scholars."
+          }
+        },
+        {
+          "id": "usa17",
+          "t": {
+            "it": "LA CERIMONIA DEL TÈ È UN RITO GIAPPONESE",
+            "en": "THE TEA CEREMONY IS A JAPANESE CUSTOM"
+          },
+          "em": "🍵",
+          "s": "https://www.treccani.it/",
+          "w": "Treccani",
+          "n": {
+            "it": "Pratica tradizionale ispirata a calma e rispetto.",
+            "en": "Traditional practice rooted in calm and respect."
+          }
+        }
+      ]
+    },
+    {
+      "k": "mob",
+      "em": "🚗",
+      "nm": {
+        "it": "Mobilità",
+        "en": "Mobility"
+      },
+      "ds": "Quattroruote · Museo Scienza · ACI",
+      "srcs": [
+        "https://www.quattroruote.it/",
+        "https://www.museoscienza.org/",
+        "https://www.aci.it/"
+      ],
+      "ph": [
+        {
+          "id": "mob1",
+          "t": {
+            "it": "LA FIAT CINQUECENTO SFILÒ A TORINO",
+            "en": "THE FIAT CINQUECENTO DEBUTED IN TURIN"
+          },
+          "em": "🚗",
+          "s": "https://www.quattroruote.it/",
+          "w": "Quattroruote",
+          "n": {
+            "it": "Il 4 luglio 1957.",
+            "en": "On 4 July 1957."
+          }
+        },
+        {
+          "id": "mob2",
+          "t": {
+            "it": "DANTE GIACOSA CREÒ LA NUOVA FIAT",
+            "en": "DANTE GIACOSA DESIGNED THE NEW FIAT"
+          },
+          "em": "📐",
+          "s": "https://www.quattroruote.it/",
+          "w": "Quattroruote",
+          "n": {
+            "it": "Era il progettista della Nuova 500 del 1957.",
+            "en": "He was the designer of the 1957 Nuova 500."
+          }
+        },
+        {
+          "id": "mob3",
+          "t": {
+            "it": "LA NUOVA FIAT AVEVA QUATTRO POSTI",
+            "en": "THE NEW FIAT SEATED FOUR PEOPLE"
+          },
+          "em": "🚙",
+          "s": "https://www.quattroruote.it/",
+          "w": "Quattroruote",
+          "n": {
+            "it": "Il design massimizzava lo spazio interno.",
+            "en": "The design maximised the interior space."
+          }
+        },
+        {
+          "id": "mob4",
+          "t": {
+            "it": "LA VESPA PIAGGIO DEBUTTÒ IN PRIMAVERA",
+            "en": "THE PIAGGIO VESPA DEBUTED IN SPRING"
+          },
+          "em": "🛵",
+          "s": "https://www.museoscienza.org/",
+          "w": "Museo Scienza",
+          "n": {
+            "it": "Brevettata da Corradino D’Ascanio nell’aprile 1946.",
+            "en": "Patented by Corradino D’Ascanio in April 1946."
+          }
+        },
+        {
+          "id": "mob5",
+          "t": {
+            "it": "LA BICICLETTA NACQUE CON LA DRAISINA",
+            "en": "THE BICYCLE BEGAN WITH THE DRAISINE"
+          },
+          "em": "🚲",
+          "s": "https://www.museoscienza.org/",
+          "w": "Museo Scienza",
+          "n": {
+            "it": "Inventata da Karl Drais senza pedali.",
+            "en": "Invented by Karl Drais without pedals."
+          }
+        },
+        {
+          "id": "mob6",
+          "t": {
+            "it": "IL SEMAFORO ELETTRICO ESORDÌ IN OHIO",
+            "en": "THE ELECTRIC TRAFFIC LIGHT BEGAN IN OHIO"
+          },
+          "em": "🚦",
+          "s": "https://www.aci.it/",
+          "w": "ACI",
+          "n": {
+            "it": "Installato il 5 agosto 1914 in Ohio.",
+            "en": "Installed on 5 August 1914 in Cleveland, Ohio."
+          }
+        },
+        {
+          "id": "mob7",
+          "t": {
+            "it": "IL TRENO A VAPORE APRÌ L’ERA DEI VIAGGI",
+            "en": "THE STEAM TRAIN OPENED A NEW TRAVEL ERA"
+          },
+          "em": "🚂",
+          "s": "https://www.museoscienza.org/",
+          "w": "Museo Scienza",
+          "n": {
+            "it": "Le prime linee passeggeri nacquero nell’Ottocento.",
+            "en": "The first passenger railways began in the 1800s."
+          }
+        },
+        {
+          "id": "mob8",
+          "t": {
+            "it": "IL METRO DI LONDRA FU IL PRIMO AL MONDO",
+            "en": "LONDON OPENED THE FIRST SUBWAY LINE"
+          },
+          "em": "🚇",
+          "s": "https://www.museoscienza.org/",
+          "w": "Museo Scienza",
+          "n": {
+            "it": "Inaugurato nel gennaio 1863.",
+            "en": "Opened in January 1863."
+          }
+        },
+        {
+          "id": "mob9",
+          "t": {
+            "it": "LE CINTURE DI SICUREZZA SALVANO LA VITA",
+            "en": "SEAT BELTS SAVE THOUSANDS OF LIVES"
+          },
+          "em": "🦺",
+          "s": "https://www.aci.it/",
+          "w": "ACI",
+          "n": {
+            "it": "Dispositivo essenziale su ogni automobile moderna.",
+            "en": "Essential safety system in every modern car."
+          }
+        },
+        {
+          "id": "mob10",
+          "t": {
+            "it": "I FRATELLI WRIGHT VOLARONO A KITTY HAWK",
+            "en": "THE WRIGHT BROTHERS FLEW AT KITTY HAWK"
+          },
+          "em": "✈️",
+          "s": "https://www.museoscienza.org/",
+          "w": "Museo Scienza",
+          "n": {
+            "it": "Primo volo controllato a motore il 17 dicembre 1903.",
+            "en": "First powered flight on 17 December 1903."
+          }
+        },
+        {
+          "id": "mob11",
+          "t": {
+            "it": "LA BUSSOLA GUIDAVA I NAVIGANTI IN MARE",
+            "en": "THE COMPASS GUIDED SAILORS ACROSS SEAS"
+          },
+          "em": "🧭",
+          "s": "https://www.museoscienza.org/",
+          "w": "Museo Scienza",
+          "n": {
+            "it": "Strumento fondamentale per la navigazione d’altura.",
+            "en": "Essential tool for open-sea navigation."
+          }
+        },
+        {
+          "id": "mob12",
+          "t": {
+            "it": "LE ZEBRE SULLE STRADE PROTEGGONO I PEDONI",
+            "en": "ZEBRA CROSSINGS KEEP WALKERS SAFE"
+          },
+          "em": "🚶",
+          "s": "https://www.aci.it/",
+          "w": "ACI",
+          "n": {
+            "it": "Attraversamenti segnalati nei centri urbani.",
+            "en": "Marked pedestrian crossings in towns and cities."
+          }
+        },
+        {
+          "id": "mob13",
+          "t": {
+            "it": "LO PNEUMATICO AD ARIA INVENTÒ IL COMFORT",
+            "en": "AIR FILLED TIRES MADE ROADS SMOOTHER"
+          },
+          "em": "🛞",
+          "s": "https://www.quattroruote.it/",
+          "w": "Quattroruote",
+          "n": {
+            "it": "Brevetto sviluppato da John Boyd Dunlop nel 1888.",
+            "en": "Patented by John Boyd Dunlop in 1888."
+          }
+        },
+        {
+          "id": "mob14",
+          "t": {
+            "it": "IL CASCO È OBBLIGATORIO IN MOTO E SCOOTER",
+            "en": "HELMETS PROTECT MOTORCYCLE RIDERS"
+          },
+          "em": "🪖",
+          "s": "https://www.aci.it/",
+          "w": "ACI",
+          "n": {
+            "it": "Protezione indispensabile per guidatore e passeggero.",
+            "en": "Vital protection for riders and passengers."
+          }
+        },
+        {
+          "id": "mob15",
+          "t": {
+            "it": "LA FUNIVIA PORTA I VIAGGIATORI IN ALTA QUOTA",
+            "en": "CABLE CARS CARRY PEOPLE UP STEEP PEAKS"
+          },
+          "em": "🚡",
+          "s": "https://www.museoscienza.org/",
+          "w": "Museo Scienza",
+          "n": {
+            "it": "Trasporto a fune ideale per le vette alpine.",
+            "en": "Rope transport built for steep alpine peaks."
+          }
+        },
+        {
+          "id": "mob16",
+          "t": {
+            "it": "IL TRAM ELETTRICO CORRE SU ROTAIE",
+            "en": "ELECTRIC TRAMS GLIDE ON CITY RAILS"
+          },
+          "em": "🚋",
+          "s": "https://www.aci.it/",
+          "w": "ACI",
+          "n": {
+            "it": "Mezzo pubblico storico ed ecologico nelle città.",
+            "en": "Historic clean public transport in many cities."
+          }
+        },
+        {
+          "id": "mob17",
+          "t": {
+            "it": "IL MOTORE IBRIDO UNISCE BENZINA E BATTERIA",
+            "en": "HYBRID ENGINES PAIR FUEL WITH BATTERY"
+          },
+          "em": "🔋",
+          "s": "https://www.quattroruote.it/",
+          "w": "Quattroruote",
+          "n": {
+            "it": "Recupera energia in frenata riducendo i consumi.",
+            "en": "Recovers braking energy to cut fuel consumption."
+          }
+        }
+      ]
+    },
+    {
+      "k": "ani",
+      "em": "🦒",
+      "nm": {
+        "it": "Regno Animale",
+        "en": "Animal kingdom"
+      },
+      "ds": "Focus Junior · WWF · Focus · Animalia · ADW",
+      "srcs": [
+        "https://www.focusjunior.it/category/animali/enciclopedia-degli-animali/",
+        "https://www.wwf.it/pandanews/animali/curiosita/",
+        "https://www.focus.it/ambiente/animali",
+        "https://animalia.bio/it",
+        "https://animaldiversity.org/"
+      ],
+      "ph": [
+        {
+          "id": "ani1",
+          "t": {
+            "it": "LE LUMACHE HANNO QUATTRO NASI",
+            "en": "SNAILS HAVE FOUR NOSES"
+          },
+          "em": "🐌",
+          "s": "https://www.focusjunior.it/category/animali/enciclopedia-degli-animali/",
+          "w": "Focus Junior",
+          "n": {
+            "it": "Due servono per respirare e due per annusare.",
+            "en": "Two are for breathing and two for smelling."
+          }
+        },
+        {
+          "id": "ani2",
+          "t": {
+            "it": "IL DELFINO SENTE SUONI A VENTI CHILOMETRI",
+            "en": "DOLPHINS HEAR SOUNDS TWENTY KM AWAY"
+          },
+          "em": "🐬",
+          "s": "https://www.focusjunior.it/category/animali/enciclopedia-degli-animali/",
+          "w": "Focus Junior",
+          "n": {
+            "it": "Ha un udito così fine da sentire suoni a 20 km.",
+            "en": "Its hearing is so fine it picks up sounds 20 km away."
+          }
+        },
+        {
+          "id": "ani3",
+          "t": {
+            "it": "IL CANGURO USA LA CODA PER BILANCIARSI",
+            "en": "KANGAROOS USE THEIR TAILS TO BALANCE"
+          },
+          "em": "🦘",
+          "s": "https://www.wwf.it/pandanews/animali/curiosita/",
+          "w": "WWF Italia",
+          "n": {
+            "it": "Se gli si solleva la coda non può più saltare.",
+            "en": "Lift its tail and it can no longer hop."
+          }
+        },
+        {
+          "id": "ani4",
+          "t": {
+            "it": "IL PICCOLO DI GIRAFFA NASCE CADENDO DA DUE METRI",
+            "en": "A BABY GIRAFFE IS BORN FALLING TWO METERS"
+          },
+          "em": "🦒",
+          "s": "https://www.focusjunior.it/category/animali/enciclopedia-degli-animali/",
+          "w": "Focus Junior",
+          "n": {
+            "it": "La mamma partorisce in piedi.",
+            "en": "The mother gives birth standing up."
+          }
+        },
+        {
+          "id": "ani5",
+          "t": {
+            "it": "IN INGHILTERRA SI GAREGGIA CON LE LUMACHE",
+            "en": "IN ENGLAND PEOPLE RACE SNAILS"
+          },
+          "em": "🐌",
+          "s": "https://www.focusjunior.it/category/animali/enciclopedia-degli-animali/",
+          "w": "Focus Junior",
+          "n": {
+            "it": "La più famosa è la World Snail Racing Championship.",
+            "en": "The best known is the World Snail Racing Championship."
+          }
+        },
+        {
+          "id": "ani6",
+          "t": {
+            "it": "IL PANDA GIGANTE È ORA UNA SPECIE VULNERABILE",
+            "en": "THE GIANT PANDA IS NOW VULNERABLE"
+          },
+          "em": "🐼",
+          "s": "https://www.wwf.it/pandanews/animali/curiosita/",
+          "w": "WWF Italia",
+          "n": {
+            "it": "Nella lista IUCN è passato da «In pericolo» a «Vulnerabile».",
+            "en": "On the IUCN list it moved from “Endangered” to “Vulnerable”."
+          }
+        },
+        {
+          "id": "ani7",
+          "t": {
+            "it": "IL POLPO HA TRE CUORI E IL SANGUE BLU",
+            "en": "THE OCTOPUS HAS THREE HEARTS AND BLUE BLOOD"
+          },
+          "em": "🐙",
+          "s": "https://www.focus.it/ambiente/animali",
+          "w": "Focus.it",
+          "n": {
+            "it": "Il sangue è blu per l’emocianina.",
+            "en": "Its blood is blue because of hemocyanin."
+          }
+        },
+        {
+          "id": "ani8",
+          "t": {
+            "it": "ARISTOTELE CREDEVA STUPIDI I POLPI",
+            "en": "ARISTOTLE THOUGHT OCTOPUSES WERE STUPID"
+          },
+          "em": "🐙",
+          "s": "https://www.focus.it/ambiente/animali",
+          "w": "Focus.it",
+          "n": {
+            "it": "In realtà i polpi sono molto scaltri.",
+            "en": "In fact octopuses are very cunning."
+          }
+        },
+        {
+          "id": "ani9",
+          "t": {
+            "it": "OGNI BRACCIO DEL POLPO SVOLGE COMPITI DIVERSI",
+            "en": "EACH OCTOPUS ARM DOES DIFFERENT JOBS"
+          },
+          "em": "🐙",
+          "s": "https://animalia.bio/it",
+          "w": "Animalia",
+          "n": {
+            "it": "Il polpo non ha un tentacolo preferito.",
+            "en": "The octopus has no favourite tentacle."
+          }
+        },
+        {
+          "id": "ani10",
+          "t": {
+            "it": "LE API DANZANO PER INDICARE IL NETTARE",
+            "en": "HONEYBEES DANCE TO SHOW WHERE FLOWERS ARE"
+          },
+          "em": "🐝",
+          "s": "https://www.wwf.it/pandanews/animali/curiosita/",
+          "w": "WWF Italia",
+          "n": {
+            "it": "La danza dell’addome comunica distanza e direzione.",
+            "en": "The waggle dance signals distance and direction."
+          }
+        },
+        {
+          "id": "ani11",
+          "t": {
+            "it": "IL CAMALEONTE CAMBIA COLORE CON LA PELLE",
+            "en": "CHAMELEONS CHANGE COLORS WITH THEIR SKIN"
+          },
+          "em": "🦎",
+          "s": "https://animalia.bio/it",
+          "w": "Animalia",
+          "n": {
+            "it": "Esprime umore, temperatura e mimetismo.",
+            "en": "Signals mood, heat control, and camouflage."
+          }
+        },
+        {
+          "id": "ani12",
+          "t": {
+            "it": "LE LONTRE MARINE SI TENGONO PER ZAMPA",
+            "en": "SEA OTTERS HOLD HANDS WHILE SLEEPING"
+          },
+          "em": "🦦",
+          "s": "https://www.wwf.it/pandanews/animali/curiosita/",
+          "w": "WWF Italia",
+          "n": {
+            "it": "Così non vengono trascinate via dalla corrente.",
+            "en": "So currents do not drift them apart while asleep."
+          }
+        },
+        {
+          "id": "ani13",
+          "t": {
+            "it": "IL COLIBRÌ SA VOLARE ANCHE ALL’INDIETRO",
+            "en": "HUMMINGBIRDS CAN EVEN FLY BACKWARDS"
+          },
+          "em": "🐦",
+          "s": "https://animaldiversity.org/",
+          "w": "Animal Diversity",
+          "n": {
+            "it": "Unico uccello capace di volare in tutte le direzioni.",
+            "en": "The only bird able to fly straight backwards."
+          }
+        },
+        {
+          "id": "ani14",
+          "t": {
+            "it": "IL GHEPARDO È IL MAMMIFERO PIÙ VELOCE",
+            "en": "THE CHEETAH IS THE FASTEST LAND ANIMAL"
+          },
+          "em": "🐆",
+          "s": "https://animalia.bio/it",
+          "w": "Animalia",
+          "n": {
+            "it": "Può superare i cento chilometri orari in sprint.",
+            "en": "Capable of bursts above 100 km per hour."
+          }
+        },
+        {
+          "id": "ani15",
+          "t": {
+            "it": "I PINGUINI IMPERATORE COVANO SUL GHIACCIO",
+            "en": "EMPEROR PENGUINS BREED ON ANTARCTIC ICE"
+          },
+          "em": "🐧",
+          "s": "https://www.wwf.it/pandanews/animali/curiosita/",
+          "w": "WWF Italia",
+          "n": {
+            "it": "Il maschio protegge l’uovo per tutto l’inverno.",
+            "en": "Males guard the single egg through winter."
+          }
+        },
+        {
+          "id": "ani16",
+          "t": {
+            "it": "LA BALENOTTERA AZZURRA È ENORME",
+            "en": "THE BLUE WHALE IS THE LARGEST ANIMAL EVER"
+          },
+          "em": "🐋",
+          "s": "https://animaldiversity.org/",
+          "w": "Animal Diversity",
+          "n": {
+            "it": "Può superare i trenta metri di lunghezza.",
+            "en": "Can exceed thirty meters in length."
+          }
+        },
+        {
+          "id": "ani17",
+          "t": {
+            "it": "IL GUFO RUOTA LA TESTA QUASI DEL TUTTO",
+            "en": "OWLS CAN TURN THEIR HEADS ALMOST AROUND"
+          },
+          "em": "🦉",
+          "s": "https://www.focusjunior.it/category/animali/enciclopedia-degli-animali/",
+          "w": "Focus Junior",
+          "n": {
+            "it": "Fino a 270 gradi grazie alle quattordici vertebre.",
+            "en": "Up to 270 degrees thanks to extra neck vertebrae."
+          }
+        },
+        {
+          "id": "ani18",
+          "t": {
+            "it": "LE FORMICHE SOLLEVANO PESI MOLTO GRANDI",
+            "en": "ANTS CAN LIFT MANY TIMES THEIR OWN WEIGHT"
+          },
+          "em": "🐜",
+          "s": "https://animaldiversity.org/",
+          "w": "Animal Diversity",
+          "n": {
+            "it": "Fino a cinquanta volte il proprio peso corporeo.",
+            "en": "Up to fifty times their own body weight."
+          }
+        },
+        {
+          "id": "ani19",
+          "t": {
+            "it": "IL FENICOTTERO DIVENTA ROSA CON IL CIBO",
+            "en": "FLAMINGOS TURN PINK FROM THEIR DIET"
+          },
+          "em": "🦩",
+          "s": "https://www.focus.it/ambiente/animali",
+          "w": "Focus.it",
+          "n": {
+            "it": "Il colore deriva dai pigmenti di alghe e crostacei.",
+            "en": "Pigments in algae and shrimp color their feathers."
+          }
+        },
+        {
+          "id": "ani20",
+          "t": {
+            "it": "IL CASTORO COSTRUISCE DIGHE CON I RAMI",
+            "en": "BEAVERS BUILD STRONG DAMS USING BRANCHES"
+          },
+          "em": "🦫",
+          "s": "https://animalia.bio/it",
+          "w": "Animalia",
+          "n": {
+            "it": "Crea stagni sicuri dove riparare la tana.",
+            "en": "Creates calm ponds to protect their lodges."
+          }
+        }
+      ]
+    },
+    {
+      "k": "cin",
+      "em": "🎬",
+      "nm": {
+        "it": "Cinema, Serie TV e Spettacolo",
+        "en": "Cinema, TV series and entertainment"
+      },
+      "ds": "MYmovies.it",
+      "srcs": [
+        "https://www.mymovies.it/"
+      ],
+      "ph": [
+        {
+          "id": "cin1",
+          "t": {
+            "it": "I FRATELLI LUMIÈRE CREARONO IL CINEMA",
+            "en": "THE LUMIÈRE BROTHERS INVENTED CINEMA"
+          },
+          "em": "📽️",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Prima proiezione pubblica a Parigi nel 1895.",
+            "en": "First public screening in Paris in 1895."
+          }
+        },
+        {
+          "id": "cin2",
+          "t": {
+            "it": "CHARLIE CHAPLIN RESE CELEBRE CHARLOT",
+            "en": "CHARLIE CHAPLIN CREATED THE TRAMP"
+          },
+          "em": "🎩",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Icona immortale del cinema muto.",
+            "en": "Timeless icon of the silent film era."
+          }
+        },
+        {
+          "id": "cin3",
+          "t": {
+            "it": "FEDERICO FELLINI VINSE QUATTRO OSCAR",
+            "en": "FEDERICO FELLINI WON FOUR ACADEMY AWARDS"
+          },
+          "em": "🏆",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Più l’Oscar alla carriera nel 1993.",
+            "en": "Plus an Honorary Academy Award in 1993."
+          }
+        },
+        {
+          "id": "cin4",
+          "t": {
+            "it": "ROBERTO BENIGNI CONQUISTÒ HOLLYWOOD",
+            "en": "ROBERTO BENIGNI CHARMED HOLLYWOOD"
+          },
+          "em": "🎭",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Tre premi Oscar per «La vita è bella».",
+            "en": "Three Academy Awards for “Life Is Beautiful”."
+          }
+        },
+        {
+          "id": "cin5",
+          "t": {
+            "it": "ENNIO MORRICONE FIRMÒ MUSICHE DA OSCAR",
+            "en": "ENNIO MORRICONE WROTE ICONIC FILM SCORES"
+          },
+          "em": "🎼",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Oltre quattrocento musiche per cinema e TV.",
+            "en": "Over four hundred scores for cinema and TV."
+          }
+        },
+        {
+          "id": "cin6",
+          "t": {
+            "it": "CINECITTÀ A ROMA È LA FABBRICA DEI SOGNI",
+            "en": "CINECITTÀ IN ROME IS ITALY’S FILM CITY"
+          },
+          "em": "🎬",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Inaugurata a Roma nel 1937.",
+            "en": "Opened in Rome in 1937."
+          }
+        },
+        {
+          "id": "cin7",
+          "t": {
+            "it": "LA MOSTRA DEL CINEMA SI TIENE A VENEZIA",
+            "en": "THE VENICE FILM FESTIVAL IS THE OLDEST"
+          },
+          "em": "🦁",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Fondata nel 1932 al Lido di Venezia.",
+            "en": "Founded in 1932 on the Venice Lido."
+          }
+        },
+        {
+          "id": "cin8",
+          "t": {
+            "it": "IL LEONE D’ORO PREMIA IL MIGLIOR FILM",
+            "en": "THE GOLDEN LION HONORS THE BEST FILM"
+          },
+          "em": "🦁",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Massimo riconoscimento del festival di Venezia.",
+            "en": "Highest prize awarded at the Venice Festival."
+          }
+        },
+        {
+          "id": "cin9",
+          "t": {
+            "it": "TOTÒ FU IL PRINCIPE DELLA RISATA ITALIANA",
+            "en": "TOTÒ WAS THE PRINCE OF ITALIAN COMEDY"
+          },
+          "em": "😄",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Protagonista di quasi cento film indimenticabili.",
+            "en": "Starred in nearly a hundred classic films."
+          }
+        },
+        {
+          "id": "cin10",
+          "t": {
+            "it": "PINOCCHIO DI DISNEY USCÌ NEI CINEMA",
+            "en": "DISNEY RELEASED PINOCCHIO AS A CLASSIC"
+          },
+          "em": "🎨",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Secondo lungometraggio animato Disney del 1940.",
+            "en": "Disney’s second animated feature in 1940."
+          }
+        },
+        {
+          "id": "cin11",
+          "t": {
+            "it": "DOPPIAGGIO ITALIANO FAMOSO OVUNQUE",
+            "en": "ITALIAN VOICE ACTORS ARE WORLD RENOWNED"
+          },
+          "em": "🎙️",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Scuola storica di interpretazione vocale dal 1932.",
+            "en": "Storied voice-acting tradition since 1932."
+          }
+        },
+        {
+          "id": "cin12",
+          "t": {
+            "it": "LE SERIE TV RACCONTANO LUNGHE STORIE",
+            "en": "TELEVISION SERIES TELL LONG STORIES"
+          },
+          "em": "📺",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Racconti divisi in episodi e stagioni.",
+            "en": "Stories told across episodes and seasons."
+          }
+        },
+        {
+          "id": "cin13",
+          "t": {
+            "it": "ALBERTO SORDI FU UN VOLTO DI ROMA",
+            "en": "ALBERTO SORDI WAS AN ICON OF ROME"
+          },
+          "em": "🎭",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Maestro della commedia all’italiana.",
+            "en": "Master of Italian-style comedy."
+          }
+        },
+        {
+          "id": "cin14",
+          "t": {
+            "it": "SOPHIA LOREN VINSE L’OSCAR PER LA CIOCIARA",
+            "en": "SOPHIA LOREN WON THE OSCAR FOR TWO WOMEN"
+          },
+          "em": "🌟",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Prima attrice premiata per un film non in inglese.",
+            "en": "First actress awarded for a non-English film."
+          }
+        },
+        {
+          "id": "cin15",
+          "t": {
+            "it": "LA COMMEDIA DELL’ARTE USAVA LE MASCHERE",
+            "en": "COMMEDIA DELL’ARTE FEATURED STOCK MASKS"
+          },
+          "em": "🎭",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Arlecchino e Pulcinella nacquero sui palchi italiani.",
+            "en": "Harlequin and Pulcinella began on Italian stages."
+          }
+        },
+        {
+          "id": "cin16",
+          "t": {
+            "it": "IL TEATRO ALLA SCALA SORGE A MILANO",
+            "en": "LA SCALA OPERA HOUSE STANDS IN MILAN"
+          },
+          "em": "🎶",
+          "s": "https://www.mymovies.it/",
+          "w": "MYmovies",
+          "n": {
+            "it": "Inaugurato nel 1778, tempio mondiale della lirica.",
+            "en": "Opened in 1778, renowned temple of opera."
+          }
+        }
+      ]
+    },
+    {
+      "k": "lin",
+      "em": "📚",
+      "nm": {
+        "it": "Lingua Italiana, Proverbi ed Etimologia",
+        "en": "Italian language, proverbs and etymology"
+      },
+      "ds": "Accademia della Crusca",
+      "srcs": [
+        "https://www.accademiadellacrusca.it/"
+      ],
+      "ph": [
+        {
+          "id": "lin1",
+          "t": {
+            "it": "CHI DORME NON PIGLIA PESCI",
+            "en": "THE EARLY BIRD CATCHES THE WORM"
+          },
+          "em": "🐟",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "Proverbio che invita alla prontezza e all’azione.",
+            "en": "Proverb encouraging prompt action."
+          }
+        },
+        {
+          "id": "lin2",
+          "t": {
+            "it": "TRA IL DIRE E IL FARE C’È DI MEZZO IL MARE",
+            "en": "EASIER SAID THAN ACTUALLY DONE"
+          },
+          "em": "🌊",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "Promettere è facile, agire richiede impegno.",
+            "en": "Plans are easy; putting them in action takes effort."
+          }
+        },
+        {
+          "id": "lin3",
+          "t": {
+            "it": "L’ABITO NON FA IL MONACO",
+            "en": "DO NOT JUDGE A BOOK BY ITS COVER"
+          },
+          "em": "📖",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "Non bisogna giudicare dalle sole apparenze.",
+            "en": "Never judge solely by outward appearance."
+          }
+        },
+        {
+          "id": "lin4",
+          "t": {
+            "it": "CHI VA PIANO VA SANO E VA LONTANO",
+            "en": "SLOW AND STEADY WINS THE LONG RACE"
+          },
+          "em": "🐢",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "La costanza e la calma portano risultati migliori.",
+            "en": "Patience and steadiness bring lasting success."
+          }
+        },
+        {
+          "id": "lin5",
+          "t": {
+            "it": "TUTTO IL MONDO È PAESE",
+            "en": "PEOPLE ARE SIMILAR EVERYWHERE"
+          },
+          "em": "🌍",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "Abitudini e sentimenti umani si somigliano ovunque.",
+            "en": "Human nature shares the same traits everywhere."
+          }
+        },
+        {
+          "id": "lin6",
+          "t": {
+            "it": "RIDE BENE CHI RIDE ULTIMO",
+            "en": "HE WHO LAUGHS LAST LAUGHS BEST"
+          },
+          "em": "😊",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "Conta il risultato finale, non i vantaggi iniziali.",
+            "en": "The final outcome matters more than an early lead."
+          }
+        },
+        {
+          "id": "lin7",
+          "t": {
+            "it": "L’ACCADEMIA DELLA CRUSCA TUTELA LA LINGUA",
+            "en": "ACCADEMIA DELLA CRUSCA GUARDS ITALIAN"
+          },
+          "em": "📚",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "Fondata a Firenze nel 1583, studia l’italiano.",
+            "en": "Founded in Florence in 1583 to study Italian."
+          }
+        },
+        {
+          "id": "lin8",
+          "t": {
+            "it": "DANTE ALIGHIERI È IL PADRE DELLA LINGUA",
+            "en": "DANTE ALIGHIERI SHAPED MODERN ITALIAN"
+          },
+          "em": "✒️",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "Il suo volgare toscano gettò le basi dell’italiano.",
+            "en": "His Tuscan vernacular shaped the Italian language."
+          }
+        },
+        {
+          "id": "lin9",
+          "t": {
+            "it": "IL VOCABOLARIO RACCOGLIE LE PAROLE D’USO",
+            "en": "DICTIONARIES COLLECT EVERYDAY WORDS"
+          },
+          "em": "📕",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "Il primo Vocabolario della Crusca uscì nel 1612.",
+            "en": "The first Crusca dictionary came out in 1612."
+          }
+        },
+        {
+          "id": "lin10",
+          "t": {
+            "it": "LA PAROLA SALARIO DERIVA DAL SALE ANTICO",
+            "en": "THE WORD SALARY COMES FROM ANCIENT SALT"
+          },
+          "em": "🧂",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "Dal latino salarium, razione di sale dei soldati.",
+            "en": "From Latin salarium, a Roman salt allowance."
+          }
+        },
+        {
+          "id": "lin11",
+          "t": {
+            "it": "LA PAROLA CANDIDATO VIENE DA VESTE BIANCA",
+            "en": "CANDIDATE COMES FROM A WHITE ROBE"
+          },
+          "em": "🕊️",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "Nell’antica Roma chi chiedeva voti vestiva di bianco.",
+            "en": "In ancient Rome office seekers wore white togas."
+          }
+        },
+        {
+          "id": "lin12",
+          "t": {
+            "it": "NON TUTTE LE CIAMBELLE RIESCONO COL BUCO",
+            "en": "NOT EVERYTHING TURNS OUT PERFECTLY"
+          },
+          "em": "🍩",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "Anche i piani migliori possono avere imprevisti.",
+            "en": "Even careful plans can turn out differently."
+          }
+        },
+        {
+          "id": "lin13",
+          "t": {
+            "it": "UNA RONDINE NON FA PRIMAVERA",
+            "en": "ONE SWALLOW DOES NOT MAKE A SUMMER"
+          },
+          "em": "🐦",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "Un singolo indizio non basta a trarre conclusioni.",
+            "en": "A single sign is not enough to prove a trend."
+          }
+        },
+        {
+          "id": "lin14",
+          "t": {
+            "it": "DOVE C’È VOLONTÀ C’È SEMPRE UNA STRADA",
+            "en": "WHERE THERE IS A WILL THERE IS A WAY"
+          },
+          "em": "🧭",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "La determinazione aiuta a superare gli ostacoli.",
+            "en": "Determination helps overcome hard obstacles."
+          }
+        },
+        {
+          "id": "lin15",
+          "t": {
+            "it": "MEGLIO UN UOVO OGGI CHE UNA GALLINA DOMANI",
+            "en": "A BIRD IN THE HAND IS WORTH TWO"
+          },
+          "em": "🥚",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "Conviene tenere il certo invece dell’incerto.",
+            "en": "What is certain now beats an uncertain promise."
+          }
+        },
+        {
+          "id": "lin16",
+          "t": {
+            "it": "LA PAROLA ALFABETO UNISCE ALFA E BETA",
+            "en": "THE WORD ALPHABET JOINS ALPHA AND BETA"
+          },
+          "em": "🔤",
+          "s": "https://www.accademiadellacrusca.it/",
+          "w": "Accademia della Crusca",
+          "n": {
+            "it": "Prende il nome dalle prime due lettere greche.",
+            "en": "Named after the first two letters of Greek."
+          }
+        }
+      ]
+    },
+    {
+      "k": "geo",
+      "em": "🗺️",
+      "nm": {
+        "it": "Geografia e Record del Mondo",
+        "en": "Geography and world records"
+      },
+      "ds": "Guinness World Records",
+      "srcs": [
+        "https://www.guinnessworldrecords.com/"
+      ],
+      "ph": [
+        {
+          "id": "agg1",
+          "t": {
+            "it": "ROBERT WADLOW: L’UOMO PIÙ ALTO DI SEMPRE",
+            "en": "ROBERT WADLOW IS THE TALLEST MAN EVER"
+          },
+          "em": "📏",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "272 cm, misurato il 27 giugno 1940.",
+            "en": "272 cm, measured on 27 June 1940."
+          }
+        },
+        {
+          "id": "agg2",
+          "t": {
+            "it": "ROBERT WADLOW ARRIVÒ A DUE METRI E SETTANTADUE",
+            "en": "ROBERT WADLOW REACHED TWO METERS SEVENTY TWO"
+          },
+          "em": "📏",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "2,72 metri (8 ft 11,1 in).",
+            "en": "2.72 metres (8 ft 11.1 in)."
+          }
+        },
+        {
+          "id": "agg3",
+          "t": {
+            "it": "IL PRIMO LIBRO GUINNESS USCÌ A LONDRA",
+            "en": "THE FIRST GUINNESS BOOK CAME OUT"
+          },
+          "em": "📖",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "La prima edizione uscì nel 1955.",
+            "en": "The first edition came out in 1955."
+          }
+        },
+        {
+          "id": "geo4",
+          "t": {
+            "it": "L’EVEREST È LA MONTAGNA PIÙ ALTA AL MONDO",
+            "en": "MOUNT EVEREST IS THE TALLEST MOUNTAIN"
+          },
+          "em": "🏔️",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "La vetta raggiunge 8.848 metri sull’Himalaya.",
+            "en": "The peak rises 8,848 meters in the Himalayas."
+          }
+        },
+        {
+          "id": "geo5",
+          "t": {
+            "it": "IL NILO ATTRAVERSA L’AFRICA FINO AL MARE",
+            "en": "THE NILE RIVER FLOWS NORTH TO THE SEA"
+          },
+          "em": "🏞️",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "Lungo oltre 6.600 km attraverso undici paesi.",
+            "en": "Over 6,600 km long across eleven countries."
+          }
+        },
+        {
+          "id": "geo6",
+          "t": {
+            "it": "IL RIO DELLE AMAZZONI PORTA PIÙ ACQUA",
+            "en": "THE AMAZON RIVER CARRIES THE MOST WATER"
+          },
+          "em": "🌊",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "Il bacino idrografico più grande del pianeta.",
+            "en": "Largest river drainage basin on Earth."
+          }
+        },
+        {
+          "id": "geo7",
+          "t": {
+            "it": "L’OCEANO PACIFICO È IL PIÙ VASTO",
+            "en": "THE PACIFIC OCEAN IS THE LARGEST ONE"
+          },
+          "em": "🌏",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "Copre quasi un terzo della superficie terrestre.",
+            "en": "Covers nearly a third of Earth’s surface."
+          }
+        },
+        {
+          "id": "geo8",
+          "t": {
+            "it": "LA FOSSA DELLE MARIANNE È IL PUNTO PIÙ FONDO",
+            "en": "THE MARIANA TRENCH IS THE DEEPEST PLACE"
+          },
+          "em": "🌊",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "Scende quasi a undicimila metri sotto il mare.",
+            "en": "Reaches nearly 11,000 meters beneath the sea."
+          }
+        },
+        {
+          "id": "geo9",
+          "t": {
+            "it": "IL DESERTO DEL SAHARA È IL PIÙ CALDO",
+            "en": "THE SAHARA IS THE LARGEST HOT DESERT"
+          },
+          "em": "🏜️",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "Si estende per circa nove milioni di km quadrati.",
+            "en": "Spans roughly nine million square kilometers."
+          }
+        },
+        {
+          "id": "geo10",
+          "t": {
+            "it": "LA GROENLANDIA È L’ISOLA PIÙ GRANDE",
+            "en": "GREENLAND IS THE WORLD’S LARGEST ISLAND"
+          },
+          "em": "🧊",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "Grande oltre due milioni di chilometri quadrati.",
+            "en": "Over two million square kilometers in area."
+          }
+        },
+        {
+          "id": "geo11",
+          "t": {
+            "it": "IL MONTE BIANCO È LA VETTA DELLE ALPI",
+            "en": "MONT BLANC IS THE HIGHEST ALPINE PEAK"
+          },
+          "em": "🏔️",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "Cima alpina di 4.808 metri tra Italia e Francia.",
+            "en": "Alpine summit of 4,808 meters between Italy and France."
+          }
+        },
+        {
+          "id": "geo12",
+          "t": {
+            "it": "ROMA È CHIAMATA LA CITTÀ ETERNA",
+            "en": "ROME IS KNOWN AS THE ETERNAL CITY"
+          },
+          "em": "🏛️",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "Quasi tremila anni di storia e monumenti.",
+            "en": "Nearly three millennia of history and monuments."
+          }
+        },
+        {
+          "id": "geo13",
+          "t": {
+            "it": "GIBILTERRA SEPARA DUE CONTINENTI",
+            "en": "GIBRALTAR STRAIT SEPARATES TWO CONTINENTS"
+          },
+          "em": "🗺️",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "Stretto braccio di mare tra Europa e Africa.",
+            "en": "Narrow strait dividing Europe and Africa."
+          }
+        },
+        {
+          "id": "geo14",
+          "t": {
+            "it": "IL LAGO BAIKAL CONTIENE PIÙ ACQUA DOLCE",
+            "en": "LAKE BAIKAL HOLDS THE MOST FRESH WATER"
+          },
+          "em": "💧",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "Il lago più profondo del mondo in Siberia.",
+            "en": "World’s deepest freshwater lake in Siberia."
+          }
+        },
+        {
+          "id": "geo15",
+          "t": {
+            "it": "IL SALTO ANGEL IN VENEZUELA È IL PIÙ ALTO",
+            "en": "ANGEL FALLS IN VENEZUELA IS THE TALLEST"
+          },
+          "em": "💦",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "La cascata più alta della Terra con 979 metri.",
+            "en": "Earth’s tallest waterfall at 979 meters."
+          }
+        },
+        {
+          "id": "geo16",
+          "t": {
+            "it": "L’ANTARTIDE RACCHIUDE QUASI TUTTO IL GHIACCIO",
+            "en": "ANTARCTICA HOLDS MOST OF EARTH’S ICE"
+          },
+          "em": "❄️",
+          "s": "https://www.guinnessworldrecords.com/",
+          "w": "Guinness World Records",
+          "n": {
+            "it": "Il continente più freddo e ventoso del pianeta.",
+            "en": "The coldest and windiest continent on Earth."
+          }
+        }
+      ]
+    },
+    {
+      "k": "cib",
+      "em": "🍕",
+      "nm": {
+        "it": "Cibo e Gastronomia",
+        "en": "Food and gastronomy"
+      },
+      "ds": "Gambero Rosso",
+      "srcs": [
+        "https://www.gamberorosso.it/"
+      ],
+      "ph": [
+        {
+          "id": "agg4",
+          "t": {
+            "it": "L’ARTE DEL PIZZAIUOLO È PATRIMONIO UNESCO",
+            "en": "THE PIZZA MAKER’S ART IS UNESCO HERITAGE"
+          },
+          "em": "🍕",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "Patrimonio culturale immateriale dell’umanità.",
+            "en": "Intangible cultural heritage of humanity."
+          }
+        },
+        {
+          "id": "agg5",
+          "t": {
+            "it": "L’UNESCO RICONOSCE IL PIZZAIUOLO",
+            "en": "UNESCO RECOGNIZED THE PIZZA MAKER"
+          },
+          "em": "🍕",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "Riconoscimento ufficiale del 7 dicembre 2017.",
+            "en": "Official recognition on 7 December 2017."
+          }
+        },
+        {
+          "id": "cib3",
+          "t": {
+            "it": "LA PASTA AL POMODORO È UN SIMBOLO ITALIANO",
+            "en": "PASTA WITH TOMATO SAUCE IS AN ICON"
+          },
+          "em": "🍝",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "Piatto celebre in tutto il mondo per semplicità.",
+            "en": "Dish loved worldwide for its bright simplicity."
+          }
+        },
+        {
+          "id": "cib4",
+          "t": {
+            "it": "IL PARMIGIANO STAGIONA A LUNGO",
+            "en": "PARMIGIANO REGGIANO AGES FOR MONTHS"
+          },
+          "em": "🧀",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "Formaggio DOP stagionato minimo dodici mesi.",
+            "en": "PDO cheese aged at least twelve months."
+          }
+        },
+        {
+          "id": "cib5",
+          "t": {
+            "it": "L’OLIO EXTRAVERGINE NASCE DALLA SPREMITURA",
+            "en": "EXTRA VIRGIN OLIVE OIL COMES FROM OLIVES"
+          },
+          "em": "🫒",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "Ottenuto meccanicamente dalle olive senza solventi.",
+            "en": "Cold-pressed mechanically without solvents."
+          }
+        },
+        {
+          "id": "cib6",
+          "t": {
+            "it": "IL TIRAMISÙ UNISCE CAFFÈ E MASCARPONE",
+            "en": "TIRAMISU BLENDS COFFEE AND MASCARPONE"
+          },
+          "em": "🍰",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "Dolce al cucchiaio nato tra Veneto e Friuli.",
+            "en": "Classic dessert born in northeastern Italy."
+          }
+        },
+        {
+          "id": "cib7",
+          "t": {
+            "it": "IL GELATO ARTIGIANALE HA GUSTI FRESCHI",
+            "en": "ARTISAN GELATO IS MADE WITH FRESH MILK"
+          },
+          "em": "🍨",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "Preparato ogni giorno con ingredienti naturali.",
+            "en": "Churned fresh with natural ingredients."
+          }
+        },
+        {
+          "id": "cib8",
+          "t": {
+            "it": "IL RISOTTO ALLA MILANESE USA LO ZAFFERANO",
+            "en": "MILANESE RISOTTO USES GOLDEN SAFFRON"
+          },
+          "em": "🍚",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "I pistilli donano aroma e il classico color oro.",
+            "en": "Saffron threads give it golden color and aroma."
+          }
+        },
+        {
+          "id": "cib9",
+          "t": {
+            "it": "LA FOCACCIA GENOVESE È MORBIDA E DORATA",
+            "en": "GENOVESE FOCACCIA IS SOFT AND GOLDEN"
+          },
+          "em": "🥖",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "Impasto soffice con olio d’oliva e sale grosso.",
+            "en": "Soft baked dough topped with olive oil and salt."
+          }
+        },
+        {
+          "id": "cib10",
+          "t": {
+            "it": "IL PESTO ALLA GENOVESE USA BASILICO E PINOLI",
+            "en": "GENOESE PESTO USES BASIL AND PINE NUTS"
+          },
+          "em": "🌿",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "Salsa a crudo pestata tradizionalmente nel mortaio.",
+            "en": "Uncooked sauce traditionally crushed in a mortar."
+          }
+        },
+        {
+          "id": "cib11",
+          "t": {
+            "it": "LA MOZZARELLA DI BUFALA È CAMPANA",
+            "en": "BUFFALO MOZZARELLA HAILS FROM CAMPANIA"
+          },
+          "em": "🧀",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "Latticino fresco a pasta filata certificato DOP.",
+            "en": "Fresh spun-paste cheese with PDO status."
+          }
+        },
+        {
+          "id": "cib12",
+          "t": {
+            "it": "IL CAFFÈ ESPRESSO NASCE CON L’ALTA PRESSIONE",
+            "en": "ESPRESSO COFFEE IS BREWED UNDER PRESSURE"
+          },
+          "em": "☕",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "Acqua calda spinta ad alta pressione in pochi secondi.",
+            "en": "Hot water forced under pressure in seconds."
+          }
+        },
+        {
+          "id": "cib13",
+          "t": {
+            "it": "IL PROSCIUTTO DI PARMA STAGIONA ALL’ARIA",
+            "en": "PROSCIUTTO DI PARMA CURES IN FRESH AIR"
+          },
+          "em": "🍖",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "Stagionato naturalmente sulle colline parmensi.",
+            "en": "Naturally cured in the breezes of Parma hills."
+          }
+        },
+        {
+          "id": "cib14",
+          "t": {
+            "it": "LA CARBONARA UNISCE UOVA, GUANCIALE E PECORINO",
+            "en": "CARBONARA PAIRS EGGS, PORK AND CHEESE"
+          },
+          "em": "🍝",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "Ricetta simbolo della tradizione culinaria romana.",
+            "en": "Signature dish of Roman culinary tradition."
+          }
+        },
+        {
+          "id": "cib15",
+          "t": {
+            "it": "IL TARTUFO BIANCO DI ALBA PROFUMA I PIATTI",
+            "en": "ALBA WHITE TRUFFLE SCENTS FINE DISHES"
+          },
+          "em": "🍄",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "Pregiato fungo ipogeo autunnale del Piemonte.",
+            "en": "Prized autumn subterranean fungus from Piedmont."
+          }
+        },
+        {
+          "id": "cib16",
+          "t": {
+            "it": "IL CIOCCOLATO NASCE DAI SEMI DEL CACAO",
+            "en": "CHOCOLATE IS MADE FROM ROASTED CACAO BEANS"
+          },
+          "em": "🍫",
+          "s": "https://www.gamberorosso.it/",
+          "w": "Gambero Rosso",
+          "n": {
+            "it": "I semi vengono fermentati, essiccati e tostati.",
+            "en": "Beans are fermented, dried, and roasted."
+          }
+        }
+      ]
+    }
+  ],
+  "THM": {
+    "b1": [
+      "Enoc",
+      "Enoch"
+    ],
+    "b2": [
+      "Noè",
+      "Noah"
+    ],
+    "b3": [
+      "Sara",
+      "Sarah"
+    ],
+    "b4": [
+      "Abraamo",
+      "Abraham"
+    ],
+    "b5": [
+      "Abraamo",
+      "Abraham"
+    ],
+    "b6": [
+      "Rebecca",
+      "Rebekah"
+    ],
+    "b7": [
+      "Giacobbe",
+      "Jacob"
+    ],
+    "b8": [
+      "Giuseppe, figlio di Giacobbe",
+      "Joseph, son of Jacob"
+    ],
+    "b10": [
+      "Mosè",
+      "Moses"
+    ],
+    "b11": [
+      "Mosè",
+      "Moses"
+    ],
+    "b12": [
+      "Caleb",
+      "Caleb"
+    ],
+    "b13": [
+      "Giosuè",
+      "Joshua"
+    ],
+    "b14": [
+      "Raab",
+      "Rahab"
+    ],
+    "b15": [
+      "Naomi e Rut",
+      "Naomi and Ruth"
+    ],
+    "b17": [
+      "Iael",
+      "Jael"
+    ],
+    "b18": [
+      "Gedeone",
+      "Gideon"
+    ],
+    "b19": [
+      "Iefte",
+      "Jephthah"
+    ],
+    "b20": [
+      "Sansone",
+      "Samson"
+    ],
+    "b21": [
+      "Samuele",
+      "Samuel"
+    ],
+    "b22": [
+      "Gionatan",
+      "Jonathan"
+    ],
+    "b23": [
+      "Davide",
+      "David"
+    ],
+    "b24": [
+      "Abigail",
+      "Abigail"
+    ],
+    "b25": [
+      "Davide",
+      "David"
+    ],
+    "b26": [
+      "Natan",
+      "Nathan"
+    ],
+    "b27": [
+      "Mefiboset",
+      "Mephibosheth"
+    ],
+    "b28": [
+      "Asa",
+      "Asa"
+    ],
+    "b29": [
+      "Elia",
+      "Elijah"
+    ],
+    "b30": [
+      "La vedova di Sarepta",
+      "The widow of Zarephath"
+    ],
+    "b31": [
+      "Una ragazzina israelita",
+      "An Israelite girl"
+    ],
+    "b33": [
+      "Ieoiada",
+      "Jehoiada"
+    ],
+    "b34": [
+      "Ezechia",
+      "Hezekiah"
+    ],
+    "b35": [
+      "Manasse",
+      "Manasseh"
+    ],
+    "b36": [
+      "Giosia",
+      "Josiah"
+    ],
+    "b37": [
+      "Daniele",
+      "Daniel"
+    ],
+    "b38": [
+      "I tre ebrei",
+      "The three Hebrews"
+    ],
+    "b39": [
+      "Ester",
+      "Esther"
+    ],
+    "b40": [
+      "Neemia",
+      "Nehemiah"
+    ],
+    "b41": [
+      "Zaccaria ed Elisabetta",
+      "Zechariah and Elizabeth"
+    ],
+    "b42": [
+      "Maria",
+      "Mary"
+    ],
+    "b43": [
+      "Giuseppe, marito di Maria",
+      "Joseph, husband of Mary"
+    ],
+    "b44": [
+      "Giovanni Battista",
+      "John the Baptist"
+    ],
+    "b45": [
+      "Pietro",
+      "Peter"
+    ],
+    "b46": [
+      "Maria Maddalena",
+      "Mary Magdalene"
+    ],
+    "b47": [
+      "Maria, sorella di Lazzaro",
+      "Mary, sister of Lazarus"
+    ],
+    "b48": [
+      "Stefano",
+      "Stephen"
+    ],
+    "b49": [
+      "Pietro",
+      "Peter"
+    ],
+    "b50": [
+      "Saulo di Tarso",
+      "Saul of Tarsus"
+    ],
+    "b51": [
+      "Barnaba",
+      "Barnabas"
+    ],
+    "b52": [
+      "Marco",
+      "Mark"
+    ],
+    "b53": [
+      "Paolo",
+      "Paul"
+    ],
+    "b54": [
+      "L’apostolo Giovanni",
+      "The apostle John"
+    ],
+    "spo1": [
+      "Il Giro d’Italia",
+      "The Giro d’Italia"
+    ],
+    "spo2": [
+      "La Gazzetta dello Sport",
+      "La Gazzetta dello Sport"
+    ],
+    "spo3": [
+      "La maratona",
+      "The marathon"
+    ],
+    "spo4": [
+      "La maratona olimpica",
+      "The Olympic marathon"
+    ],
+    "spo5": [
+      "La maratona di Anversa",
+      "The Antwerp marathon"
+    ],
+    "spo6": [
+      "Ciclismo",
+      "Cycling"
+    ],
+    "spo7": [
+      "Il Giro d’Italia",
+      "The Giro d’Italia"
+    ],
+    "spo8": [
+      "Tennis",
+      "Tennis"
+    ],
+    "spo9": [
+      "Tennis",
+      "Tennis"
+    ],
+    "spo10": [
+      "Storia dello sport",
+      "Sports history"
+    ],
+    "spo11": [
+      "Calcio",
+      "Football"
+    ],
+    "spo12": [
+      "Olimpiadi",
+      "Olympics"
+    ],
+    "spo13": [
+      "Atletica leggera",
+      "Athletics"
+    ],
+    "spo14": [
+      "Pallavolo",
+      "Volleyball"
+    ],
+    "spo15": [
+      "Nuoto",
+      "Swimming"
+    ],
+    "spo16": [
+      "Pallacanestro",
+      "Basketball"
+    ],
+    "spo17": [
+      "Motociclismo",
+      "Motorsport"
+    ],
+    "att1": [
+      "Il Pallone d’Oro",
+      "The Ballon d’Or"
+    ],
+    "att2": [
+      "Minecraft",
+      "Minecraft"
+    ],
+    "att3": [
+      "Spazio",
+      "Space"
+    ],
+    "att4": [
+      "Energia",
+      "Energy"
+    ],
+    "att5": [
+      "Spazio",
+      "Space"
+    ],
+    "att6": [
+      "Ambiente",
+      "Environment"
+    ],
+    "att7": [
+      "Mobilità verde",
+      "Green mobility"
+    ],
+    "att8": [
+      "Spazio",
+      "Space"
+    ],
+    "att9": [
+      "Trasporti",
+      "Transport"
+    ],
+    "att10": [
+      "Energia",
+      "Energy"
+    ],
+    "att11": [
+      "Ambiente",
+      "Environment"
+    ],
+    "att12": [
+      "Cultura digitale",
+      "Digital culture"
+    ],
+    "att13": [
+      "Scienza e clima",
+      "Science and climate"
+    ],
+    "att14": [
+      "Rinnovabili",
+      "Renewables"
+    ],
+    "att15": [
+      "Medicina",
+      "Medicine"
+    ],
+    "att16": [
+      "Astronomia",
+      "Astronomy"
+    ],
+    "att17": [
+      "Natura e scienza",
+      "Nature and science"
+    ],
+    "not1": [
+      "Storia dei media",
+      "Media history"
+    ],
+    "not2": [
+      "Comunicazioni",
+      "Communications"
+    ],
+    "not3": [
+      "Fatti dal mondo",
+      "World facts"
+    ],
+    "not4": [
+      "Storia spaziale",
+      "Space history"
+    ],
+    "not5": [
+      "Monumenti",
+      "Landmarks"
+    ],
+    "not6": [
+      "Storia moderna",
+      "Modern history"
+    ],
+    "not7": [
+      "Scienza e storia",
+      "Science history"
+    ],
+    "not8": [
+      "Ingegneria",
+      "Engineering"
+    ],
+    "not9": [
+      "Invenzioni",
+      "Inventions"
+    ],
+    "not10": [
+      "Esplorazioni",
+      "Explorations"
+    ],
+    "not11": [
+      "Istituzioni",
+      "Institutions"
+    ],
+    "not12": [
+      "Grandi viaggi",
+      "Great voyages"
+    ],
+    "not13": [
+      "Esplorazioni",
+      "Explorations"
+    ],
+    "not14": [
+      "Storia moderna",
+      "Modern history"
+    ],
+    "not15": [
+      "Scoperte",
+      "Discoveries"
+    ],
+    "not16": [
+      "Mondo antico",
+      "Ancient world"
+    ],
+    "not17": [
+      "Eventi storici",
+      "Historic events"
+    ],
+    "usa1": [
+      "La Befana",
+      "The Befana"
+    ],
+    "usa2": [
+      "L’Epifania",
+      "Epiphany"
+    ],
+    "usa3": [
+      "Ferragosto",
+      "Ferragosto"
+    ],
+    "usa4": [
+      "Carnevale",
+      "Carnival"
+    ],
+    "usa5": [
+      "Il brindisi",
+      "The toast"
+    ],
+    "usa6": [
+      "La parola Ciao",
+      "The word Ciao"
+    ],
+    "usa7": [
+      "Tradizioni italiane",
+      "Italian traditions"
+    ],
+    "usa8": [
+      "Folklore",
+      "Folklore"
+    ],
+    "usa9": [
+      "Artigianato",
+      "Craftsmanship"
+    ],
+    "usa10": [
+      "Usanze antiche",
+      "Ancient customs"
+    ],
+    "usa11": [
+      "Riti e simboli",
+      "Rites and symbols"
+    ],
+    "usa12": [
+      "Origini culturali",
+      "Cultural origins"
+    ],
+    "usa13": [
+      "Tradizioni",
+      "Traditions"
+    ],
+    "usa14": [
+      "Borghi e feste",
+      "Villages and feasts"
+    ],
+    "usa15": [
+      "Usanze nuziali",
+      "Wedding customs"
+    ],
+    "usa16": [
+      "Simboli e studio",
+      "Symbols and study"
+    ],
+    "usa17": [
+      "Culture del mondo",
+      "World cultures"
+    ],
+    "mob1": [
+      "La Fiat 500",
+      "The Fiat 500"
+    ],
+    "mob2": [
+      "Dante Giacosa",
+      "Dante Giacosa"
+    ],
+    "mob3": [
+      "La Fiat 500",
+      "The Fiat 500"
+    ],
+    "mob4": [
+      "La Vespa",
+      "The Vespa"
+    ],
+    "mob5": [
+      "La bicicletta",
+      "The bicycle"
+    ],
+    "mob6": [
+      "Il semaforo",
+      "The traffic light"
+    ],
+    "mob7": [
+      "Ferrovie",
+      "Railways"
+    ],
+    "mob8": [
+      "Trasporto urbano",
+      "Urban transit"
+    ],
+    "mob9": [
+      "Sicurezza stradale",
+      "Road safety"
+    ],
+    "mob10": [
+      "Aviazione",
+      "Aviation"
+    ],
+    "mob11": [
+      "Navigazione",
+      "Navigation"
+    ],
+    "mob12": [
+      "Codice stradale",
+      "Traffic rules"
+    ],
+    "mob13": [
+      "Ingegneria auto",
+      "Auto engineering"
+    ],
+    "mob14": [
+      "Due ruote",
+      "Two wheels"
+    ],
+    "mob15": [
+      "Mobilità alpina",
+      "Mountain transit"
+    ],
+    "mob16": [
+      "Trasporti pubblici",
+      "Public transit"
+    ],
+    "mob17": [
+      "Auto moderne",
+      "Modern cars"
+    ],
+    "ani1": [
+      "Le lumache",
+      "Snails"
+    ],
+    "ani2": [
+      "Il delfino",
+      "The dolphin"
+    ],
+    "ani3": [
+      "Il canguro",
+      "The kangaroo"
+    ],
+    "ani4": [
+      "La giraffa",
+      "The giraffe"
+    ],
+    "ani5": [
+      "Le lumache",
+      "Snails"
+    ],
+    "ani6": [
+      "Il panda gigante",
+      "The giant panda"
+    ],
+    "ani7": [
+      "Il polpo",
+      "The octopus"
+    ],
+    "ani8": [
+      "I polpi",
+      "Octopuses"
+    ],
+    "ani9": [
+      "Il polpo",
+      "The octopus"
+    ],
+    "ani10": [
+      "Insetti",
+      "Insects"
+    ],
+    "ani11": [
+      "Rettili",
+      "Reptiles"
+    ],
+    "ani12": [
+      "Mammiferi marini",
+      "Marine mammals"
+    ],
+    "ani13": [
+      "Uccelli",
+      "Birds"
+    ],
+    "ani14": [
+      "Grandi felini",
+      "Big cats"
+    ],
+    "ani15": [
+      "Uccelli polari",
+      "Polar birds"
+    ],
+    "ani16": [
+      "Giganti del mare",
+      "Ocean giants"
+    ],
+    "ani17": [
+      "Rapaci notturni",
+      "Night raptors"
+    ],
+    "ani18": [
+      "Insetti",
+      "Insects"
+    ],
+    "ani19": [
+      "Uccelli",
+      "Birds"
+    ],
+    "ani20": [
+      "Roditori",
+      "Rodents"
+    ],
+    "cin1": [
+      "Storia del cinema",
+      "Cinema history"
+    ],
+    "cin2": [
+      "Cinema muto",
+      "Silent cinema"
+    ],
+    "cin3": [
+      "Registi italiani",
+      "Italian directors"
+    ],
+    "cin4": [
+      "Cinema italiano",
+      "Italian cinema"
+    ],
+    "cin5": [
+      "Musica da film",
+      "Film music"
+    ],
+    "cin6": [
+      "Studi cinematografici",
+      "Film studios"
+    ],
+    "cin7": [
+      "Festival del cinema",
+      "Film festivals"
+    ],
+    "cin8": [
+      "Premi del cinema",
+      "Film awards"
+    ],
+    "cin9": [
+      "Commedia italiana",
+      "Italian comedy"
+    ],
+    "cin10": [
+      "Animazione",
+      "Animation"
+    ],
+    "cin11": [
+      "Arte del cinema",
+      "Film craft"
+    ],
+    "cin12": [
+      "Serie TV",
+      "TV series"
+    ],
+    "cin13": [
+      "Attori italiani",
+      "Italian actors"
+    ],
+    "cin14": [
+      "Grandi attrici",
+      "Great actresses"
+    ],
+    "cin15": [
+      "Teatro e spettacolo",
+      "Theatre and stage"
+    ],
+    "cin16": [
+      "Lirica e teatro",
+      "Opera and theatre"
+    ],
+    "lin1": [
+      "Proverbi",
+      "Proverbs"
+    ],
+    "lin2": [
+      "Proverbi",
+      "Proverbs"
+    ],
+    "lin3": [
+      "Modi di dire",
+      "Idioms"
+    ],
+    "lin4": [
+      "Proverbi",
+      "Proverbs"
+    ],
+    "lin5": [
+      "Proverbi",
+      "Proverbs"
+    ],
+    "lin6": [
+      "Proverbi",
+      "Proverbs"
+    ],
+    "lin7": [
+      "Lingua italiana",
+      "Italian language"
+    ],
+    "lin8": [
+      "Storia della lingua",
+      "Language history"
+    ],
+    "lin9": [
+      "Lessico",
+      "Vocabulary"
+    ],
+    "lin10": [
+      "Etimologia",
+      "Etymology"
+    ],
+    "lin11": [
+      "Etimologia",
+      "Etymology"
+    ],
+    "lin12": [
+      "Modi di dire",
+      "Idioms"
+    ],
+    "lin13": [
+      "Proverbi",
+      "Proverbs"
+    ],
+    "lin14": [
+      "Proverbi",
+      "Proverbs"
+    ],
+    "lin15": [
+      "Proverbi",
+      "Proverbs"
+    ],
+    "lin16": [
+      "Etimologia",
+      "Etymology"
+    ],
+    "agg1": [
+      "Robert Wadlow",
+      "Robert Wadlow"
+    ],
+    "agg2": [
+      "Robert Wadlow",
+      "Robert Wadlow"
+    ],
+    "agg3": [
+      "I Guinness World Records",
+      "Guinness World Records"
+    ],
+    "geo4": [
+      "Montagne e vette",
+      "Mountains and peaks"
+    ],
+    "geo5": [
+      "Fiumi del mondo",
+      "World rivers"
+    ],
+    "geo6": [
+      "Grandi fiumi",
+      "Great rivers"
+    ],
+    "geo7": [
+      "Oceani e mari",
+      "Oceans and seas"
+    ],
+    "geo8": [
+      "Record marini",
+      "Ocean records"
+    ],
+    "geo9": [
+      "Deserti",
+      "Deserts"
+    ],
+    "geo10": [
+      "Isole",
+      "Islands"
+    ],
+    "geo11": [
+      "Geografia alpina",
+      "Alpine geography"
+    ],
+    "geo12": [
+      "Capitali",
+      "Capitals"
+    ],
+    "geo13": [
+      "Geografia",
+      "Geography"
+    ],
+    "geo14": [
+      "Laghi e record",
+      "Lakes and records"
+    ],
+    "geo15": [
+      "Record naturali",
+      "Natural records"
+    ],
+    "geo16": [
+      "Continenti",
+      "Continents"
+    ],
+    "agg4": [
+      "La pizza napoletana",
+      "Neapolitan pizza"
+    ],
+    "agg5": [
+      "La pizza napoletana",
+      "Neapolitan pizza"
+    ],
+    "cib3": [
+      "Cucina italiana",
+      "Italian cuisine"
+    ],
+    "cib4": [
+      "Formaggi DOP",
+      "PDO cheeses"
+    ],
+    "cib5": [
+      "Dieta mediterranea",
+      "Mediterranean diet"
+    ],
+    "cib6": [
+      "Dolci italiani",
+      "Italian desserts"
+    ],
+    "cib7": [
+      "Gelateria",
+      "Gelato"
+    ],
+    "cib8": [
+      "Primi piatti",
+      "First courses"
+    ],
+    "cib9": [
+      "Prodotti da forno",
+      "Baked goods"
+    ],
+    "cib10": [
+      "Salse tipiche",
+      "Traditional sauces"
+    ],
+    "cib11": [
+      "Prodotti tipici",
+      "Regional specialties"
+    ],
+    "cib12": [
+      "Caffè e bar",
+      "Coffee culture"
+    ],
+    "cib13": [
+      "Salumi italiani",
+      "Cured meats"
+    ],
+    "cib14": [
+      "Cucina romana",
+      "Roman cuisine"
+    ],
+    "cib15": [
+      "Gastronomia",
+      "Gastronomy"
+    ],
+    "cib16": [
+      "Dolci e storia",
+      "Sweets and history"
+    ]
+  }
+}

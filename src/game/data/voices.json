@@ -1,0 +1,225 @@
+{
+  "clips": {
+    "intro_welcome": {
+      "data": "/assets/aistudio/benvenuti-a-gira-la-ruota-iniziamo-subit-fenrir_c57e0e33.wav",
+      "dur": 5.1,
+      "ts": 1764441973000
+    },
+    "round_end": {
+      "data": "/assets/aistudio/round-concluso-fenrir_283c3f04.wav",
+      "dur": 1.9,
+      "ts": 1764441973000
+    },
+    "tie_start": {
+      "data": "/assets/aistudio/parita-in-testa-si-va-allo-spareggio-fenrir_c00d672e.wav",
+      "dur": 3.1,
+      "ts": 1764441973000
+    },
+    "no_winner": {
+      "data": "/assets/aistudio/nessuno-ha-indovinato-nessuno-si-aggiudi-fenrir_547f6a64.wav",
+      "dur": 4.3,
+      "ts": 1764441973000
+    },
+    "no_cons_wheel": {
+      "data": "/assets/aistudio/consonanti-esaurite-sul-tabellone-compra-fenrir_6ddf20d8.wav",
+      "dur": 5,
+      "ts": 1764441973000
+    },
+    "wheel_pass": {
+      "data": "/assets/aistudio/passa-che-peccato-fenrir_de934783.wav",
+      "dur": 2.9,
+      "ts": 1764441973000
+    },
+    "wheel_bankrupt": {
+      "data": "/assets/aistudio/bancarotta-che-peccato-fenrir_0e9d0989.wav",
+      "dur": 3,
+      "ts": 1764441973000
+    },
+    "wheel_jolly": {
+      "data": "/assets/aistudio/jolly-lo-userai-quando-vuoi-fenrir_b04c5c17.wav",
+      "dur": 3.1,
+      "ts": 1764442380000
+    },
+    "wheel_express": {
+      "data": "/assets/aistudio/express-hai-il-tabellone-tutto-per-te-ch-fenrir_d7d58f62.wav",
+      "dur": 8.6,
+      "ts": 1764442380000
+    },
+    "wheel_5000": {
+      "data": "/assets/aistudio/e-uscito-cinquemila-per-ogni-consonante-fenrir_3850a118.wav",
+      "dur": 5.9,
+      "ts": 1764483438000
+    },
+    "fast_intro": {
+      "data": "/assets/aistudio/round-veloce-le-lettere-compaiono-una-al-fenrir_5fb50b28.wav",
+      "dur": 6.8,
+      "ts": 1764483438000
+    },
+    "ult_intro": {
+      "data": "/assets/aistudio/ultimo-round-giro-io-la-ruota-spero-di-f-fenrir_54e0476c.wav",
+      "dur": 7.4,
+      "ts": 1764486152000
+    },
+    "ult_5s": {
+      "data": "/assets/aistudio/cinque-secondi-per-premere-do-la-soluzio-fenrir_be5f2d32.wav",
+      "dur": 3.4,
+      "ts": 1764486152000
+    },
+    "exp_hit": {
+      "data": "/assets/aistudio/esatto-chiama-un-altra-lettera-o-risolvi-fenrir_85649444.wav",
+      "dur": 3.7,
+      "ts": 1764486152000
+    },
+    "exp_miss": {
+      "data": "/assets/aistudio/che-peccato-perde-tutto-il-montepremi-fenrir_b5f1eba1.wav",
+      "dur": 3.5,
+      "ts": 1764486152000
+    },
+    "fin_b1": {
+      "data": "/assets/aistudio/tabellone-uno-ti-diamo-tre-consonanti-la-fenrir_4cd113de.wav",
+      "dur": 12.4,
+      "ts": 1764496811000
+    },
+    "fin_b2": {
+      "data": "/assets/aistudio/tabellone-due-ti-diamo-la-prima-e-l-ulti-fenrir_5345b1de.wav",
+      "dur": 5.3,
+      "ts": 1764512736000
+    },
+    "fin_b3": {
+      "data": "/assets/aistudio/tabellone-tre-chiama-le-lettere-una-alla-fenrir_5dab5cbe.wav",
+      "dur": 6.2,
+      "ts": 1764512736000
+    },
+    "fin_timer_go": {
+      "data": "/assets/aistudio/voices/fin_timer_go.wav",
+      "dur": 4.2,
+      "ts": 1796294410533
+    },
+    "fin_pick_env": {
+      "data": "/assets/aistudio/voices/fin_pick_env.wav",
+      "dur": 1.6,
+      "ts": 1796294414730
+    },
+    "fin_see_found": {
+      "data": "/assets/aistudio/voices/fin_see_found.wav",
+      "dur": 1.8,
+      "ts": 1796294421747
+    },
+    "fin_swap_same": {
+      "data": "/assets/aistudio/voices/fin_swap_same.wav",
+      "dur": 1.6,
+      "ts": 1796294428348
+    },
+    "fin_swap_better": {
+      "data": "/assets/aistudio/voices/fin_swap_better.wav",
+      "dur": 3.6,
+      "ts": 1796294462391
+    },
+    "fin_see_find": {
+      "data": "/assets/aistudio/voices/fin_see_find.wav",
+      "dur": 1.7,
+      "ts": 1796294481457
+    },
+    "fin_keep_left": {
+      "data": "/assets/aistudio/voices/fin_keep_left.wav",
+      "dur": 1.4,
+      "ts": 1796294478420
+    },
+    "fin_keep_ok": {
+      "data": "/assets/aistudio/voices/fin_keep_ok.wav",
+      "dur": 1.9,
+      "ts": 1796294471050
+    },
+    "fin_win_good": {
+      "data": "/assets/aistudio/voices/fin_win_good.wav",
+      "dur": 2,
+      "ts": 1796294473275
+    },
+    "fin_win_low": {
+      "data": "/assets/aistudio/voices/fin_win_low.wav",
+      "dur": 2.9,
+      "ts": 1796294489598
+    },
+    "fin_win_top": {
+      "data": "/assets/aistudio/hai-fatto-benissimo-complimenti-fenrir_455431eb.wav",
+      "dur": 2.8,
+      "ts": 1764441973000
+    },
+    "fin_lose": {
+      "data": "/assets/aistudio/peccato-non-e-stata-la-scelta-migliore-m-fenrir_59e5d08a.wav",
+      "dur": 6.1,
+      "ts": 1764441973000
+    },
+    "fin_outro": {
+      "data": "/assets/aistudio/grazie-a-tutti-per-aver-giocato-con-noi-fenrir_32ff9207.wav",
+      "dur": 4.9,
+      "ts": 1764441973000
+    },
+    "samira_next_phrase": {
+      "data": "/assets/aistudio/voices/samira_next_phrase.wav",
+      "dur": 1.8,
+      "ts": 1796294508270
+    },
+    "fin_reveal_letters": {
+      "data": "/assets/aistudio/ora-scopro-le-lettere-scelte-e-poi-parti-zephyr_8bf39e99.wav",
+      "dur": 6,
+      "ts": 1764483438000
+    },
+    "samira_buy_or_solve": {
+      "data": "/assets/aistudio/voices/samira_buy_or_solve.wav",
+      "dur": 2.6,
+      "ts": 1796294505311
+    },
+    "samira_no_vowels": {
+      "data": "/assets/aistudio/voices/samira_no_vowels.wav",
+      "dur": 4.9,
+      "ts": 1796404198284
+    },
+    "samira_minus_3s": {
+      "data": "/assets/aistudio/voices/samira_minus_3s.wav",
+      "dur": 2.7,
+      "ts": 1796294530306
+    },
+    "samira_your_turn": {
+      "data": "/assets/aistudio/voices/samira_your_turn.wav",
+      "dur": 2.2,
+      "ts": 1796404276358
+    },
+    "samira_great_call": {
+      "data": "/assets/aistudio/voices/samira_great_call.wav",
+      "dur": 2.5,
+      "ts": 1796404276358
+    },
+    "samira_no_letter": {
+      "data": "/assets/aistudio/voices/samira_no_letter.wav",
+      "dur": 2.5,
+      "ts": 1796404276359
+    },
+    "samira_time_low": {
+      "data": "/assets/aistudio/voices/samira_time_low.wav",
+      "dur": 2.7,
+      "ts": 1796404200807
+    },
+    "samira_compliments": {
+      "data": "/assets/aistudio/voices/samira_compliments.wav",
+      "dur": 2.7,
+      "ts": 1796404200808
+    },
+    "crowd_applause_win": {
+      "data": "/assets/aistudio/voices/crowd_applause_win.wav",
+      "dur": 3.2,
+      "ts": 1796329724000
+    },
+    "crowd_applause_big": {
+      "data": "/assets/aistudio/voices/crowd_applause_big.wav",
+      "dur": 4.5,
+      "ts": 1796329724000
+    },
+    "crowd_ooh": {
+      "data": "/assets/aistudio/voices/crowd_ooh.wav",
+      "dur": 2.2,
+      "ts": 1796329724000
+    }
+  },
+  "texts": {}
+}
