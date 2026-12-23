@@ -2,24 +2,58 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AudioStudioModal } from './components/AudioStudioModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { PlayStoreKitModal } from './components/PlayStoreKitModal';
+import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { VideoPromoModal } from './components/VideoPromoModal';
 import { shouldShowPreviewTools } from './preview_mode';
 import { downloadStandaloneGameHtml, injectSavedCustomizations } from './utils/standaloneDownload';
 
+function isPrivacyPathname(): boolean {
+  if (typeof window === 'undefined') return false;
+  return /^\/privacy\/?$/i.test(window.location.pathname);
+}
+
 export default function App() {
   const [status, setStatus] = useState<string>('');
   const [studioOpen, setStudioOpen] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
+  const [playStoreOpen, setPlayStoreOpen] = useState(false);
+  const [showPrivacy, setShowPrivacy] = useState<boolean>(isPrivacyPathname);
   const [gameVersion, setGameVersion] = useState(0);
   const showPreviewBar = shouldShowPreviewTools(
     import.meta.env.DEV,
     typeof window !== 'undefined' ? window.location.hostname : '',
     typeof window !== 'undefined' ? window.location.search : '',
   );
+
+  useEffect(() => {
+    const onPopState = () => setShowPrivacy(isPrivacyPathname());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const openPrivacyView = () => {
+    setPlayStoreOpen(false);
+    if (typeof window !== 'undefined' && !isPrivacyPathname()) {
+      window.history.pushState({}, '', '/privacy');
+    }
+    setShowPrivacy(true);
+  };
+
+  const backToGameView = () => {
+    if (typeof window !== 'undefined' && isPrivacyPathname()) {
+      window.history.pushState({}, '', '/');
+    }
+    setShowPrivacy(false);
+  };
+
+  if (showPrivacy) {
+    return <PrivacyPolicyPage onBackToGame={backToGameView} />;
+  }
 
   const handleBlobDownload = async (
     path = '/assets/aistudio/Gira_la_ruota.html',
@@ -85,7 +119,7 @@ export default function App() {
     : '/assets/aistudio/Gira_la_ruota.html';
 
   return (
-    <div className="flex h-[100dvh] w-screen flex-col overflow-hidden bg-[#09061a] text-white">
+    <div className="flex h-[100dvh] w-screen flex-col overflow-hidden bg-[#09061a] pt-[env(safe-area-inset-top,0px)] pr-[env(safe-area-inset-right,0px)] pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)] text-white">
       {showPreviewBar && (
         <header className="flex flex-nowrap items-center justify-between gap-1.5 overflow-x-auto border-b border-white/10 bg-[#120d2e] px-2 py-1 sm:px-4 sm:py-2">
           <div className="flex shrink-0 items-center gap-2">
@@ -147,6 +181,14 @@ export default function App() {
             >
               🎬 Video Social
             </button>
+            <button
+              type="button"
+              onClick={() => setPlayStoreOpen(true)}
+              title="Scarica il kit Play Store (immagini, testi, Privacy Policy e assetlinks)"
+              className="inline-flex h-6 shrink-0 cursor-pointer items-center gap-1 rounded-md border border-sky-300/70 bg-gradient-to-b from-sky-600 to-indigo-700 px-2 text-[11px] leading-none font-bold whitespace-nowrap text-white shadow-md transition hover:from-sky-500 hover:to-indigo-600 active:scale-95 sm:px-2.5 sm:text-xs"
+            >
+              🏪 Play Store
+            </button>
             <PWAInstallButton variant="header" />
           </div>
         </header>
@@ -173,6 +215,11 @@ export default function App() {
           <VideoPromoModal
             open={videoOpen}
             onClose={() => setVideoOpen(false)}
+          />
+          <PlayStoreKitModal
+            open={playStoreOpen}
+            onClose={() => setPlayStoreOpen(false)}
+            onOpenPrivacy={openPrivacyView}
           />
         </>
       )}

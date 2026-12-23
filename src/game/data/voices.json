@@ -26,9 +26,9 @@
       "ts": 1764441973000
     },
     "wheel_pass": {
-      "data": "/assets/aistudio/passa-che-peccato-fenrir_de934783.wav",
-      "dur": 2.9,
-      "ts": 1764441973000
+      "data": "/assets/aistudio/voices/wheel_pass.m4a",
+      "dur": 3.3,
+      "ts": 1796486850000
     },
     "wheel_bankrupt": {
       "data": "/assets/aistudio/bancarotta-che-peccato-fenrir_0e9d0989.wav",
@@ -176,19 +176,19 @@
       "ts": 1796294530306
     },
     "crowd_applause_win": {
-      "data": "/assets/aistudio/voices/crowd_applause_win.wav",
-      "dur": 3.2,
-      "ts": 1796329724000
+      "data": "/assets/aistudio/voices/crowd_applause_win.mp3",
+      "dur": 5,
+      "ts": 1796486850000
     },
     "crowd_applause_big": {
-      "data": "/assets/aistudio/voices/crowd_applause_big.wav",
-      "dur": 4.5,
-      "ts": 1796329724000
+      "data": "/assets/aistudio/voices/crowd_applause_big.m4a",
+      "dur": 7.4,
+      "ts": 1796486850000
     },
     "crowd_ooh": {
-      "data": "/assets/aistudio/voices/crowd_ooh.wav",
-      "dur": 2.2,
-      "ts": 1796329724000
+      "data": "/assets/aistudio/voices/crowd_ooh.mp3",
+      "dur": 3.1,
+      "ts": 1796486850000
     },
     "samira_no_vowels": {
       "data": "/assets/aistudio/voices/samira_no_vowels.wav",

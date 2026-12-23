@@ -16,11 +16,16 @@ import {
   synthesizeTtsWav,
   validateTtsInput,
 } from './src/server/tts.ts';
+import {
+  buildAssetLinksPayload,
+  parseAndNormalizeAssetLinksJson,
+} from './src/utils/playStoreKit.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
 const VOICES_JSON_PATH = path.resolve(ROOT, 'src', 'game', 'data', 'voices.json');
 const VOICES_ASSET_DIR = path.resolve(ROOT, 'public', 'assets', 'aistudio', 'voices');
+const ASSETLINKS_PATH = path.resolve(ROOT, 'public', '.well-known', 'assetlinks.json');
 const VOICE_MODULE_PATH = path.resolve(ROOT, 'src', 'game', 'modules', '03b-voice.ts');
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
@@ -58,21 +63,30 @@ function reconcileDiskVoiceClips(
   }
   if (!fs.existsSync(VOICES_ASSET_DIR)) return merged;
   try {
-    for (const file of fs.readdirSync(VOICES_ASSET_DIR).sort()) {
+    const diskEntries = fs
+      .readdirSync(VOICES_ASSET_DIR)
+      .map(file => {
+        const fullPath = path.resolve(VOICES_ASSET_DIR, file);
+        let mtimeMs = 0;
+        try {
+          mtimeMs = fs.statSync(fullPath).mtimeMs || 0;
+        } catch {}
+        return { file, fullPath, mtimeMs };
+      })
+      .sort((a, b) => b.mtimeMs - a.mtimeMs || a.file.localeCompare(b.file));
+    for (const { file, fullPath, mtimeMs } of diskEntries) {
       const m = file.match(/^([a-z0-9_]{2,32})\.(wav|mp3|m4a|ogg|webm)$/i);
       if (!m) continue;
       const cueId = m[1];
       const ext = m[2].toLowerCase();
       if (!allowedIds.has(cueId) || merged[cueId]) continue;
-      const fullPath = path.resolve(VOICES_ASSET_DIR, file);
       const buf = fs.readFileSync(fullPath);
       if (!buf.length) continue;
       if (ext === 'wav' && !isValidWavBuffer(buf)) continue;
-      const stat = fs.statSync(fullPath);
       merged[cueId] = {
         data: `/assets/aistudio/voices/${file}`,
         dur: ext === 'wav' ? calcWavDurationSec(buf, 3.2) : 3.2,
-        ts: Math.round(stat.mtimeMs) || Date.now(),
+        ts: Math.round(mtimeMs) || Date.now(),
       };
     }
   } catch {}
@@ -108,6 +122,70 @@ async function startServer(): Promise<void> {
     res.setHeader('Content-Disposition', 'attachment; filename="Gira_la_ruota_Prompt_Completo.pdf"');
     res.setHeader('Cache-Control', 'no-store');
     res.sendFile(pdfPath);
+  });
+
+  app.get('/.well-known/assetlinks.json', (_req, res) => {
+    const prodPath = path.resolve(ROOT, 'dist', '.well-known', 'assetlinks.json');
+    const target = IS_PROD && fs.existsSync(prodPath) ? prodPath : ASSETLINKS_PATH;
+    if (!fs.existsSync(target)) {
+      res.type('application/json').send('[]\n');
+      return;
+    }
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.sendFile(target);
+  });
+
+  app.get('/api/playstore/assetlinks', (_req, res) => {
+    if (IS_PROD) {
+      res.status(403).json({ error: 'Disponibile solo in anteprima.' });
+      return;
+    }
+    try {
+      const raw = fs.existsSync(ASSETLINKS_PATH) ? fs.readFileSync(ASSETLINKS_PATH, 'utf8') : '[]\n';
+      res.json({ ok: true, raw });
+    } catch {
+      res.status(500).json({ error: 'Impossibile leggere assetlinks.json.' });
+    }
+  });
+
+  app.post('/api/playstore/assetlinks', express.json({ limit: '64kb' }), (req, res) => {
+    if (IS_PROD) {
+      res.status(403).json({ error: 'Salvataggio su disco disponibile solo in modalità anteprima/sviluppo.' });
+      return;
+    }
+    const body = req.body as {
+      rawJson?: unknown;
+      packageName?: unknown;
+      sha256?: unknown;
+    } | null;
+    if (!body || typeof body !== 'object') {
+      res.status(400).json({ error: 'Richiesta non valida.' });
+      return;
+    }
+    const shaList = Array.isArray(body.sha256)
+      ? body.sha256.filter((s): s is string => typeof s === 'string').map(s => s.trim()).filter(Boolean)
+      : typeof body.sha256 === 'string'
+        ? body.sha256
+            .split(/[\s,;]+/)
+            .map(s => s.trim())
+            .filter(Boolean)
+        : [];
+    const result =
+      typeof body.rawJson === 'string' && body.rawJson.trim().length > 0
+        ? parseAndNormalizeAssetLinksJson(body.rawJson)
+        : buildAssetLinksPayload(
+            typeof body.packageName === 'string' ? body.packageName : '',
+            shaList,
+          );
+    if (!result.ok) {
+      res.status(400).json({ error: result.error });
+      return;
+    }
+    fs.mkdirSync(path.dirname(ASSETLINKS_PATH), { recursive: true });
+    fs.writeFileSync(ASSETLINKS_PATH, result.json, 'utf8');
+    res.json({ ok: true, raw: result.json, entries: result.entries });
   });
 
   app.get('/api/voices/catalog', (_req, res) => {
@@ -297,11 +375,16 @@ async function startServer(): Promise<void> {
       'utf8',
     );
     const built = buildAllGameHtml({ writeFiles: true });
+    const committedClips: Record<string, { data: string; dur: number; ts: number }> = {};
+    for (const id of savedIds) {
+      if (nextClips[id]) committedClips[id] = nextClips[id];
+    }
     res.json({
       ok: true,
       savedCount,
       savedIds,
       rejectedIds,
+      committedClips,
       totalClips: Object.keys(nextClips).length,
       builds: built.map(b => ({ name: b.filename, bytes: b.bytes })),
     });
@@ -321,7 +404,7 @@ async function startServer(): Promise<void> {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(ROOT, 'dist');
-    app.use(express.static(distDir));
+    app.use(express.static(distDir, { dotfiles: 'allow' }));
     app.get('*', (req, res) => {
       if (req.path.startsWith('/api/') || req.path.startsWith('/assets/')) {
         res.status(404).end();

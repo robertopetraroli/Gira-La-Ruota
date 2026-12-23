@@ -86,6 +86,13 @@ document.addEventListener("keydown", e => {
     }
     return;
   }
+  if (!isHid("start") && !isHid("sHelp")) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeHelp();
+    }
+    return;
+  }
   if (!isHid("intro")) {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();

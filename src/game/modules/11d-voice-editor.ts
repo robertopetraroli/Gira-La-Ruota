@@ -399,8 +399,37 @@ async function voiceUploadFile(cueId: string, file: File): Promise<void> {
       renderVoiceEd(V_CARD_ERR_MSG, true);
       return;
     }
-    await voiceSet(cueId, { data, dur: measured.dur, ts: Date.now() });
+    const uploadedClip: VoiceClip = { data, dur: measured.dur, ts: Date.now() };
+    await voiceSet(cueId, uploadedClip);
     if (AC && typeof voiceDecodeClip === "function") void voiceDecodeClip(data);
+    const canAutoCommit =
+      typeof fetch === "function" &&
+      (typeof location === "undefined" || location.protocol !== "file:") &&
+      (!V_AI_CHECKED || V_AI_CAN_COMMIT) &&
+      !V_AI_BUSY;
+    if (canAutoCommit) {
+      try {
+        const res = await fetch("/api/voices/commit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ clips: { [cueId]: uploadedClip }, texts: voiceTxtMap() }),
+        });
+        const body = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          committedClips?: Record<string, VoiceClip>;
+          savedIds?: string[];
+        };
+        if (res.ok && body.ok) {
+          const savedClip = body.committedClips?.[cueId];
+          if (savedClip && isVoiceAudioSrc(savedClip.data)) {
+            VOICE_MEM[cueId] = savedClip;
+            await voiceDelIdbOnly([cueId]);
+          }
+          renderVoiceEd(TR("✅ Audio caricato e salvato nel gioco (") + measured.dur + "s)!");
+          return;
+        }
+      } catch (e) {}
+    }
     renderVoiceEd(TR("✅ Audio caricato per questa frase (") + measured.dur + "s)!");
   } catch (e) {
     V_CARD_ERR_ID = cueId;
@@ -824,6 +853,38 @@ async function voiceGenBatch(regenAll?: boolean, onlyCrowd?: boolean): Promise<v
   );
 }
 
+async function voiceDelIdbOnly(ids: string[]): Promise<void> {
+  if (!ids.length) return;
+  const db = await voiceOpenDB();
+  if (!db) return;
+  try {
+    await new Promise<void>(resolve => {
+      const tx = db.transaction(VDB_STORE, "readwrite");
+      const st = tx.objectStore(VDB_STORE);
+      ids.forEach(id => st.delete(id));
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  } catch (e) {}
+  try {
+    db.close();
+  } catch (e) {}
+}
+
+function voiceExtFromSrc(src: string): string {
+  const clean = String(src || "").split("?")[0].split("#")[0];
+  if (clean.startsWith("data:audio/")) {
+    const mime = clean.slice(5, clean.indexOf(";")).toLowerCase();
+    if (mime === "audio/mpeg" || mime === "audio/mp3") return "mp3";
+    if (mime === "audio/mp4" || mime === "audio/m4a" || mime === "audio/x-m4a" || mime === "audio/aac") return "m4a";
+    if (mime === "audio/ogg") return "ogg";
+    if (mime === "audio/webm") return "webm";
+    return "wav";
+  }
+  const ext = (clean.split(".").pop() || "").toLowerCase();
+  return /^(wav|mp3|m4a|ogg|webm)$/.test(ext) ? ext : "wav";
+}
+
 async function voiceCommitToProject(): Promise<void> {
   if (V_AI_BUSY || typeof fetch !== "function") return;
   if (V_AI_CHECKED && !V_AI_CAN_COMMIT) {
@@ -831,13 +892,10 @@ async function voiceCommitToProject(): Promise<void> {
     return;
   }
   const pack = voiceExportPack();
-  const localClips: Record<string, VoiceClip> = {};
-  Object.entries(pack.clips).forEach(([k, v]) => {
-    if (v && typeof v.data === "string" && v.data.startsWith("data:audio/")) {
-      localClips[k] = v;
-    }
-  });
-  const cnt = Object.keys(localClips).length;
+  const entries = Object.entries(pack.clips).filter(
+    ([, v]) => v && typeof v.data === "string" && v.data.startsWith("data:audio/"),
+  );
+  const cnt = entries.length;
   if (!cnt && !Object.keys(pack.texts).length) {
     renderVoiceEd(TR("Carica, registra o genera almeno un audio prima di salvare."), true);
     return;
@@ -850,23 +908,52 @@ async function voiceCommitToProject(): Promise<void> {
   voiceStartTicker();
   renderVoiceEd(TR("💾 Salvataggio audio e aggiornamento del gioco in corso…"));
   try {
-    const res = await fetch("/api/voices/commit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ clips: localClips, texts: pack.texts }),
-    });
-    const body = (await res.json()) as { ok?: boolean; savedCount?: number; totalClips?: number; error?: string };
-    voiceResetAiState();
-    if (!res.ok || !body.ok) {
-      renderVoiceEd(body.error || TR("Impossibile salvare nel gioco."), true);
-      return;
+    const BATCH_SIZE = 4;
+    const chunks: Array<Array<[string, VoiceClip]>> = [];
+    for (let i = 0; i < entries.length; i += BATCH_SIZE) {
+      chunks.push(entries.slice(i, i + BATCH_SIZE));
     }
+    if (!chunks.length) chunks.push([]);
+    let totalSaved = 0;
+    let totalClips = 0;
+    for (let idx = 0; idx < chunks.length; idx++) {
+      const chunk = chunks[idx];
+      const isLast = idx === chunks.length - 1;
+      const res = await fetch("/api/voices/commit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          clips: Object.fromEntries(chunk),
+          texts: isLast ? pack.texts : {},
+        }),
+      });
+      const body = (await res.json()) as {
+        ok?: boolean;
+        savedCount?: number;
+        savedIds?: string[];
+        committedClips?: Record<string, VoiceClip>;
+        totalClips?: number;
+        error?: string;
+      };
+      if (!res.ok || !body.ok) {
+        voiceResetAiState();
+        renderVoiceEd(body.error || TR("Impossibile salvare nel gioco."), true);
+        return;
+      }
+      const savedIds = Array.isArray(body.savedIds) ? body.savedIds : chunk.map(([k]) => k);
+      if (savedIds.length) {
+        await voiceDelIdbOnly(savedIds);
+        savedIds.forEach(id => {
+          const savedClip = body.committedClips?.[id];
+          if (savedClip && isVoiceAudioSrc(savedClip.data)) VOICE_MEM[id] = savedClip;
+        });
+      }
+      totalSaved += body.savedCount || 0;
+      if (typeof body.totalClips === "number") totalClips = body.totalClips;
+    }
+    voiceResetAiState();
     renderVoiceEd(
-      TR("💾 Salvate ") +
-        (body.savedCount || 0) +
-        TR(" voci nel gioco (totale ") +
-        (body.totalClips || 0) +
-        TR("). Ora premi Publish!"),
+      TR("💾 Salvate ") + totalSaved + TR(" voci nel gioco (totale ") + totalClips + TR("). Ora premi Publish!"),
     );
   } catch (e) {
     voiceResetAiState();
@@ -1169,10 +1256,11 @@ function renderVoiceEd(msg?: string, err?: boolean): void {
 
     if (clip) {
       const playBtn = mkBtn(isPrev ? "⏹ Ferma" : "▶ Ascolta", () => voicePreview(cue.id), "");
-      const dlBtn = mkBtn("⬇ .wav", () => {
+      const ext = voiceExtFromSrc(clip.data);
+      const dlBtn = mkBtn("⬇ ." + ext, () => {
         const a = mkEl("a");
         a.href = clip.data;
-        a.download = cue.id + ".wav";
+        a.download = cue.id + "." + ext;
         try {
           document.body.appendChild(a);
           a.click();

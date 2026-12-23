@@ -75,6 +75,20 @@ function styleForTone(toneId: string, voiceName: string): string {
     : TONE_PRESETS[1].style;
 }
 
+function extFromClipSrc(src: string): string {
+  const clean = src.split('?')[0].split('#')[0];
+  if (clean.startsWith('data:audio/')) {
+    const mime = clean.slice(5, clean.indexOf(';')).toLowerCase();
+    if (mime === 'audio/mpeg' || mime === 'audio/mp3') return 'mp3';
+    if (mime === 'audio/mp4' || mime === 'audio/m4a' || mime === 'audio/x-m4a' || mime === 'audio/aac') return 'm4a';
+    if (mime === 'audio/ogg') return 'ogg';
+    if (mime === 'audio/webm') return 'webm';
+    return 'wav';
+  }
+  const ext = (clean.split('.').pop() || '').toLowerCase();
+  return /^(wav|mp3|m4a|ogg|webm)$/.test(ext) ? ext : 'wav';
+}
+
 function triggerDownload(href: string, filename: string): void {
   const a = document.createElement('a');
   a.href = href;
@@ -398,6 +412,94 @@ export function AudioStudioModal({ open, onClose, onCommitted }: AudioStudioModa
     });
   };
 
+  const commitEntriesToDisk = async (
+    entries: Array<[string, StudioClip]>,
+    textsPayload: Record<string, string>,
+    currentMap: Record<string, StudioClip>,
+  ) => {
+    setCommitBusy(true);
+    const BATCH_SIZE = 4;
+    const allCommittedIds: string[] = [];
+    const allRejectedIds: string[] = [];
+    let totalSaved = 0;
+    let latestTotalClips = 0;
+
+    try {
+      const chunks: Array<Array<[string, StudioClip]>> = [];
+      for (let i = 0; i < entries.length; i += BATCH_SIZE) {
+        chunks.push(entries.slice(i, i + BATCH_SIZE));
+      }
+      if (!chunks.length) chunks.push([]);
+
+      for (let idx = 0; idx < chunks.length; idx++) {
+        const chunkEntries = chunks[idx];
+        const isLast = idx === chunks.length - 1;
+        setStatusMsg({
+          text:
+            chunks.length > 1
+              ? `Salvataggio dei file audio nel gioco (${Math.min((idx + 1) * BATCH_SIZE, entries.length)}/${entries.length})…`
+              : 'Salvataggio dei file audio nel gioco e aggiornamento HTML in corso…',
+        });
+        const res = await fetch('/api/voices/commit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            clips: Object.fromEntries(chunkEntries),
+            texts: isLast ? textsPayload : {},
+          }),
+        });
+        const body = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          savedCount?: number;
+          savedIds?: string[];
+          rejectedIds?: string[];
+          totalClips?: number;
+          error?: string;
+        };
+        if (!res.ok || !body.ok) {
+          throw new Error(body.error || `Impossibile salvare nel gioco (HTTP ${res.status}).`);
+        }
+        const batchSavedIds = Array.isArray(body.savedIds) ? body.savedIds : chunkEntries.map(([k]) => k);
+        if (batchSavedIds.length) {
+          await removeVoiceClipsFromIdb(batchSavedIds);
+          allCommittedIds.push(...batchSavedIds);
+        }
+        if (Array.isArray(body.rejectedIds)) {
+          allRejectedIds.push(...body.rejectedIds);
+        }
+        totalSaved += body.savedCount || 0;
+        if (typeof body.totalClips === 'number') latestTotalClips = body.totalClips;
+      }
+
+      const remainingLocal: Record<string, StudioClip> = {};
+      for (const [k, v] of Object.entries(currentMap)) {
+        if (!allCommittedIds.includes(k) && v?.data?.startsWith('data:audio/')) {
+          remainingLocal[k] = v;
+        }
+      }
+      await loadCatalog(remainingLocal);
+      onCommitted();
+      const rejMsg = allRejectedIds.length ? ` (${allRejectedIds.length} non validi ignorati)` : '';
+      setStatusMsg({
+        text: `Salvate ${totalSaved} voci nel gioco (totale ${latestTotalClips} attive in Preview e Publish)${rejMsg}!`,
+      });
+    } catch (e) {
+      if (allCommittedIds.length) {
+        const remainingLocal: Record<string, StudioClip> = {};
+        for (const [k, v] of Object.entries(currentMap)) {
+          if (!allCommittedIds.includes(k) && v?.data?.startsWith('data:audio/')) {
+            remainingLocal[k] = v;
+          }
+        }
+        await loadCatalog(remainingLocal);
+        onCommitted();
+      }
+      throw e;
+    } finally {
+      setCommitBusy(false);
+    }
+  };
+
   const handleUploadFile = async (cueId: string, file: File) => {
     if (file.size > 5_000_000) {
       setStatusMsg({ text: 'File troppo grande (massimo 5 MB).', err: true });
@@ -426,7 +528,21 @@ export function AudioStudioModal({ open, onClose, onCommitted }: AudioStudioModa
         resolve(3.0);
       };
     });
-    saveClipLocally(cueId, { data: dataUrl, dur, ts: Date.now() });
+    const uploadedClip: StudioClip = { data: dataUrl, dur, ts: Date.now() };
+    const nextMap = { ...clips, [cueId]: uploadedClip };
+    saveClipLocally(cueId, uploadedClip);
+    if (canCommit && !batchBusy && !commitBusy) {
+      try {
+        await commitEntriesToDisk([[cueId, uploadedClip]], texts, nextMap);
+        return;
+      } catch (err) {
+        setStatusMsg({
+          text: `File «${file.name}» salvato solo nel browser (${(err as Error).message}). Premi «Salva nel gioco» per riprovare.`,
+          err: true,
+        });
+        return;
+      }
+    }
     setStatusMsg({ text: `File «${file.name}» caricato (${dur}s)! Premi «Salva nel gioco» per applicarlo.` });
   };
 
@@ -441,82 +557,10 @@ export function AudioStudioModal({ open, onClose, onCommitted }: AudioStudioModa
       setStatusMsg({ text: 'Genera o carica almeno un nuovo audio prima di salvare.', err: true });
       return;
     }
-    setCommitBusy(true);
-    const BATCH_SIZE = 4;
-    const allCommittedIds: string[] = [];
-    const allRejectedIds: string[] = [];
-    let totalSaved = 0;
-    let latestTotalClips = 0;
-
     try {
-      const chunks: Array<Array<[string, StudioClip]>> = [];
-      for (let i = 0; i < entries.length; i += BATCH_SIZE) {
-        chunks.push(entries.slice(i, i + BATCH_SIZE));
-      }
-      if (!chunks.length) chunks.push([]);
-
-      for (let idx = 0; idx < chunks.length; idx++) {
-        const chunkEntries = chunks[idx];
-        const isLast = idx === chunks.length - 1;
-        setStatusMsg({
-          text:
-            chunks.length > 1
-              ? `Salvataggio dei file .wav nel gioco (${Math.min((idx + 1) * BATCH_SIZE, entries.length)}/${entries.length})…`
-              : 'Salvataggio dei file .wav nel gioco e aggiornamento HTML in corso…',
-        });
-        const res = await fetch('/api/voices/commit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            clips: Object.fromEntries(chunkEntries),
-            texts: isLast ? texts : {},
-          }),
-        });
-        const body = (await res.json().catch(() => ({}))) as {
-          ok?: boolean;
-          savedCount?: number;
-          savedIds?: string[];
-          rejectedIds?: string[];
-          totalClips?: number;
-          error?: string;
-        };
-        if (!res.ok || !body.ok) {
-          throw new Error(body.error || `Impossibile salvare nel gioco (HTTP ${res.status}).`);
-        }
-        const batchSavedIds = Array.isArray(body.savedIds) ? body.savedIds : chunkEntries.map(([k]) => k);
-        if (batchSavedIds.length) {
-          await removeVoiceClipsFromIdb(batchSavedIds);
-          allCommittedIds.push(...batchSavedIds);
-        }
-        if (Array.isArray(body.rejectedIds)) {
-          allRejectedIds.push(...body.rejectedIds);
-        }
-        totalSaved += body.savedCount || 0;
-        if (typeof body.totalClips === 'number') latestTotalClips = body.totalClips;
-      }
-
-      const remainingLocal: Record<string, StudioClip> = {};
-      for (const [k, v] of entries) {
-        if (!allCommittedIds.includes(k)) remainingLocal[k] = v;
-      }
-      await loadCatalog(remainingLocal);
-      onCommitted();
-      const rejMsg = allRejectedIds.length ? ` (${allRejectedIds.length} non validi ignorati)` : '';
-      setStatusMsg({
-        text: `Salvate ${totalSaved} voci nel gioco (totale ${latestTotalClips} attive in Preview e Publish)${rejMsg}!`,
-      });
+      await commitEntriesToDisk(entries, texts, clips);
     } catch (e) {
-      if (allCommittedIds.length) {
-        const remainingLocal: Record<string, StudioClip> = {};
-        for (const [k, v] of entries) {
-          if (!allCommittedIds.includes(k)) remainingLocal[k] = v;
-        }
-        await loadCatalog(remainingLocal);
-        onCommitted();
-      }
       setStatusMsg({ text: (e as Error).message, err: true });
-    } finally {
-      setCommitBusy(false);
     }
   };
 
@@ -991,11 +1035,14 @@ export function AudioStudioModal({ open, onClose, onCommitted }: AudioStudioModa
                             </button>
                             <button
                               type="button"
-                              onClick={() => triggerDownload(clip.data, `${cue.id}.wav`)}
+                              onClick={() => {
+                                const ext = extFromClipSrc(clip.data);
+                                triggerDownload(clip.data, `${cue.id}.${ext}`);
+                              }}
                               className="cursor-pointer rounded-md border border-white/20 bg-white/10 px-2 py-1 text-[11px] font-semibold text-slate-200 hover:bg-white/20"
-                              title="Scarica file .wav"
+                              title={`Scarica file .${extFromClipSrc(clip.data)}`}
                             >
-                              ⬇ .wav
+                              {`⬇ .${extFromClipSrc(clip.data)}`}
                             </button>
                           </>
                         )}

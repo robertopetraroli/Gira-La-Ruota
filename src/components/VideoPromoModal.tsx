@@ -83,7 +83,7 @@ export function VideoPromoModal({ open, onClose }: VideoPromoModalProps) {
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs text-slate-300 sm:text-sm">
-              Video HD 1280×720 (20s) con amici in casa, schermate di gioco, zoom sui visi felici e audio originale.
+              Video HD 1280×720 (27s) con amici in casa, tutte le modalità di gioco, zoom sui visi felici e i nuovi audio aggiornati.
             </p>
             <button
               type="button"

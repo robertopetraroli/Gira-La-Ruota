@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "run.cloud.giralaruota.twa",
+      "sha256_cert_fingerprints": [
+        "52:A1:50:A7:83:A9:9A:09:7F:7F:DC:5F:CB:DC:FA:85:DE:AC:A0:F3:3B:E4:DF:63:9B:55:65:93:03:2C:A1:2E",
+        "65:6C:94:60:7E:87:DC:99:87:CE:90:02:A8:02:0D:2A:0B:6F:61:44:47:F5:09:77:73:27:B5:35:92:8D:D7:06",
+        "3B:9E:F9:D1:CD:FF:06:F1:E1:19:5E:66:AD:76:74:CE:11:31:FB:47:30:A0:39:0B:D1:53:4C:4B:62:C3:23:A5"
+      ]
+    }
+  }
+]

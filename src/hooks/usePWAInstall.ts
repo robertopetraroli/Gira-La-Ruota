@@ -5,16 +5,31 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 }
 
+export function isRunningAsInstalledApp(
+  matchMediaFn: (query: string) => { matches: boolean },
+  navigatorStandalone: boolean | undefined,
+  referrer: string,
+): boolean {
+  return (
+    matchMediaFn('(display-mode: standalone)').matches ||
+    matchMediaFn('(display-mode: fullscreen)').matches ||
+    navigatorStandalone === true ||
+    referrer.startsWith('android-app://')
+  );
+}
+
 export function usePWAInstall() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
 
   useEffect(() => {
-    const isStandalone =
-      window.matchMedia('(display-mode: standalone)').matches ||
-      (window.navigator as unknown as { standalone?: boolean }).standalone === true;
-    setIsInstalled(isStandalone);
+    const installed = isRunningAsInstalledApp(
+      q => window.matchMedia(q),
+      (window.navigator as unknown as { standalone?: boolean }).standalone,
+      document.referrer || '',
+    );
+    setIsInstalled(installed);
 
     const ua = window.navigator.userAgent.toLowerCase();
     const isIOSDevice =

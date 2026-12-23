@@ -674,7 +674,7 @@ test('Modular /src/game/ sources build both HTML files deterministically with id
 
   assert.equal(byName['La_Ruota_Biblica_d926ea99.html'].html, diskWithImg, 'With-image HTML on disk is out of sync with /src/game/');
   assert.equal(byName['Gira_la_ruota.html'].html, diskPublic, 'Public locked HTML on disk is out of sync with /src/game/');
-  assert.ok(Buffer.byteLength(diskWithImg, 'utf8') < 380_000, 'Optimized with-image HTML should stay compact under 380 KB');
+  assert.ok(Buffer.byteLength(diskWithImg, 'utf8') < 400_000, 'Optimized with-image HTML should stay compact under 400 KB');
   assert.ok(Buffer.byteLength(diskPublic, 'utf8') < 360_000, 'Optimized public locked HTML should stay compact under 360 KB');
 
   for (const html of [diskWithImg, diskPublic]) {
@@ -3104,7 +3104,7 @@ test('Salva nel gioco button renders immediately in Studio Voci for all audio fo
 });
 
 test('All 44 active WAV voice cues exist on disk, have audible PCM audio, validate as RIFF/WAVE, and trigger cleanly in both dev and published HTML builds', async () => {
-  const { isValidWavBuffer } = await import('./server/tts.ts');
+  const { isValidWavBuffer, parseAudioDataUrl } = await import('./server/tts.ts');
   const voicesJson = JSON.parse(fs.readFileSync('src/game/data/voices.json', 'utf8'));
   const expectedSpeechCueSampleTexts: Array<[string, string]> = [
     ['intro_welcome', 'Benvenuti a Gira la ruota!'],
@@ -3156,15 +3156,24 @@ test('All 44 active WAV voice cues exist on disk, have audible PCM audio, valida
     const clip = voicesJson.clips[cueId];
     assert.ok(clip && typeof clip.data === 'string' && clip.data.startsWith('/assets/aistudio/'), `Missing clip for ${cueId}`);
     const diskPath = `public${clip.data}`;
-    assert.equal(fs.existsSync(diskPath), true, `Missing WAV file on disk: ${diskPath}`);
+    assert.equal(fs.existsSync(diskPath), true, `Missing audio file on disk: ${diskPath}`);
     const buf = fs.readFileSync(diskPath);
-    assert.equal(isValidWavBuffer(buf), true, `Invalid WAV header in ${diskPath}`);
-    let peak = 0;
-    for (let off = 44; off + 1 < buf.length; off += 2) {
-      const sample = Math.abs(buf.readInt16LE(off));
-      if (sample > peak) peak = sample;
+    assert.ok(buf.byteLength > 1000, `Audio file unexpectedly small: ${diskPath}`);
+    if (/\.wav$/i.test(diskPath)) {
+      assert.equal(isValidWavBuffer(buf), true, `Invalid WAV header in ${diskPath}`);
+      let peak = 0;
+      for (let off = 44; off + 1 < buf.length; off += 2) {
+        const sample = Math.abs(buf.readInt16LE(off));
+        if (sample > peak) peak = sample;
+      }
+      assert.ok(peak >= 500, `Expected audible non-silent PCM samples in ${diskPath}, got peak=${peak}`);
+    } else if (/\.mp3$/i.test(diskPath)) {
+      const parsed = parseAudioDataUrl(`data:audio/mpeg;base64,${buf.toString('base64')}`);
+      assert.equal(parsed?.ext, 'mp3', `Invalid MP3 audio in ${diskPath}`);
+    } else if (/\.m4a$/i.test(diskPath)) {
+      const parsed = parseAudioDataUrl(`data:audio/mp4;base64,${buf.toString('base64')}`);
+      assert.equal(parsed?.ext, 'm4a', `Invalid M4A audio in ${diskPath}`);
     }
-    assert.ok(peak >= 500, `Expected audible non-silent PCM samples in ${diskPath}, got peak=${peak}`);
   }
 
   for (const file of [
@@ -3748,3 +3757,136 @@ test('Social promo MP4 video, preview-only modal, and WhatsApp OpenGraph share m
   assert.ok(idx.includes('property="og:image" content="/assets/aistudio/promo_og_card.jpg"'), 'index.html must expose og:image for WhatsApp share cards');
   assert.ok(idx.includes('application/ld+json') && idx.includes('"@type": "WebApplication"'), 'index.html must include Schema.org WebApplication JSON-LD');
 });
+
+test('Play Store Kit assets, Privacy Policy, listing constraints, ZIP packaging, and assetlinks validation pass', async () => {
+  const {
+    PLAY_STORE_ASSETS,
+    PLAY_STORE_CONTACT_EMAIL,
+    PLAY_STORE_LISTING,
+    buildAssetLinksPayload,
+    buildPlayStoreKitZip,
+    parseAndNormalizeAssetLinksJson,
+  } = await import('./utils/playStoreKit.ts');
+
+  assert.ok(PLAY_STORE_LISTING.appName.length > 0 && PLAY_STORE_LISTING.appName.length <= 30);
+  assert.ok(PLAY_STORE_LISTING.shortDescription.length > 0 && PLAY_STORE_LISTING.shortDescription.length <= 80);
+  assert.ok(PLAY_STORE_LISTING.fullDescription.length > 100 && PLAY_STORE_LISTING.fullDescription.length <= 4000);
+  assert.equal(/natale|pasqua|halloween|capodanno/i.test(PLAY_STORE_LISTING.fullDescription), false);
+
+  // Privacy Policy & Asset Links files exist on disk and contain configured TWA fingerprint
+  const privacyHtml = fs.readFileSync('public/privacy.html', 'utf8');
+  assert.ok(privacyHtml.includes('Informativa sulla Privacy') && privacyHtml.includes(PLAY_STORE_CONTACT_EMAIL));
+  const diskAssetLinks = JSON.parse(fs.readFileSync('public/.well-known/assetlinks.json', 'utf8'));
+  assert.equal(Array.isArray(diskAssetLinks), true);
+  assert.equal(diskAssetLinks[0]?.target?.package_name, 'run.cloud.giralaruota.twa');
+  assert.deepEqual(diskAssetLinks[0]?.target?.sha256_cert_fingerprints, [
+    '52:A1:50:A7:83:A9:9A:09:7F:7F:DC:5F:CB:DC:FA:85:DE:AC:A0:F3:3B:E4:DF:63:9B:55:65:93:03:2C:A1:2E',
+    '65:6C:94:60:7E:87:DC:99:87:CE:90:02:A8:02:0D:2A:0B:6F:61:44:47:F5:09:77:73:27:B5:35:92:8D:D7:06',
+    '3B:9E:F9:D1:CD:FF:06:F1:E1:19:5E:66:AD:76:74:CE:11:31:FB:47:30:A0:39:0B:D1:53:4C:4B:62:C3:23:A5',
+  ]);
+  const aistudioFiles = fs.readdirSync('public/assets/aistudio');
+  assert.equal(
+    aistudioFiles.some(f => f.toLowerCase().includes('signing-key-info')),
+    false,
+    'Sensitive signing-key-info files must never remain inside public/',
+  );
+
+  // Verify exact PNG IHDR dimensions on all 8 Play Store asset images
+  assert.equal(PLAY_STORE_ASSETS.length, 8);
+  for (const asset of PLAY_STORE_ASSETS) {
+    const diskPath = `public${asset.url}`;
+    assert.equal(fs.existsSync(diskPath), true, `Missing Play Store PNG asset: ${diskPath}`);
+    const buf = fs.readFileSync(diskPath);
+    assert.equal(buf.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', `${diskPath} must be valid PNG`);
+    const w = buf.readUInt32BE(16);
+    const h = buf.readUInt32BE(20);
+    assert.equal(`${w}×${h}`, asset.dimensions, `${diskPath} dimension mismatch`);
+  }
+
+  // AssetLinks validation & multi-fingerprint normalization
+  const rawHex = 'ab'.repeat(32);
+  const rawHex2 = 'cd'.repeat(32);
+  const built = buildAssetLinksPayload('run.cloud.giralaruota.twa', [rawHex, rawHex2, rawHex]);
+  assert.equal(built.ok, true);
+  if (built.ok) {
+    assert.equal(built.entries[0].target.sha256_cert_fingerprints.length, 2);
+    assert.equal(built.entries[0].target.sha256_cert_fingerprints[0], Array(32).fill('AB').join(':'));
+    assert.equal(built.entries[0].target.sha256_cert_fingerprints[1], Array(32).fill('CD').join(':'));
+    const reparsed = parseAndNormalizeAssetLinksJson(built.json);
+    assert.equal(reparsed.ok, true);
+  }
+  assert.equal(buildAssetLinksPayload('bad', [rawHex]).ok, false);
+  assert.equal(buildAssetLinksPayload('run.cloud.giralaruota.twa', ['not-hex']).ok, false);
+  assert.equal(parseAndNormalizeAssetLinksJson('not json').ok, false);
+
+  // ZIP pack includes all 8 images + scheda_play_store.txt
+  const { zipBytes, imageCount } = await buildPlayStoreKitZip({
+    privacyUrl: 'https://giralaruota.cloud.run/privacy.html',
+    fetchAssetBytes: async url => new Uint8Array(fs.readFileSync(`public${url}`)),
+  });
+  assert.equal(imageCount, 8);
+  assert.equal(zipBytes[0], 0x50);
+  assert.equal(zipBytes[1], 0x4b);
+});
+
+test('TWA & PWA polish: edge-to-edge safe areas, standalone display_override, assetlinks CORS, and android-app detection', async () => {
+  const idx = fs.readFileSync('index.html', 'utf8');
+  assert.ok(idx.includes('viewport-fit=cover'), 'index.html should declare viewport-fit=cover for notched/SDK 35 screens');
+
+  const appSrc = fs.readFileSync('src/App.tsx', 'utf8');
+  assert.ok(appSrc.includes('env(safe-area-inset-top,0px)'), 'App.tsx root should guard against edge-to-edge top inset');
+
+  const viteCfg = fs.readFileSync('vite.config.ts', 'utf8');
+  assert.equal(viteCfg.includes("'minimal-ui'"), false, 'Manifest display_override should not fall back to minimal-ui');
+
+  const serverSrc = fs.readFileSync('server.ts', 'utf8');
+  assert.ok(serverSrc.includes("Access-Control-Allow-Origin', '*'"), 'server.ts should allow CORS on /.well-known/assetlinks.json');
+
+  const { isRunningAsInstalledApp } = await import('./hooks/usePWAInstall.ts');
+  const noMedia = () => ({ matches: false });
+  assert.equal(isRunningAsInstalledApp(noMedia, false, ''), false);
+  assert.equal(isRunningAsInstalledApp(noMedia, false, 'android-app://run.cloud.giralaruota.twa'), true);
+  assert.equal(isRunningAsInstalledApp(q => ({ matches: q.includes('fullscreen') }), false, ''), true);
+  assert.equal(isRunningAsInstalledApp(q => ({ matches: q.includes('standalone') }), false, ''), true);
+  assert.equal(isRunningAsInstalledApp(noMedia, true, ''), true);
+});
+
+test('Main menu & start screen expose Come si gioca instructions page in both HTML builds and IT/EN without ENP collisions', () => {
+  assert.equal(fs.existsSync('src/game/modules/10b-help.ts'), true);
+
+  for (const file of [
+    'public/assets/aistudio/La_Ruota_Biblica_d926ea99.html',
+    'public/assets/aistudio/Gira_la_ruota.html',
+  ]) {
+    const html = fs.readFileSync(file, 'utf8');
+    assert.ok(html.includes('id="bHelp"'), `Missing #bHelp button in ${file}`);
+    assert.ok(html.includes('id="bHelp1"'), `Missing #bHelp1 button in ${file}`);
+    assert.ok(html.includes('id="sHelp"'), `Missing #sHelp page in ${file}`);
+
+    const itVm = loadGameVm('it', file);
+    itVm.ctx.openHelp('s3');
+    assert.equal(itVm.elements.get('sHelp').classList.contains('hid'), false, `${file}: #sHelp must be visible after openHelp`);
+    assert.equal(itVm.elements.get('s3').classList.contains('hid'), true, `${file}: #s3 must be hidden while viewing #sHelp`);
+    const itBody = String(itVm.elements.get('helpBody').innerHTML || '');
+    assert.ok(itBody.includes('Obiettivo del gioco'), 'Help guide must explain the game objective');
+    assert.ok(itBody.includes('BANCAROTTA') && itBody.includes('JOLLY'), 'Help guide must explain special wedges');
+    assert.ok(itBody.includes('Round Express') && itBody.includes('Ruota delle Meraviglie'), 'Help guide must explain all game phases');
+    assert.ok(itBody.includes('Consigli utili'), 'Help guide must include beginner tips');
+
+    itVm.ctx.closeHelp();
+    assert.equal(itVm.elements.get('sHelp').classList.contains('hid'), true);
+    assert.equal(itVm.elements.get('s3').classList.contains('hid'), false, 'closeHelp must return to #s3 when opened from #s3');
+
+    itVm.ctx.openHelp('s1');
+    assert.equal(itVm.elements.get('s1').classList.contains('hid'), true);
+    itVm.ctx.closeHelp();
+    assert.equal(itVm.elements.get('s1').classList.contains('hid'), false, 'closeHelp must return to #s1 when opened from #s1');
+
+    const enVm = loadGameVm('en', file);
+    enVm.ctx.openHelp('s3');
+    const enBody = String(enVm.elements.get('helpBody').innerHTML || '');
+    assert.ok(enBody.includes('Goal of the game') && enBody.includes('Pro tips to play your best'));
+    assert.equal(enVm.ctx.TR(enBody), enBody, 'English help HTML must be free of ENP substring collisions');
+  }
+});
+

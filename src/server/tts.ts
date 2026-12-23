@@ -61,6 +61,8 @@ const VOICE_MIME_EXT: Record<string, 'wav' | 'mp3' | 'm4a' | 'ogg' | 'webm'> = {
   'audio/mp3': 'mp3',
   'audio/x-mp3': 'mp3',
   'audio/x-mpeg': 'mp3',
+  'audio/mpeg3': 'mp3',
+  'audio/x-mpeg-3': 'mp3',
   'audio/mp4': 'm4a',
   'audio/m4a': 'm4a',
   'audio/x-m4a': 'm4a',
@@ -89,8 +91,15 @@ export function parseAudioDataUrl(
   }
   if (ext === 'mp3') {
     const isId3 = buf.length >= 3 && buf.toString('ascii', 0, 3) === 'ID3';
-    const isSync = buf.length >= 2 && buf[0] === 0xff && (buf[1] & 0xe0) === 0xe0;
-    if (!isId3 && !isSync) return null;
+    let hasSync = false;
+    const scanMax = Math.min(buf.length - 1, 4096);
+    for (let i = 0; i < scanMax; i++) {
+      if (buf[i] === 0xff && (buf[i + 1] & 0xe0) === 0xe0) {
+        hasSync = true;
+        break;
+      }
+    }
+    if (!isId3 && !hasSync) return null;
   }
   if (ext === 'm4a') {
     const isFtyp = buf.length >= 12 && buf.toString('ascii', 4, 8) === 'ftyp';

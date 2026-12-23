@@ -4,7 +4,7 @@ let DX = 1;
 let SAVED: SavedSetup | null = null;
 
 function step(id: string): void {
-  ["s1", "s1b", "s1c", "s2", "s3"].forEach(k => $(k).classList.toggle("hid", k !== id));
+  ["s1", "s1b", "s1c", "s2", "s3", "sHelp"].forEach(k => $(k).classList.toggle("hid", k !== id));
 }
 
 function btns(id: string, from: number, to: number, fn: (i: number) => void, def?: number): void {
