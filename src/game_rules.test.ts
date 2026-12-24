@@ -873,47 +873,31 @@ test('play() skips automatic startup source fetching, and manual refreshTopic() 
   }
 });
 
-test('Donation module includes PayPal @CosimoPetraroli by default, validates safe URLs, and handles email updates subscription in both HTML builds', () => {
+test('Donations/PayPal are disabled and hidden across both HTML builds while keeping URL helpers and email updates subscription working', () => {
   const flatten = (el: any): any[] => [el, ...(el?.children || []).flatMap((c: any) => flatten(c))];
   for (const file of [
     'public/assets/aistudio/La_Ruota_Biblica_d926ea99.html',
+    'public/assets/aistudio/Gira_la_ruota.html',
   ]) {
     const html = fs.readFileSync(file, 'utf8');
     assert.ok(html.includes('id="donBox"'), `Missing #donBox container in ${file}`);
     assert.ok(html.includes('id="subBox"'), `Missing #subBox container in ${file}`);
-    assert.ok(html.includes('PayPal @CosimoPetraroli'), `Missing default PayPal label in ${file}`);
-    assert.ok(html.includes('https://paypal.me/cosimopetraroli'), `Missing default PayPal URL in ${file}`);
+    assert.equal(html.includes('PayPal @CosimoPetraroli'), false, `Default PayPal label must be removed from ${file}`);
+    assert.equal(html.includes('https://paypal.me/cosimopetraroli'), false, `Default PayPal URL must be removed from ${file}`);
     assert.ok(html.includes('wgiralaruota@gmail.com'), `Missing subscription target email in ${file}`);
 
     const { ctx, storage, elements } = loadGameVm('it', file);
-    const initial = ctx.donGet();
-    assert.equal(initial.length, 1);
-    assert.equal(initial[0].label, 'PayPal @CosimoPetraroli');
-    assert.equal(initial[0].value, 'https://paypal.me/cosimopetraroli');
-
+    assert.equal(vm.runInContext('DON_ENABLED', ctx), false);
+    assert.deepEqual(Array.from(ctx.donGet()), []);
     ctx.renderDon();
-    const donNodes = flatten(elements.get('donBox'));
-    assert.ok(donNodes.some((n: any) => String(n.textContent || '').includes('PayPal @CosimoPetraroli')));
-    assert.ok(donNodes.some((n: any) => n.href === 'https://paypal.me/cosimopetraroli'));
+    assert.equal(elements.get('donBox').classList.contains('hid'), true, `#donBox must remain hidden in ${file}`);
+    assert.equal(elements.get('donBox').innerHTML, '', `#donBox must stay empty when disabled in ${file}`);
 
     assert.equal(ctx.safeDonUrl('https://paypal.me/demo'), 'https://paypal.me/demo');
     assert.equal(ctx.safeDonUrl('javascript:alert(1)'), '');
     assert.equal(ctx.safeDonUrl('data:text/html,<script>'), '');
     assert.equal(ctx.isBadDonUrl('javascript:alert(1)'), true);
     assert.equal(ctx.isBadDonUrl('IT60X0542811101000000123456'), false);
-
-    ctx.donSet([
-      { id: '1', kind: 'paypal', label: 'PayPal', value: 'https://paypal.me/demo', note: 'Grazie!' },
-      { id: '2', kind: 'iban', label: 'Bonifico / IBAN', value: 'IT60 X054 2811 1010 0000 0123 456', note: '' },
-      { id: '3', kind: 'other', label: 'Bad', value: 'javascript:alert(1)', note: '' },
-    ]);
-    const saved = ctx.donGet();
-    assert.equal(saved.length, 2, 'Unsafe javascript: URL must be filtered out');
-    assert.equal(saved[0].value, 'https://paypal.me/demo');
-    assert.equal(saved[1].value, 'IT60 X054 2811 1010 0000 0123 456');
-    assert.ok(storage.get('rb_don_v1'));
-
-    ctx.renderDon();
 
     // Subscription block (#subBox)
     ctx.renderSub();
@@ -1917,14 +1901,11 @@ test('Public locked build (Gira_la_ruota.html) omits editors & round tests, lock
   storage.set('rb_phrase_ovr_v1', JSON.stringify({ b1: { t: { it: 'MODIFIED', en: 'MODIFIED' } } }));
   storage.set('rb_custom_v1', JSON.stringify({ bibbia: [{ id: 'cu1', t: { it: 'CUSTOM INJECTED', en: 'CUSTOM INJECTED' }, n: { it: '', en: '' }, w: '' }] }));
 
-  // 1. Locked build ignores custom/tampered donation localStorage and always serves DON_INIT
+  // 1. Locked build ignores custom/tampered donation localStorage and keeps #donBox hidden
   assert.equal(vm.runInContext('APP_LOCKED', ctx), true);
-  const donList = ctx.donGet();
-  assert.equal(donList.length, 1);
-  assert.equal(donList[0].label, 'PayPal @CosimoPetraroli');
-  assert.equal(donList[0].value, 'https://paypal.me/cosimopetraroli');
+  assert.deepEqual(Array.from(ctx.donGet()), []);
   ctx.renderDon();
-  assert.equal(elements.get('donBox') !== undefined, true);
+  assert.equal(elements.get('donBox').classList.contains('hid'), true);
   assert.equal(vm.runInContext('typeof renderDonEditor', ctx), 'undefined');
   assert.equal(vm.runInContext('typeof renderEd', ctx), 'undefined');
   assert.equal(vm.runInContext('typeof buildExportData', ctx), 'undefined');

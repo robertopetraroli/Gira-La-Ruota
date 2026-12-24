@@ -1,4 +1,5 @@
 const DONK = "rb_don_v1";
+const DON_ENABLED = false;
 
 const DON_PRESETS: Array<[string, string, string, string]> = [
   ["paypal", "💙", "PayPal", "https://paypal.me/tuonome"],
@@ -45,6 +46,7 @@ function cleanDonList(raw: unknown): DonationMethod[] {
 }
 
 function donGet(): DonationMethod[] {
+  if (!DON_ENABLED) return [];
   if (!isAppLocked()) {
     try {
       const stored = localStorage.getItem(DONK);
@@ -73,6 +75,11 @@ function renderDon(statusMsg?: string, isErr?: boolean): void {
   const box = $("donBox");
   if (!box) return;
   box.innerHTML = "";
+  if (!DON_ENABLED) {
+    box.classList.add("hid");
+    return;
+  }
+  box.classList.remove("hid");
 
   const head = mkEl("div", "don-head");
   head.append(

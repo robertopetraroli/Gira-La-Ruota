@@ -113,7 +113,7 @@ export function buildVariantHtml(withImages, locked = false) {
     `const ENP=${JSON.stringify(i18nData.ENP)};`,
     `const LET_IT=${JSON.stringify(i18nData.LET_IT)};`,
     `const CPU=${JSON.stringify(i18nData.CPU)};`,
-    `const DON_INIT=[{"id":"don_paypal","kind":"paypal","label":"PayPal @CosimoPetraroli","value":"https://paypal.me/cosimopetraroli","note":"https://paypal.me/cosimopetraroli"}];`,
+    `const DON_INIT=[];`,
   ].join('');
 
   const modulesJs = moduleFiles
