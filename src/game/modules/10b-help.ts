@@ -38,6 +38,15 @@ function helpHtml(lang: Lang): string {
           '<li><b>🌟 Final · Wheel of Wonders:</b> the leader plays <b>3 boards in 2 minutes total</b> (1 attempt per board): Board 1 reveals R, S, T, E plus your choice of 3 consonants &amp; 1 vowel before the clock starts; Board 2 reveals first &amp; last letter of each word; Board 3 lets you call letters freely (1 vowel max, −3s penalty on misses). Each solved board unlocks a <b>Prize Envelope</b>—pick one at the end and choose whether to keep or swap it!</li>' +
         '</ul>' +
       '</section>' +
+      '<section class="help-sec">' +
+        '<h3>📱 Friends Room · Play with phones (QR)</h3>' +
+        '<ol>' +
+          '<li><b>Open a room:</b> on the main screen (TV, tablet or PC), tap <b>“📱 Friends Room (QR)”</b>. A 4-character code and a QR code appear.</li>' +
+          '<li><b>Friends join:</b> friends scan the QR code with their phone camera (or open the copied invite link / enter the 4-character code at <b>/join</b>), type their name and tap <b>“JOIN ROOM”</b>. No app download or login needed.</li>' +
+          '<li><b>Start playing:</b> add optional CPU players if you like, then tap <b>“START ROOM GAME”</b>. Each friend uses their phone as a private controller to spin, pick letters, buzz in during Speed Round, type solutions privately and pick prize envelopes.</li>' +
+        '</ol>' +
+        '<p><i>Note:</i> Friends Room requires an internet connection (Wi-Fi or mobile data). You can always play offline on a single shared device.</p>' +
+      '</section>' +
       '<section class="help-sec help-tip">' +
         '<h3>💡 Pro tips to play your best</h3>' +
         '<ul>' +
@@ -84,6 +93,15 @@ function helpHtml(lang: Lang): string {
         '<li><b>🤝 Spareggio:</b> in caso di parità in classifica dopo l’Ultimo round, un tabellone rapido (+1.000) decide chi va in Finale.</li>' +
         '<li><b>🌟 Finale · Ruota delle Meraviglie:</b> il primo in classifica affronta <b>3 tabelloni in 2 minuti totali</b> (1 tentativo ciascuno): nel 1° vengono scoperte R, S, T, E e scegli 3 consonanti + 1 vocale a timer fermo; nel 2° compaiono prima e ultima lettera di ogni parola; nel 3° chiami le lettere una alla volta (max 1 vocale, −3s a errore). Ogni tabellone vinto sblocca una <b>Busta Premio</b>: scegli la tua e decidi se tenerla o cambiarla!</li>' +
       '</ul>' +
+    '</section>' +
+    '<section class="help-sec">' +
+      '<h3>📱 Sala amici · Giocare con i telefoni (QR)</h3>' +
+      '<ol>' +
+        '<li><b>Crea la sala:</b> dallo schermo principale (TV, tablet o PC) premi <b>«📱 Sala amici (QR)»</b>. Appaiono un codice di 4 caratteri e un QR code.</li>' +
+        '<li><b>Gli amici si collegano:</b> ogni amico inquadra il QR con la fotocamera del telefono (oppure apre il link copiato / inserisce il codice su <b>/join</b>), scrive il proprio nome e tocca <b>«ENTRA IN SALA»</b>. Non serve scaricare l’app né registrarsi.</li>' +
+        '<li><b>Avvia la partita:</b> se vuoi aggiungi anche giocatori CPU, poi premi <b>«AVVIA PARTITA IN SALOTTO»</b>. Ogni telefono diventa una pulsantiera personale per girare la ruota, scegliere lettere, prenotarsi nel Round veloce, scrivere la soluzione in privato e aprire le buste finali.</li>' +
+      '</ol>' +
+      '<p><i>Nota:</i> la Sala amici richiede connessione internet (Wi-Fi o rete mobile). Su un solo dispositivo puoi sempre giocare anche offline.</p>' +
     '</section>' +
     '<section class="help-sec help-tip">' +
       '<h3>💡 Consigli utili per giocare al meglio</h3>' +
