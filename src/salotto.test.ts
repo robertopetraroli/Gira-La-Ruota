@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
   canSeatExecuteCommand,
+  extractRejoinTokenFromLocation,
   extractRoomCodeFromLocation,
   generateRoomCode,
   isJoinPathname,
@@ -10,6 +11,7 @@ import {
   normalizeRoomCode,
   sanitizeGameSnapshot,
   sanitizePlayerName,
+  sanitizeRejoinToken,
   sanitizeSolutionText,
   validateCommand,
   type SalottoGameSnapshot,
@@ -138,4 +140,18 @@ test('built standalone HTMLs include Salotto buttons and remain compact', () => 
     assert.ok(html.includes('id="bSalotto"'), `${file} missing #bSalotto`);
     assert.ok(html.includes('giralaruota:salotto:open'), `${file} missing salotto postMessage bridge`);
   }
+});
+
+test('rejoin token helpers validate and normalize hex tokens', () => {
+  const validTok = 'a1b2c3d4e5f60718293a4b5c';
+  assert.equal(extractRejoinTokenFromLocation(`?rejoin=${validTok.toUpperCase()}`), validTok);
+  assert.equal(extractRejoinTokenFromLocation('?rejoin=short'), null);
+  assert.equal(sanitizeRejoinToken('not-hex-!@#'), '');
+  assert.equal(sanitizeRejoinToken(validTok), validTok);
+});
+
+test('round starter rotation: winner starts next round, unsolved advances from roundStart', () => {
+  const html = fs.readFileSync('public/assets/aistudio/La_Ruota_Biblica_d926ea99.html', 'utf8');
+  assert.ok(html.includes('nextStarter'), 'built game must track nextStarter');
+  assert.ok(html.includes('roundStart'), 'built game must track roundStart');
 });

@@ -79,6 +79,7 @@ function salottoSync(force?: boolean): void {
         conLeft: conPresentLeft(),
         vowLeft: vowPresentLeft(),
         boardMask: salottoBoardMask(),
+        lang: LANG,
       }
     : { inGame: false };
   const sig = JSON.stringify(snap);

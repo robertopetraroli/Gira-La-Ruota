@@ -13,7 +13,11 @@ import { SalottoLobbyModal } from './components/SalottoLobbyModal';
 import { VideoPromoModal } from './components/VideoPromoModal';
 import { useSalottoHost } from './hooks/useSalottoHost';
 import { shouldShowPreviewTools } from './preview_mode';
-import { extractRoomCodeFromLocation, isJoinPathname } from './shared/salotto';
+import {
+  extractRejoinTokenFromLocation,
+  extractRoomCodeFromLocation,
+  isJoinPathname,
+} from './shared/salotto';
 import { downloadStandaloneGameHtml, injectSavedCustomizations } from './utils/standaloneDownload';
 
 function isPrivacyPathname(): boolean {
@@ -21,13 +25,14 @@ function isPrivacyPathname(): boolean {
   return /^\/privacy\/?$/i.test(window.location.pathname);
 }
 
-function getInitialJoinState(): { show: boolean; code: string | null } {
-  if (typeof window === 'undefined') return { show: false, code: null };
+function getInitialJoinState(): { show: boolean; code: string | null; rejoinToken: string | null } {
+  if (typeof window === 'undefined') return { show: false, code: null, rejoinToken: null };
   const code = extractRoomCodeFromLocation(window.location.pathname, window.location.search);
+  const rejoinToken = extractRejoinTokenFromLocation(window.location.search);
   if (isJoinPathname(window.location.pathname) || code) {
-    return { show: true, code };
+    return { show: true, code, rejoinToken };
   }
-  return { show: false, code: null };
+  return { show: false, code: null, rejoinToken: null };
 }
 
 export default function App() {
@@ -36,7 +41,11 @@ export default function App() {
   const [videoOpen, setVideoOpen] = useState(false);
   const [playStoreOpen, setPlayStoreOpen] = useState(false);
   const [showPrivacy, setShowPrivacy] = useState<boolean>(isPrivacyPathname);
-  const [joinState, setJoinState] = useState<{ show: boolean; code: string | null }>(getInitialJoinState);
+  const [joinState, setJoinState] = useState<{
+    show: boolean;
+    code: string | null;
+    rejoinToken: string | null;
+  }>(getInitialJoinState);
   const [gameVersion, setGameVersion] = useState(0);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const salotto = useSalottoHost({ iframeRef });
@@ -68,7 +77,7 @@ export default function App() {
       window.history.pushState({}, '', '/');
     }
     setShowPrivacy(false);
-    setJoinState({ show: false, code: null });
+    setJoinState({ show: false, code: null, rejoinToken: null });
   };
 
   if (showPrivacy) {
@@ -76,7 +85,13 @@ export default function App() {
   }
 
   if (joinState.show) {
-    return <SalottoControllerView initialCode={joinState.code} onExit={backToGameView} />;
+    return (
+      <SalottoControllerView
+        initialCode={joinState.code}
+        initialRejoinToken={joinState.rejoinToken}
+        onExit={backToGameView}
+      />
+    );
   }
 
   const handleBlobDownload = async (
@@ -229,29 +244,45 @@ export default function App() {
           allow="autoplay; fullscreen; microphone"
           allowFullScreen
         />
-        {salotto.room && !salotto.modalOpen && (
-          <button
-            type="button"
-            onClick={() => salotto.setModalOpen(true)}
-            className="fixed bottom-3 right-3 z-50 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-amber-300/70 bg-[#150f36]/95 px-3 py-2 text-xs font-extrabold text-amber-300 shadow-lg backdrop-blur transition hover:bg-[#231954]"
-            aria-label="Gestisci sala amici"
-          >
-            <span>📱 Sala {salotto.room.code}</span>
-            <span className="rounded-md bg-amber-400/20 px-1.5 py-0.5 text-[11px] text-white">
-              {salotto.room.players.filter(p => p.connected).length}
-            </span>
-          </button>
-        )}
+        {salotto.room && !salotto.modalOpen && (() => {
+          const online = salotto.room.players.filter(p => p.connected).length;
+          const offline = salotto.room.players.length - online;
+          return (
+            <button
+              type="button"
+              onClick={() => salotto.setModalOpen(true)}
+              className={`fixed bottom-3 right-3 z-50 inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-extrabold shadow-lg backdrop-blur transition ${
+                offline > 0
+                  ? 'border-amber-300 bg-amber-950/95 text-amber-200 hover:bg-amber-900'
+                  : 'border-amber-300/70 bg-[#150f36]/95 text-amber-300 hover:bg-[#231954]'
+              }`}
+              aria-label="Gestisci sala amici"
+            >
+              <span>📱 Sala {salotto.room.code}</span>
+              <span className="rounded-md bg-amber-400/20 px-1.5 py-0.5 text-[11px] text-white">
+                {online}
+              </span>
+              {offline > 0 && (
+                <span className="rounded-md bg-rose-500/80 px-1.5 py-0.5 text-[11px] text-white">
+                  ⚠ {offline}
+                </span>
+              )}
+            </button>
+          );
+        })()}
       </main>
       <SalottoLobbyModal
         open={salotto.modalOpen}
         connected={salotto.connected}
         room={salotto.room}
+        rejoinInfo={salotto.rejoinInfo}
         error={salotto.error}
         onClose={() => salotto.setModalOpen(false)}
         onCloseRoom={salotto.closeRoom}
         onCreateRoom={salotto.createRoom}
         onKick={salotto.kickPlayer}
+        onAllowRejoin={salotto.allowRejoin}
+        onClearRejoinInfo={salotto.clearRejoinInfo}
         onSettings={salotto.updateSettings}
         onStart={salotto.startMatch}
       />

@@ -157,6 +157,8 @@ function go(n: number, nms: string[], cp: boolean[], df: number, mode = "full"):
     F,
     sp: pool[12],
     fi: -1,
+    nextStarter: 0,
+    roundStart: 0,
   };
   vis("start");
   visIds(["game", "bMenu", "bc"], 1);
@@ -189,7 +191,8 @@ function load(): void {
   g.val = 0;
   g.used = new Set();
   g.rs = Array(g.n).fill(0);
-  g.cur = g.tie ? g.tie[0] : g.i % g.n;
+  g.cur = g.tie ? g.tie[0] : ((g.nextStarter != null ? g.nextStarter : g.i) % g.n);
+  g.roundStart = g.cur;
   g.done = false;
   g.can = false;
   g.spun = false;
@@ -453,6 +456,7 @@ function lastPass(): void {
 function roundVoid(m?: string): void {
   clearTimeout(HT);
   g.done = true;
+  if (!g.tie) g.nextStarter = ((g.roundStart != null ? g.roundStart : g.cur) + 1) % g.n;
   ph = "end";
   music(null);
   fx.bk();
@@ -743,6 +747,7 @@ function win(): void {
   const b = g.tie ? 0 : Math.max(g.rs[g.cur], 0);
   const p = b + WIN_BONUS;
   const w = g.cur;
+  if (!g.tie) g.nextStarter = w;
   g.rs[w] = p;
   g.bank[w] += p;
   g.rw[w]++;
@@ -1030,6 +1035,7 @@ function fastWin(i: number): void {
   clearTimeout(FT);
   g.cur = i;
   g.done = true;
+  if (!g.tie) g.nextStarter = i;
   const hid = g.hid || 0;
   const b = g.tie ? 0 : 100 * Math.max(1, hid);
   if (!g.fw) g.fw = Array(g.n).fill(0);
@@ -1071,6 +1077,7 @@ function fastCancel(): void {
   clearTimeout(FT);
   g.done = true;
   if (g.tie) g.tieRetry = true;
+  else g.nextStarter = ((g.roundStart != null ? g.roundStart : 0) + 1) % g.n;
   ph = "end";
   fx.bk();
   $("msg").textContent =

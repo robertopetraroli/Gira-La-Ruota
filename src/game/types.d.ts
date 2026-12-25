@@ -192,6 +192,8 @@ interface GameState {
   tie?: number[];
   tieRetry?: boolean;
   sp?: PoolPhrase;
+  nextStarter?: number;
+  roundStart?: number;
 }
 
 interface LeaderboardEntry {

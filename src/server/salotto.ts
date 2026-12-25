@@ -12,6 +12,7 @@ import {
   sanitizeClientId,
   sanitizeGameSnapshot,
   sanitizePlayerName,
+  sanitizeRejoinToken,
   validateCommand,
   type SalottoClientMsg,
   type SalottoGameSnapshot,
@@ -39,6 +40,8 @@ interface ConnectedClient {
 interface RoomPlayer {
   id: string;
   clientId: string;
+  rejoinToken: string;
+  rejoinAllowed: boolean;
   name: string;
   color: string;
   connected: boolean;
@@ -72,6 +75,7 @@ function toPublicPlayer(p: RoomPlayer): SalottoPlayerInfo {
     color: p.color,
     connected: p.connected,
     seatIndex: p.seatIndex,
+    ...(p.rejoinAllowed ? { rejoinAllowed: true } : {}),
   };
 }
 
@@ -314,13 +318,27 @@ export function attachSalottoWs(httpServer: HttpServer): { close: () => void } {
           return;
         }
         const cleanName = sanitizePlayerName(msg.name, '');
-        if (!cleanName) {
+        const incomingRejoinToken = sanitizeRejoinToken(msg.rejoinToken);
+        const incomingClientId = sanitizeClientId(msg.clientId);
+
+        let player =
+          (incomingRejoinToken
+            ? room.players.find(p => !p.connected && p.rejoinToken === incomingRejoinToken)
+            : undefined) ||
+          (incomingClientId ? room.players.find(p => p.clientId === incomingClientId) : undefined);
+
+        // Also allow reclaiming a disconnected seat if the host explicitly enabled rejoin and name matches
+        if (!player && room.status === 'playing' && cleanName) {
+          const lower = cleanName.toLowerCase();
+          player = room.players.find(
+            p => !p.connected && p.rejoinAllowed && p.name.toLowerCase() === lower,
+          );
+        }
+
+        if (!player && !cleanName) {
           sendJson(ws, { type: 'error', message: 'Inserisci il tuo nome prima di entrare.' });
           return;
         }
-
-        const incomingClientId = sanitizeClientId(msg.clientId);
-        let player = incomingClientId ? room.players.find(p => p.clientId === incomingClientId) : undefined;
 
         if (player) {
           // Idempotent reconnect into existing seat
@@ -332,12 +350,21 @@ export function attachSalottoWs(httpServer: HttpServer): { close: () => void } {
           }
           player.ws = ws;
           player.connected = true;
-          if (room.status === 'lobby') {
+          player.rejoinAllowed = false;
+          // Rotate single-use rejoin token after successful reclaim
+          if (incomingRejoinToken) {
+            player.rejoinToken = crypto.randomBytes(12).toString('hex');
+          }
+          if (room.status === 'lobby' && cleanName) {
             player.name = cleanName;
           }
         } else {
           if (room.status === 'playing') {
-            sendJson(ws, { type: 'error', message: 'La partita in questa sala è già iniziata.' });
+            sendJson(ws, {
+              type: 'error',
+              message:
+                'La partita è già iniziata. Se eri collegato, chiedi all’host di premere «Fai rientrare» accanto al tuo nome.',
+            });
             return;
           }
           if (room.players.length >= SALOTTO_MAX_PLAYERS) {
@@ -348,9 +375,12 @@ export function attachSalottoWs(httpServer: HttpServer): { close: () => void } {
           const color = SALOTTO_PLAYER_COLORS[room.players.length % SALOTTO_PLAYER_COLORS.length];
           const clientId = incomingClientId || crypto.randomBytes(12).toString('base64url');
           const id = crypto.randomBytes(8).toString('hex');
+          const rejoinToken = crypto.randomBytes(12).toString('hex');
           player = {
             id,
             clientId,
+            rejoinToken,
+            rejoinAllowed: false,
             name: cleanName,
             color,
             connected: true,
@@ -424,6 +454,21 @@ export function attachSalottoWs(httpServer: HttpServer): { close: () => void } {
                 p.color = SALOTTO_PLAYER_COLORS[i % SALOTTO_PLAYER_COLORS.length];
               });
             }
+            broadcastRoom(room);
+            return;
+          }
+          case 'host:allowRejoin': {
+            const player = room.players.find(p => p.id === msg.playerId);
+            if (!player) return;
+            player.rejoinAllowed = true;
+            player.rejoinToken = crypto.randomBytes(12).toString('hex');
+            sendJson(room.hostWs, {
+              type: 'host:rejoinReady',
+              playerId: player.id,
+              playerName: player.name,
+              code: room.code,
+              rejoinToken: player.rejoinToken,
+            });
             broadcastRoom(room);
             return;
           }

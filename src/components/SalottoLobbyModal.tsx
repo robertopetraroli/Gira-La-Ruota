@@ -1,17 +1,21 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
-import { Copy, Check, Users, X, Play, Wifi, WifiOff, Trash2 } from 'lucide-react';
+import { Copy, Check, Users, X, Play, Wifi, WifiOff, Trash2, RefreshCw } from 'lucide-react';
+import type { SalottoRejoinInfo } from '../hooks/useSalottoHost';
 import { SALOTTO_MAX_PLAYERS, type SalottoRoomPublicState } from '../shared/salotto';
 
 interface SalottoLobbyModalProps {
   open: boolean;
   connected: boolean;
   room: SalottoRoomPublicState | null;
+  rejoinInfo: SalottoRejoinInfo | null;
   error: string;
   onClose: () => void;
   onCloseRoom: () => void;
   onCreateRoom: () => void;
   onKick: (playerId: string) => void;
+  onAllowRejoin: (playerId: string) => void;
+  onClearRejoinInfo: () => void;
   onSettings: (cpuCount: number, cpuDiff: 0 | 1 | 2) => void;
   onStart: () => void;
 }
@@ -20,19 +24,27 @@ export function SalottoLobbyModal({
   open,
   connected,
   room,
+  rejoinInfo,
   error,
   onClose,
   onCloseRoom,
   onCreateRoom,
   onKick,
+  onAllowRejoin,
+  onClearRejoinInfo,
   onSettings,
   onStart,
 }: SalottoLobbyModalProps) {
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [copied, setCopied] = useState(false);
 
+  const isRejoinMode = Boolean(rejoinInfo && room && rejoinInfo.code === room.code);
   const joinUrl =
-    room && typeof window !== 'undefined' ? `${window.location.origin}/join/${room.code}` : '';
+    room && typeof window !== 'undefined'
+      ? isRejoinMode && rejoinInfo
+        ? `${window.location.origin}/join/${room.code}?rejoin=${encodeURIComponent(rejoinInfo.rejoinToken)}`
+        : `${window.location.origin}/join/${room.code}`
+      : '';
 
   useEffect(() => {
     if (!joinUrl) {
@@ -137,7 +149,7 @@ export function SalottoLobbyModal({
               <div className="flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
                 <div className="text-center">
                   <span className="text-[11px] font-semibold tracking-wider text-slate-300 uppercase">
-                    Codice sala
+                    {isRejoinMode && rejoinInfo ? `Rientro per ${rejoinInfo.playerName}` : 'Codice sala'}
                   </span>
                   <div
                     data-testid="salotto-room-code"
@@ -151,7 +163,11 @@ export function SalottoLobbyModal({
                   {qrDataUrl ? (
                     <img
                       src={qrDataUrl}
-                      alt={`Codice QR per entrare nella sala ${room.code}`}
+                      alt={
+                        isRejoinMode && rejoinInfo
+                          ? `QR di rientro per ${rejoinInfo.playerName}`
+                          : `Codice QR per entrare nella sala ${room.code}`
+                      }
                       className="h-44 w-44"
                     />
                   ) : (
@@ -160,6 +176,12 @@ export function SalottoLobbyModal({
                     </div>
                   )}
                 </div>
+
+                {isRejoinMode && rejoinInfo && (
+                  <p className="text-center text-[11px] leading-snug text-emerald-200">
+                    Fai inquadrare questo QR a <b>{rejoinInfo.playerName}</b> per farlo rientrare subito nel suo posto con i suoi punti.
+                  </p>
+                )}
 
                 <button
                   type="button"
@@ -174,10 +196,20 @@ export function SalottoLobbyModal({
                   ) : (
                     <>
                       <Copy className="h-4 w-4" />
-                      Copia link invito
+                      {isRejoinMode ? 'Copia link rientro' : 'Copia link invito'}
                     </>
                   )}
                 </button>
+
+                {isRejoinMode && (
+                  <button
+                    type="button"
+                    onClick={onClearRejoinInfo}
+                    className="w-full cursor-pointer rounded-xl px-2 py-1 text-[11px] font-semibold text-slate-300 underline hover:text-white"
+                  >
+                    Mostra QR generale della sala
+                  </button>
+                )}
               </div>
 
               {/* Right: Players & Settings */}
@@ -197,23 +229,35 @@ export function SalottoLobbyModal({
                       In attesa del primo amico… Inquadra il QR oppure apri <span className="font-mono text-amber-200">/join/{room.code}</span> sul telefono.
                     </div>
                   ) : (
-                    <ul data-testid="salotto-player-list" className="flex max-h-52 flex-col gap-2 overflow-y-auto pr-1">
+                    <ul data-testid="salotto-player-list" className="flex max-h-56 flex-col gap-2 overflow-y-auto pr-1">
                       {room.players.map(player => (
                         <li
                           key={player.id}
-                          className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2"
+                          className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
+                            player.connected
+                              ? 'border-white/10 bg-white/5'
+                              : 'border-amber-400/45 bg-amber-950/30'
+                          }`}
                         >
                           <div className="flex min-w-0 items-center gap-2.5">
                             <span
-                              className="h-4 w-4 shrink-0 rounded-full border border-white/40"
+                              className={`h-4 w-4 shrink-0 rounded-full border border-white/40 ${
+                                player.connected ? '' : 'opacity-50'
+                              }`}
                               style={{ backgroundColor: player.color }}
                             />
-                            <span className="truncate text-sm font-bold text-white">{player.name}</span>
-                            {!player.connected && (
-                              <span className="text-[11px] text-amber-300">(riconnessione…)</span>
-                            )}
+                            <div className="min-w-0">
+                              <span className="block truncate text-sm font-bold text-white">{player.name}</span>
+                              {!player.connected && (
+                                <span className="block text-[11px] font-semibold text-amber-300">
+                                  {player.rejoinAllowed
+                                    ? 'Rientro abilitato · in attesa'
+                                    : 'Disconnesso'}
+                                </span>
+                              )}
+                            </div>
                           </div>
-                          {!isPlaying && (
+                          {!isPlaying ? (
                             <button
                               type="button"
                               onClick={() => onKick(player.id)}
@@ -222,7 +266,16 @@ export function SalottoLobbyModal({
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
-                          )}
+                          ) : !player.connected ? (
+                            <button
+                              type="button"
+                              onClick={() => onAllowRejoin(player.id)}
+                              className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-amber-300/60 bg-amber-400/15 px-2.5 py-1.5 text-xs font-extrabold text-amber-200 transition hover:bg-amber-400/25"
+                            >
+                              <RefreshCw className="h-3.5 w-3.5" />
+                              Fai rientrare
+                            </button>
+                          ) : null}
                         </li>
                       ))}
                     </ul>

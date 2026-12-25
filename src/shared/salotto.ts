@@ -24,6 +24,7 @@ export type SalottoPlayerInfo = {
   color: string;
   connected: boolean;
   seatIndex: number; // -1 before match starts, 0..n-1 during match
+  rejoinAllowed?: boolean;
 };
 
 export type SalottoGameSnapshot = {
@@ -61,6 +62,7 @@ export type SalottoGameSnapshot = {
   conLeft: boolean;
   vowLeft: boolean;
   boardMask: string[][];
+  lang?: 'it' | 'en';
 };
 
 export type SalottoRoomPublicState = {
@@ -91,16 +93,18 @@ export type SalottoClientMsg =
   | { type: 'host:reconnect'; code: string; hostToken: string }
   | { type: 'host:settings'; cpuCount?: number; cpuDiff?: number }
   | { type: 'host:kick'; playerId: string }
+  | { type: 'host:allowRejoin'; playerId: string }
   | { type: 'host:start' }
   | { type: 'host:backToLobby' }
   | { type: 'host:state'; state: SalottoGameSnapshot }
   | { type: 'host:close' }
-  | { type: 'player:join'; code: string; name: string; clientId?: string }
+  | { type: 'player:join'; code: string; name: string; clientId?: string; rejoinToken?: string }
   | { type: 'player:cmd'; cmd: SalottoCommandPayload }
   | { type: 'ping' };
 
 export type SalottoServerMsg =
   | { type: 'host:created'; code: string; hostToken: string; room: SalottoRoomPublicState }
+  | { type: 'host:rejoinReady'; playerId: string; playerName: string; code: string; rejoinToken: string }
   | { type: 'host:startGame'; names: string[]; cpuCount: number; cpuDiff: 0 | 1 | 2 }
   | { type: 'host:playerCmd'; seatIndex: number; playerName: string; cmd: SalottoCommandPayload }
   | { type: 'player:joined'; playerId: string; clientId: string; seatIndex: number; room: SalottoRoomPublicState }
@@ -219,6 +223,7 @@ export function sanitizeGameSnapshot(raw: unknown): SalottoGameSnapshot | null {
     conLeft: asBool(s.conLeft),
     vowLeft: asBool(s.vowLeft),
     boardMask,
+    ...(s.lang === 'en' || s.lang === 'it' ? { lang: s.lang } : {}),
   };
 }
 
@@ -334,4 +339,19 @@ export function extractRoomCodeFromLocation(pathname: string, search: string): s
 
 export function isJoinPathname(pathname: string): boolean {
   return /^\/join(\/[a-zA-Z0-9]{1,8})?\/?$/i.test(pathname);
+}
+
+export function extractRejoinTokenFromLocation(search: string): string | null {
+  try {
+    const params = new URLSearchParams(search || '');
+    const tok = params.get('rejoin');
+    if (tok && /^[a-f0-9]{16,64}$/i.test(tok.trim())) return tok.trim().toLowerCase();
+  } catch {}
+  return null;
+}
+
+export function sanitizeRejoinToken(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  const cleaned = raw.trim().toLowerCase();
+  return /^[a-f0-9]{16,64}$/.test(cleaned) ? cleaned : '';
 }

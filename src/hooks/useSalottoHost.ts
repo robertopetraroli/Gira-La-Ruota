@@ -16,10 +16,18 @@ function getWsUrl(): string {
   return `${proto}//${window.location.host}${SALOTTO_WS_PATH}`;
 }
 
+export interface SalottoRejoinInfo {
+  playerId: string;
+  playerName: string;
+  code: string;
+  rejoinToken: string;
+}
+
 export function useSalottoHost({ iframeRef }: UseSalottoHostOptions) {
   const [modalOpen, setModalOpen] = useState(false);
   const [connected, setConnected] = useState(false);
   const [room, setRoom] = useState<SalottoRoomPublicState | null>(null);
+  const [rejoinInfo, setRejoinInfo] = useState<SalottoRejoinInfo | null>(null);
   const [error, setError] = useState('');
 
   const wsRef = useRef<WebSocket | null>(null);
@@ -94,8 +102,20 @@ export function useSalottoHost({ iframeRef }: UseSalottoHostOptions) {
         setError('');
         activeRef.current = true;
         postToIframe({ type: 'salotto:requestState' });
+      } else if (msg.type === 'host:rejoinReady') {
+        setRejoinInfo({
+          playerId: msg.playerId,
+          playerName: msg.playerName,
+          code: msg.code,
+          rejoinToken: msg.rejoinToken,
+        });
       } else if (msg.type === 'room:state') {
         setRoom(msg.room);
+        setRejoinInfo(prev => {
+          if (!prev) return null;
+          const p = msg.room.players.find(pl => pl.id === prev.playerId);
+          return !p || p.connected ? null : prev;
+        });
       } else if (msg.type === 'host:startGame') {
         setModalOpen(false);
         postToIframe({
@@ -116,6 +136,7 @@ export function useSalottoHost({ iframeRef }: UseSalottoHostOptions) {
         roomCodeRef.current = '';
         hostTokenRef.current = '';
         setRoom(null);
+        setRejoinInfo(null);
       } else if (msg.type === 'error') {
         setError(msg.message);
       }
@@ -179,6 +200,17 @@ export function useSalottoHost({ iframeRef }: UseSalottoHostOptions) {
     [sendWs],
   );
 
+  const allowRejoin = useCallback(
+    (playerId: string) => {
+      sendWs({ type: 'host:allowRejoin', playerId });
+    },
+    [sendWs],
+  );
+
+  const clearRejoinInfo = useCallback(() => {
+    setRejoinInfo(null);
+  }, []);
+
   const updateSettings = useCallback(
     (cpuCount: number, cpuDiff: 0 | 1 | 2) => {
       sendWs({ type: 'host:settings', cpuCount, cpuDiff });
@@ -223,11 +255,14 @@ export function useSalottoHost({ iframeRef }: UseSalottoHostOptions) {
     setModalOpen,
     connected,
     room,
+    rejoinInfo,
     error,
     openLobby,
     createRoom,
     closeRoom,
     kickPlayer,
+    allowRejoin,
+    clearRejoinInfo,
     updateSettings,
     startMatch,
   };

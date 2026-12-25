@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { WifiOff, Hand, RotateCw, ArrowLeft } from 'lucide-react';
+import { WifiOff, Hand, RotateCw, ArrowLeft, Mic, MicOff, RefreshCw } from 'lucide-react';
 import {
   isValidRoomCode,
   normalizeRoomCode,
@@ -13,8 +13,37 @@ import {
 const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const VOWELS = new Set(['A', 'E', 'I', 'O', 'U']);
 
+interface SpeechRecResultLike {
+  0: { transcript: string };
+}
+interface SpeechRecEventLike {
+  results: ArrayLike<SpeechRecResultLike>;
+}
+interface SpeechRecLike {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((e: SpeechRecEventLike) => void) | null;
+  onerror: (() => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+  abort: () => void;
+}
+type SpeechRecCtor = new () => SpeechRecLike;
+
+function getSpeechRecognitionCtor(): SpeechRecCtor | null {
+  if (typeof window === 'undefined') return null;
+  const w = window as unknown as {
+    SpeechRecognition?: SpeechRecCtor;
+    webkitSpeechRecognition?: SpeechRecCtor;
+  };
+  return w.SpeechRecognition || w.webkitSpeechRecognition || null;
+}
+
 interface SalottoControllerViewProps {
   initialCode: string | null;
+  initialRejoinToken: string | null;
   onExit: () => void;
 }
 
@@ -23,7 +52,11 @@ function getWsUrl(): string {
   return `${proto}//${window.location.host}${SALOTTO_WS_PATH}`;
 }
 
-export function SalottoControllerView({ initialCode, onExit }: SalottoControllerViewProps) {
+export function SalottoControllerView({
+  initialCode,
+  initialRejoinToken,
+  onExit,
+}: SalottoControllerViewProps) {
   const [codeInput, setCodeInput] = useState(initialCode || '');
   const [nameInput, setNameInput] = useState(() => {
     try {
@@ -42,12 +75,32 @@ export function SalottoControllerView({ initialCode, onExit }: SalottoController
   const [closedMsg, setClosedMsg] = useState('');
   const [solutionText, setSolutionText] = useState('');
   const [joining, setJoining] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [micNote, setMicNote] = useState('');
 
   const wsRef = useRef<WebSocket | null>(null);
   const clientIdRef = useRef<string>('');
-  const sessionRef = useRef<{ code: string; name: string } | null>(null);
+  const sessionRef = useRef<{ code: string; name: string; rejoinToken?: string } | null>(null);
   const reconnectTimerRef = useRef<number | null>(null);
   const unmountedRef = useRef(false);
+  const autoRejoinTriedRef = useRef(false);
+  const speechRecRef = useRef<SpeechRecLike | null>(null);
+  const playerIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    playerIdRef.current = playerId;
+  }, [playerId]);
+
+  const stopMic = useCallback(() => {
+    const rec = speechRecRef.current;
+    speechRecRef.current = null;
+    if (rec) {
+      try {
+        rec.abort();
+      } catch {}
+    }
+    setListening(false);
+  }, []);
 
   const clearReconnect = () => {
     if (reconnectTimerRef.current != null) {
@@ -56,7 +109,7 @@ export function SalottoControllerView({ initialCode, onExit }: SalottoController
     }
   };
 
-  const connectAndSendJoin = useCallback((code: string, name: string) => {
+  const connectAndSendJoin = useCallback((code: string, name: string, rejoinToken?: string) => {
     if (unmountedRef.current) return;
     if (wsRef.current && (wsRef.current.readyState === WebSocket.OPEN || wsRef.current.readyState === WebSocket.CONNECTING)) {
       try {
@@ -81,6 +134,7 @@ export function SalottoControllerView({ initialCode, onExit }: SalottoController
           code,
           name,
           ...(clientIdRef.current ? { clientId: clientIdRef.current } : {}),
+          ...(rejoinToken ? { rejoinToken } : {}),
         }),
       );
     };
@@ -95,12 +149,22 @@ export function SalottoControllerView({ initialCode, onExit }: SalottoController
       if (msg.type === 'player:joined') {
         setJoining(false);
         setJoined(true);
+        setReconnecting(false);
         setClosedMsg('');
         setError('');
         setPlayerId(msg.playerId);
         clientIdRef.current = msg.clientId;
         setSeatIndex(msg.seatIndex);
         setRoom(msg.room);
+        if (sessionRef.current) {
+          sessionRef.current = { code: msg.room.code, name: sessionRef.current.name };
+        }
+        // Strip single-use rejoin token from URL after reclaiming the seat
+        try {
+          if (window.location.search.includes('rejoin=')) {
+            window.history.replaceState({}, '', `/join/${msg.room.code}`);
+          }
+        } catch {}
       } else if (msg.type === 'room:state') {
         setRoom(msg.room);
         const me = msg.room.players.find(p => p.id === playerIdRef.current);
@@ -109,11 +173,15 @@ export function SalottoControllerView({ initialCode, onExit }: SalottoController
         sessionRef.current = null;
         setJoined(false);
         setRoom(null);
+        setReconnecting(false);
+        stopMic();
         setClosedMsg('Sei stato rimosso dalla sala dall’host.');
       } else if (msg.type === 'room:closed') {
         sessionRef.current = null;
         setJoined(false);
         setRoom(null);
+        setReconnecting(false);
+        stopMic();
         setClosedMsg(msg.reason || 'La sala è stata chiusa.');
       } else if (msg.type === 'error') {
         setJoining(false);
@@ -131,7 +199,7 @@ export function SalottoControllerView({ initialCode, onExit }: SalottoController
           if (sessionRef.current && !unmountedRef.current) {
             connectAndSendJoin(sessionRef.current.code, sessionRef.current.name);
           }
-        }, 1800);
+        }, 2000);
       } else {
         setJoining(false);
       }
@@ -140,28 +208,56 @@ export function SalottoControllerView({ initialCode, onExit }: SalottoController
     ws.onerror = () => {
       setJoining(false);
     };
-  }, []);
+  }, [stopMic]);
 
-  const playerIdRef = useRef<string | null>(null);
+  // Automatic one-tap rejoin when opening /join/<CODE>?rejoin=<TOKEN>
   useEffect(() => {
-    playerIdRef.current = playerId;
-  }, [playerId]);
+    if (autoRejoinTriedRef.current) return;
+    if (initialCode && initialRejoinToken && isValidRoomCode(initialCode)) {
+      autoRejoinTriedRef.current = true;
+      setJoining(true);
+      sessionRef.current = {
+        code: initialCode,
+        name: nameInput.trim().slice(0, SALOTTO_MAX_NAME_LEN) || 'Giocatore',
+        rejoinToken: initialRejoinToken,
+      };
+      connectAndSendJoin(initialCode, sessionRef.current.name, initialRejoinToken);
+    }
+  }, [initialCode, initialRejoinToken, nameInput, connectAndSendJoin]);
 
   useEffect(() => {
     unmountedRef.current = false;
     return () => {
       unmountedRef.current = true;
       clearReconnect();
+      stopMic();
       try {
         wsRef.current?.close();
       } catch {}
     };
-  }, []);
+  }, [stopMic]);
+
+  const gamePhase = room?.game?.phase || '';
+  useEffect(() => {
+    if (gamePhase !== 'sol') {
+      stopMic();
+      setMicNote('');
+    }
+  }, [gamePhase, stopMic]);
+
+  const handleManualReconnect = () => {
+    if (!sessionRef.current) return;
+    clearReconnect();
+    setReconnecting(true);
+    setError('');
+    connectAndSendJoin(sessionRef.current.code, sessionRef.current.name);
+  };
 
   const sendCmd = (cmd: SalottoCommandPayload) => {
     const ws = wsRef.current;
     if (!ws || ws.readyState !== WebSocket.OPEN) {
-      setError('Connessione assente: attendo la riconnessione…');
+      setReconnecting(true);
+      setError('Connessione assente: premi «Riconnetti ora».');
       return;
     }
     setError('');
@@ -192,10 +288,57 @@ export function SalottoControllerView({ initialCode, onExit }: SalottoController
 
   const handleSolveSubmit = (e: FormEvent) => {
     e.preventDefault();
+    stopMic();
     const clean = solutionText.trim();
     if (!clean) return;
     sendCmd({ action: 'solveSubmit', text: clean });
     setSolutionText('');
+    setMicNote('');
+  };
+
+  const toggleDictation = () => {
+    if (listening) {
+      try {
+        speechRecRef.current?.stop();
+      } catch {}
+      stopMic();
+      return;
+    }
+    const Ctor = getSpeechRecognitionCtor();
+    if (!Ctor) {
+      setMicNote('Microfono diretto non disponibile su questo browser: usa il tasto 🎤 della tastiera del telefono.');
+      return;
+    }
+    setMicNote('');
+    try {
+      const rec = new Ctor();
+      speechRecRef.current = rec;
+      rec.lang = room?.game?.lang === 'en' ? 'en-US' : 'it-IT';
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      rec.onresult = (event: SpeechRecEventLike) => {
+        let txt = '';
+        for (let i = 0; i < event.results.length; i++) {
+          txt += event.results[i][0].transcript + ' ';
+        }
+        setSolutionText(txt.trim());
+      };
+      rec.onerror = () => {
+        setListening(false);
+        speechRecRef.current = null;
+        setMicNote('Accesso al microfono negato o non disponibile: usa il tasto 🎤 della tastiera.');
+      };
+      rec.onend = () => {
+        setListening(false);
+        speechRecRef.current = null;
+      };
+      rec.start();
+      setListening(true);
+    } catch {
+      setListening(false);
+      speechRecRef.current = null;
+      setMicNote('Impossibile avviare il microfono: usa il tasto 🎤 della tastiera del telefono.');
+    }
   };
 
   const me = room?.players.find(p => p.id === playerId) || null;
@@ -248,10 +391,18 @@ export function SalottoControllerView({ initialCode, onExit }: SalottoController
         )}
       </header>
 
-      {reconnecting && (
-        <div className="flex items-center justify-center gap-2 bg-amber-500/20 px-3 py-1.5 text-xs font-bold text-amber-200">
-          <WifiOff className="h-3.5 w-3.5" />
-          Connessione instabile, riconnessione automatica…
+      {(reconnecting || (joined && !connected)) && (
+        <div className="flex flex-wrap items-center justify-center gap-2 bg-amber-500/20 px-3 py-2 text-xs font-bold text-amber-100">
+          <WifiOff className="h-3.5 w-3.5 shrink-0" />
+          <span>Connessione persa</span>
+          <button
+            type="button"
+            onClick={handleManualReconnect}
+            className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-amber-400 px-2.5 py-1 text-xs font-extrabold text-[#150f36] shadow hover:bg-amber-300 active:scale-95"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            Riconnetti ora
+          </button>
         </div>
       )}
 
@@ -533,25 +684,50 @@ export function SalottoControllerView({ initialCode, onExit }: SalottoController
                 </div>
               )}
 
-              {/* Private Solution Form */}
+              {/* Private Solution Form with Microphone Dictation */}
               {isMyTurn && p === 'sol' && (
                 <form
                   onSubmit={handleSolveSubmit}
                   className="flex flex-col gap-2.5 rounded-2xl border border-amber-300/40 bg-[#1a1440] p-4 shadow-lg"
                 >
                   <label htmlFor="salotto-sol" className="text-center text-xs font-bold text-amber-200">
-                    Scrivi la soluzione (solo tu la vedi finché confermi)
+                    Scrivi o detta la soluzione (solo tu la vedi finché confermi)
                   </label>
                   <input
                     id="salotto-sol"
                     type="text"
                     value={solutionText}
                     onChange={e => setSolutionText(e.target.value)}
-                    placeholder="Scrivi la frase…"
+                    placeholder="Scrivi o premi «Detta»…"
                     autoComplete="off"
                     autoFocus
                     className="w-full rounded-xl border border-white/25 bg-[#0d0a24] px-3 py-3 text-base font-bold text-white focus:border-amber-400 focus:outline-none"
                   />
+                  <button
+                    type="button"
+                    onClick={toggleDictation}
+                    aria-pressed={listening}
+                    className={`inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-extrabold transition active:scale-[0.98] ${
+                      listening
+                        ? 'animate-pulse border-rose-300 bg-rose-600 text-white'
+                        : 'border-sky-300/40 bg-sky-700 text-white hover:bg-sky-600'
+                    }`}
+                  >
+                    {listening ? (
+                      <>
+                        <MicOff className="h-4 w-4" />
+                        Ascolto… tocca per fermare
+                      </>
+                    ) : (
+                      <>
+                        <Mic className="h-4 w-4" />
+                        Detta con il microfono
+                      </>
+                    )}
+                  </button>
+                  {micNote && (
+                    <p className="text-center text-[11px] leading-snug text-amber-200">{micNote}</p>
+                  )}
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="submit"
@@ -562,7 +738,9 @@ export function SalottoControllerView({ initialCode, onExit }: SalottoController
                     <button
                       type="button"
                       onClick={() => {
+                        stopMic();
                         setSolutionText('');
+                        setMicNote('');
                         sendCmd({ action: 'solveCancel' });
                       }}
                       className="min-h-[48px] cursor-pointer rounded-xl bg-white/10 px-3 py-2.5 text-sm font-bold text-white"
