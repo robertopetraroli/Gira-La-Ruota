@@ -45,7 +45,7 @@ function helpHtml(lang: Lang): string {
           '<li><b>Friends join:</b> friends scan the QR code with their phone camera (or open the copied invite link / enter the 4-character code at <b>/join</b>), type their name and tap <b>“JOIN ROOM”</b>. No app download or login needed.</li>' +
           '<li><b>Start playing:</b> add optional CPU players if you like, then tap <b>“START ROOM GAME”</b>. Each friend uses their phone as a private controller to spin, pick letters, buzz in during Speed Round, type solutions privately and pick prize envelopes.</li>' +
         '</ol>' +
-        '<p><i>Note:</i> Friends Room requires an internet connection (Wi-Fi or mobile data). You can dictate solutions with the phone mic and reconnect anytime (tap <b>“Reconnect now”</b> or ask the host to tap <b>“Rejoin”</b>).</p>' +
+        '<p><i>Note:</i> Friends Room requires an internet connection (Wi-Fi or mobile data). You can dictate solutions with the phone mic, reconnect anytime (<b>“Reconnect now”</b> or host <b>“Rejoin”</b>), or tap <b>“Leave”</b> to quit (forfeiting points).</p>' +
       '</section>' +
       '<section class="help-sec help-tip">' +
         '<h3>💡 Pro tips to play your best</h3>' +
@@ -101,7 +101,7 @@ function helpHtml(lang: Lang): string {
         '<li><b>Gli amici si collegano:</b> ogni amico inquadra il QR con la fotocamera del telefono (oppure apre il link copiato / inserisce il codice su <b>/join</b>), scrive il proprio nome e tocca <b>«ENTRA IN SALA»</b>. Non serve scaricare l’app né registrarsi.</li>' +
         '<li><b>Avvia la partita:</b> se vuoi aggiungi anche giocatori CPU, poi premi <b>«AVVIA PARTITA IN SALOTTO»</b>. Ogni telefono diventa una pulsantiera personale per girare la ruota, scegliere lettere, prenotarsi nel Round veloce, scrivere la soluzione in privato e aprire le buste finali.</li>' +
       '</ol>' +
-      '<p><i>Nota:</i> la Sala amici richiede internet (Wi-Fi o dati). Dal telefono puoi anche dettare la soluzione con il microfono e rientrare se cade la linea (<b>«Riconnetti ora»</b> o <b>«Fai rientrare»</b> dallo schermo principale).</p>' +
+      '<p><i>Nota:</i> la Sala amici richiede internet. Puoi dettare la soluzione con il microfono, rientrare se cade la linea (<b>«Riconnetti ora»</b> o <b>«Fai rientrare»</b>), oppure premere <b>«Esci»</b> per abbandonare perdendo i punti.</p>' +
     '</section>' +
     '<section class="help-sec help-tip">' +
       '<h3>💡 Consigli utili per giocare al meglio</h3>' +

@@ -131,6 +131,12 @@ export function useSalottoHost({ iframeRef }: UseSalottoHostOptions) {
           playerName: msg.playerName,
           cmd: msg.cmd as SalottoCommandPayload,
         });
+      } else if (msg.type === 'host:playerLeft') {
+        postToIframe({
+          type: 'salotto:playerLeft',
+          seatIndex: msg.seatIndex,
+          playerName: msg.playerName,
+        });
       } else if (msg.type === 'room:closed') {
         activeRef.current = false;
         roomCodeRef.current = '';

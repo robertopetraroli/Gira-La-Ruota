@@ -154,4 +154,94 @@ test('round starter rotation: winner starts next round, unsolved advances from r
   const html = fs.readFileSync('public/assets/aistudio/La_Ruota_Biblica_d926ea99.html', 'utf8');
   assert.ok(html.includes('nextStarter'), 'built game must track nextStarter');
   assert.ok(html.includes('roundStart'), 'built game must track roundStart');
+  assert.ok(html.includes('salotto:playerLeft'), 'built game must handle salotto:playerLeft');
+});
+
+test('player:leave removes seat, shifts higher seats, and notifies host and leaving player', async () => {
+  const http = await import('node:http');
+  const { WebSocket } = await import('ws');
+  const { attachSalottoWs } = await import('./server/salotto');
+
+  const server = http.createServer();
+  const salotto = attachSalottoWs(server);
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address() as { port: number };
+  const wsUrl = `ws://127.0.0.1:${addr.port}/ws/salotto`;
+
+  const connectWs = () =>
+    new Promise<InstanceType<typeof WebSocket>>((resolve, reject) => {
+      const ws = new WebSocket(wsUrl);
+      ws.once('open', () => resolve(ws));
+      ws.once('error', reject);
+    });
+
+  const nextMsg = (ws: InstanceType<typeof WebSocket>, pred: (m: Record<string, unknown>) => boolean) =>
+    new Promise<Record<string, unknown>>((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error('WS timeout')), 3000);
+      const handler = (raw: Buffer) => {
+        const msg = JSON.parse(raw.toString('utf8')) as Record<string, unknown>;
+        if (pred(msg)) {
+          clearTimeout(t);
+          ws.off('message', handler);
+          resolve(msg);
+        }
+      };
+      ws.on('message', handler);
+    });
+
+  const host = await connectWs();
+  const p1 = await connectWs();
+  const p2 = await connectWs();
+
+  try {
+    const createdP = nextMsg(host, m => m.type === 'host:created');
+    host.send(JSON.stringify({ type: 'host:create' }));
+    const created = await createdP;
+    const code = String(created.code);
+
+    const p1Joined = nextMsg(p1, m => m.type === 'player:joined');
+    p1.send(JSON.stringify({ type: 'player:join', code, name: 'Marco' }));
+    const p1Info = await p1Joined;
+
+    const p2Joined = nextMsg(p2, m => m.type === 'player:joined');
+    p2.send(JSON.stringify({ type: 'player:join', code, name: 'Giulia' }));
+    await p2Joined;
+
+    const startedP = nextMsg(host, m => m.type === 'host:startGame');
+    host.send(JSON.stringify({ type: 'host:start' }));
+    await startedP;
+
+    const hostLeftP = nextMsg(host, m => m.type === 'host:playerLeft');
+    const p1LeftP = nextMsg(p1, m => m.type === 'player:left');
+    const p2StateP = nextMsg(
+      p2,
+      m =>
+        m.type === 'room:state' &&
+        Array.isArray((m.room as { players: unknown[] }).players) &&
+        (m.room as { players: unknown[] }).players.length === 1,
+    );
+    p1.send(JSON.stringify({ type: 'player:leave' }));
+
+    const [hostLeft, p1Left, p2State] = await Promise.all([hostLeftP, p1LeftP, p2StateP]);
+    assert.equal(hostLeft.seatIndex, 0);
+    assert.equal(hostLeft.playerName, 'Marco');
+    assert.equal(p1Left.type, 'player:left');
+
+    const remaining = (p2State.room as { players: Array<{ name: string; seatIndex: number }> }).players;
+    assert.equal(remaining.length, 1);
+    assert.equal(remaining[0].name, 'Giulia');
+    assert.equal(remaining[0].seatIndex, 0);
+
+    // Leaving player cannot reclaim their forfeited seat with their old clientId
+    const errP = nextMsg(p1, m => m.type === 'error');
+    p1.send(JSON.stringify({ type: 'player:join', code, name: 'Marco', clientId: p1Info.clientId }));
+    const err = await errP;
+    assert.equal(err.type, 'error');
+  } finally {
+    host.close();
+    p1.close();
+    p2.close();
+    salotto.close();
+    await new Promise<void>(resolve => server.close(() => resolve()));
+  }
 });

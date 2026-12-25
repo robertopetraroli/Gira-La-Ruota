@@ -100,6 +100,7 @@ export type SalottoClientMsg =
   | { type: 'host:close' }
   | { type: 'player:join'; code: string; name: string; clientId?: string; rejoinToken?: string }
   | { type: 'player:cmd'; cmd: SalottoCommandPayload }
+  | { type: 'player:leave' }
   | { type: 'ping' };
 
 export type SalottoServerMsg =
@@ -107,10 +108,12 @@ export type SalottoServerMsg =
   | { type: 'host:rejoinReady'; playerId: string; playerName: string; code: string; rejoinToken: string }
   | { type: 'host:startGame'; names: string[]; cpuCount: number; cpuDiff: 0 | 1 | 2 }
   | { type: 'host:playerCmd'; seatIndex: number; playerName: string; cmd: SalottoCommandPayload }
+  | { type: 'host:playerLeft'; seatIndex: number; playerName: string }
   | { type: 'player:joined'; playerId: string; clientId: string; seatIndex: number; room: SalottoRoomPublicState }
   | { type: 'room:state'; room: SalottoRoomPublicState }
   | { type: 'room:closed'; reason: string }
   | { type: 'player:kicked' }
+  | { type: 'player:left' }
   | { type: 'error'; message: string }
   | { type: 'pong' };
 

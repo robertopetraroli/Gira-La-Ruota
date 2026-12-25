@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { WifiOff, Hand, RotateCw, ArrowLeft, Mic, MicOff, RefreshCw } from 'lucide-react';
+import { WifiOff, Hand, RotateCw, ArrowLeft, Mic, MicOff, RefreshCw, LogOut } from 'lucide-react';
 import {
   isValidRoomCode,
   normalizeRoomCode,
@@ -77,6 +77,7 @@ export function SalottoControllerView({
   const [joining, setJoining] = useState(false);
   const [listening, setListening] = useState(false);
   const [micNote, setMicNote] = useState('');
+  const [leaveConfirmOpen, setLeaveConfirmOpen] = useState(false);
 
   const wsRef = useRef<WebSocket | null>(null);
   const clientIdRef = useRef<string>('');
@@ -86,6 +87,7 @@ export function SalottoControllerView({
   const autoRejoinTriedRef = useRef(false);
   const speechRecRef = useRef<SpeechRecLike | null>(null);
   const playerIdRef = useRef<string | null>(null);
+  const leftFromGameRef = useRef(false);
 
   useEffect(() => {
     playerIdRef.current = playerId;
@@ -174,13 +176,31 @@ export function SalottoControllerView({
         setJoined(false);
         setRoom(null);
         setReconnecting(false);
+        setLeaveConfirmOpen(false);
         stopMic();
         setClosedMsg('Sei stato rimosso dalla sala dall’host.');
+      } else if (msg.type === 'player:left') {
+        const fromGame = leftFromGameRef.current;
+        leftFromGameRef.current = false;
+        sessionRef.current = null;
+        setJoined(false);
+        setRoom(null);
+        setPlayerId(null);
+        setSeatIndex(-1);
+        setReconnecting(false);
+        setLeaveConfirmOpen(false);
+        stopMic();
+        setClosedMsg(
+          fromGame
+            ? 'Hai abbandonato la partita. Gli eventuali punti accumulati sono stati azzerati.'
+            : 'Hai lasciato la sala.',
+        );
       } else if (msg.type === 'room:closed') {
         sessionRef.current = null;
         setJoined(false);
         setRoom(null);
         setReconnecting(false);
+        setLeaveConfirmOpen(false);
         stopMic();
         setClosedMsg(msg.reason || 'La sala è stata chiusa.');
       } else if (msg.type === 'error') {
@@ -262,6 +282,46 @@ export function SalottoControllerView({
     }
     setError('');
     ws.send(JSON.stringify({ type: 'player:cmd', cmd }));
+  };
+
+  const handleConfirmLeave = () => {
+    leftFromGameRef.current = Boolean(room?.status === 'playing' && game?.inGame);
+    stopMic();
+    setLeaveConfirmOpen(false);
+    const ws = wsRef.current;
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify({ type: 'player:leave' }));
+      return;
+    }
+    sessionRef.current = null;
+    setJoined(false);
+    setRoom(null);
+    setPlayerId(null);
+    setSeatIndex(-1);
+    setReconnecting(false);
+    setClosedMsg(
+      leftFromGameRef.current
+        ? 'Hai abbandonato la partita. Gli eventuali punti accumulati sono stati azzerati.'
+        : 'Hai lasciato la sala.',
+    );
+    leftFromGameRef.current = false;
+  };
+
+  const handleHeaderBack = () => {
+    if (joined && room?.status === 'playing' && game?.inGame) {
+      setLeaveConfirmOpen(true);
+      return;
+    }
+    if (joined) {
+      const ws = wsRef.current;
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        try {
+          ws.send(JSON.stringify({ type: 'player:leave' }));
+        } catch {}
+      }
+      sessionRef.current = null;
+    }
+    onExit();
   };
 
   const handleJoinSubmit = (e: FormEvent) => {
@@ -366,7 +426,7 @@ export function SalottoControllerView({
         <div className="flex min-w-0 items-center gap-2">
           <button
             type="button"
-            onClick={onExit}
+            onClick={handleHeaderBack}
             aria-label="Torna al gioco"
             className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 hover:bg-white/15"
           >
@@ -375,18 +435,33 @@ export function SalottoControllerView({
           <span className="truncate text-sm font-extrabold text-amber-300">✦ Gira la ruota</span>
         </div>
         {joined && room && (
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5">
             <span className="rounded-lg border border-amber-300/40 bg-amber-400/10 px-2 py-0.5 font-mono text-xs font-bold text-amber-200">
               {room.code}
             </span>
             {me && (
               <span
-                className="max-w-[110px] truncate rounded-lg px-2 py-0.5 text-xs font-bold text-white"
+                className="max-w-[92px] truncate rounded-lg px-2 py-0.5 text-xs font-bold text-white"
                 style={{ backgroundColor: me.color }}
               >
                 {me.name}
               </span>
             )}
+            <button
+              type="button"
+              onClick={() => {
+                if (room.status === 'playing' && game?.inGame) {
+                  setLeaveConfirmOpen(true);
+                } else {
+                  handleConfirmLeave();
+                }
+              }}
+              aria-label="Abbandona partita"
+              className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-rose-400/50 bg-rose-600/20 px-2 text-xs font-bold text-rose-200 transition hover:bg-rose-600/35 active:scale-95"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span className="hidden min-[360px]:inline">Esci</span>
+            </button>
           </div>
         )}
       </header>
@@ -878,6 +953,52 @@ export function SalottoControllerView({
           </div>
         )}
       </main>
+
+      {leaveConfirmOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Conferma abbandono partita"
+          onClick={e => {
+            if (e.target === e.currentTarget) setLeaveConfirmOpen(false);
+          }}
+        >
+          <div className="w-full max-w-sm rounded-2xl border border-rose-400/45 bg-[#1a1440] p-5 text-white shadow-2xl">
+            <div className="flex items-center gap-2.5 text-rose-300">
+              <LogOut className="h-5 w-5 shrink-0" />
+              <h2 className="text-base font-extrabold">Abbandonare la partita?</h2>
+            </div>
+            <p className="mt-2.5 text-sm leading-relaxed text-slate-200">
+              Uscendo perderai tutti i punti accumulati
+              {myBankScore > 0 || myRoundScore > 0 ? (
+                <>
+                  {' '}
+                  (<b className="text-amber-300">{myBankScore.toLocaleString('it-IT')}</b> totali
+                  {myRoundScore > 0 ? `, ${myRoundScore.toLocaleString('it-IT')} in questo round` : ''})
+                </>
+              ) : null}{' '}
+              e lascerai la sala. Gli altri giocatori continueranno normalmente.
+            </p>
+            <div className="mt-4 flex flex-col gap-2">
+              <button
+                type="button"
+                onClick={handleConfirmLeave}
+                className="min-h-[46px] w-full cursor-pointer rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-extrabold text-white shadow transition hover:bg-rose-500 active:scale-[0.98]"
+              >
+                Abbandona e perdi punti
+              </button>
+              <button
+                type="button"
+                onClick={() => setLeaveConfirmOpen(false)}
+                className="min-h-[44px] w-full cursor-pointer rounded-xl border border-white/15 bg-white/10 px-4 py-2 text-sm font-bold text-slate-100 transition hover:bg-white/20"
+              >
+                Resta in partita
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

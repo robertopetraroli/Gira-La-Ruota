@@ -90,12 +90,136 @@ function salottoSync(force?: boolean): void {
   } catch (e) {}
 }
 
+function salottoShiftSet(s: Set<number> | undefined, seat: number): Set<number> {
+  const out = new Set<number>();
+  if (s) s.forEach(i => { if (i !== seat) out.add(i > seat ? i - 1 : i); });
+  return out;
+}
+
+function salottoRebuildFb(): void {
+  const fb = $("fb");
+  if (!fb) return;
+  fb.innerHTML = "";
+  fastElig().forEach(i => {
+    if (!g.cp[i]) {
+      const b = mkBtn("✋ " + g.nm[i], () => fbuzz(i));
+      b.dataset.p = String(i);
+      b.style.background = PC[i % PC.length];
+      fb.appendChild(b);
+    }
+  });
+}
+
+function salottoRemovePlayer(seat: number): void {
+  if (!g || isHid("game") || !Number.isInteger(seat) || seat < 0 || seat >= g.n) return;
+  if (g.n <= 1) {
+    menu();
+    return;
+  }
+  const leftName = g.nm[seat] || "";
+  const lost = Math.max(0, g.bank[seat] || 0);
+  const wasCur = g.cur === seat;
+  const note = leftName + " ha abbandonato" + (lost > 0 ? " (−" + loc(lost) + " pt)" : "") + ".";
+
+  g.nm.splice(seat, 1);
+  g.cp.splice(seat, 1);
+  g.rs.splice(seat, 1);
+  g.bank.splice(seat, 1);
+  g.rw.splice(seat, 1);
+  g.best.splice(seat, 1);
+  g.fp.splice(seat, 1);
+  if (g.fw) g.fw.splice(seat, 1);
+  g.n = g.nm.length;
+  g.solTried = salottoShiftSet(g.solTried, seat);
+  if (g.out) g.out = salottoShiftSet(g.out, seat);
+  if (g.tie) {
+    g.tie = g.tie.filter(i => i !== seat).map(i => (i > seat ? i - 1 : i));
+    if (!g.tie.length) g.tie = undefined;
+  }
+  if (g.jh === seat) g.jh = -1;
+  else if (g.jh > seat) g.jh--;
+  if (g.w === seat) g.w = -1;
+  else if (g.w != null && g.w > seat) g.w--;
+  if (g.roundStart != null) {
+    if (g.roundStart > seat) g.roundStart--;
+    g.roundStart %= g.n;
+  }
+  if (g.nextStarter != null) {
+    if (g.nextStarter > seat) g.nextStarter--;
+    g.nextStarter %= g.n;
+  }
+  if (g.cur > seat) g.cur--;
+  if (g.cur >= g.n) g.cur = 0;
+
+  if (g.final) {
+    endSingle();
+    salottoSync(true);
+    return;
+  }
+  if (ph === "fastrun") {
+    salottoRebuildFb();
+    if (g.tie && g.tie.length === 1) { fastWin(g.tie[0]); return; }
+    if (fastElig().every(i => g.out!.has(i))) { fastCancel(); return; }
+    $("msg").textContent = note;
+    ui();
+    salottoSync(true);
+    return;
+  }
+  if (ph === "end" || ph === "end2") {
+    if (ph === "end2") $("fr").innerHTML = "<p><b>Classifica</b><br>" + rank() + "</p>";
+    ui();
+    salottoSync(true);
+    return;
+  }
+  if (wasCur) {
+    clearTimeout(HT);
+    clearT();
+    if (g.prev === "fastrun" && ph === "sol") {
+      salottoRebuildFb();
+      if (g.tie && g.tie.length === 1) { fastWin(g.tie[0]); return; }
+      ph = "fastrun";
+      $("msg").textContent = note;
+      mphase();
+      ui();
+      fastGo();
+      return;
+    }
+    if (g.expRun) { g.expRun = false; ewheel(false); }
+    g.can = false;
+    g.spun = false;
+    if (g.last) {
+      if (g.solTried.size >= g.n || !Array.from({ length: g.n }, (_, i) => i).some(canPlayerActInLast)) {
+        roundVoid(note);
+        return;
+      }
+      ph = "last";
+    } else if (g.ult) {
+      ph = "ultPick";
+    } else if (!conPresentLeft()) {
+      startLast(note);
+      return;
+    } else {
+      ph = "spin";
+    }
+    $("msg").textContent = note + " Tocca a " + nm(g.cur) + ".";
+    mphase();
+  } else {
+    $("msg").textContent = note;
+  }
+  ui();
+  salottoSync(true);
+}
+
 function salottoHandleMsg(e: MessageEvent): void {
   if (!e || e.source !== window.parent || e.origin !== window.location.origin) return;
   const d = e.data;
   if (!d || typeof d !== "object") return;
   if (d.type === "salotto:requestState") {
     salottoSync(true);
+    return;
+  }
+  if (d.type === "salotto:playerLeft") {
+    salottoRemovePlayer(Number(d.seatIndex));
     return;
   }
   if (d.type === "salotto:startMatch") {

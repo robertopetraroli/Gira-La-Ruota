@@ -525,6 +525,36 @@ export function attachSalottoWs(httpServer: HttpServer): { close: () => void } {
         }
       }
 
+      if (client.role === 'player' && client.playerId && msg.type === 'player:leave') {
+        const idx = room.players.findIndex(p => p.id === client.playerId);
+        if (idx === -1) return;
+        const [removed] = room.players.splice(idx, 1);
+        const removedSeat = removed.seatIndex;
+        client.role = 'none';
+        client.roomCode = null;
+        client.playerId = null;
+
+        if (room.status === 'lobby') {
+          room.players.forEach((p, i) => {
+            p.color = SALOTTO_PLAYER_COLORS[i % SALOTTO_PLAYER_COLORS.length];
+          });
+          const maxCpu = Math.max(0, SALOTTO_MAX_PLAYERS - room.players.length);
+          if (room.cpuCount > maxCpu) room.cpuCount = maxCpu;
+        } else if (removedSeat >= 0) {
+          room.players.forEach(p => {
+            if (p.seatIndex > removedSeat) p.seatIndex -= 1;
+          });
+          sendJson(room.hostWs, {
+            type: 'host:playerLeft',
+            seatIndex: removedSeat,
+            playerName: removed.name,
+          });
+        }
+        sendJson(ws, { type: 'player:left' });
+        broadcastRoom(room);
+        return;
+      }
+
       if (client.role === 'player' && client.playerId && msg.type === 'player:cmd') {
         const player = room.players.find(p => p.id === client.playerId);
         if (!player || player.seatIndex < 0) return;
