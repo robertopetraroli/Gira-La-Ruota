@@ -13,13 +13,14 @@
 <div id="hdr"><h1>✦ Gira la ruota ✦</h1><div class="tb"><button id="bMenu" class="hid" onclick="askMenu()">Menù</button><button id="bFs" onclick="togFs()" title="Schermo intero">⛶</button><button id="bSnd" onclick="tog('s')">🔊 Voci</button><button id="bMus" onclick="tog('m')">🎵 Musica</button><button id="bLang" onclick="togLang()">🌐 IT</button></div></div>
 <div id="menuDlg" class="hid" role="dialog" aria-modal="true" onclick="if(event.target===this)closeMenuDlg()"><div class="card"><p id="menuMsg" style="margin:0 0 6px;font-weight:bold"></p><div class="mdB"><button id="bMenuYes" onclick="confirmMenu()">SI</button><button id="bMenuNo" class="alt" onclick="closeMenuDlg()">NO</button></div></div></div>
 <div id="start" class="card">
-  <div id="s1"><p>Quanti <b>giocatori reali</b>?</p><div id="np" style="display:flex;flex-wrap:wrap;justify-content:center"></div><button id="bHelp1" type="button" class="alt wide" onclick="openHelp('s1')" style="margin-top:10px">📖 Come si gioca · Regole</button></div>
+  <div id="s1"><p>Quanti <b>giocatori reali</b>?</p><div id="np" style="display:flex;flex-wrap:wrap;justify-content:center"></div><button id="bSalotto1" type="button" class="alt wide" onclick="openSalotto()" style="margin-top:10px">📱 Sala amici (QR)</button><button id="bHelp1" type="button" class="alt wide" onclick="openHelp('s1')">📖 Come si gioca · Regole</button></div>
   <div id="s1b" class="hid"><p>Quanti <b>giocatori CPU</b>? <small class="ref" id="cpuHint"></small></p><div id="npc" style="display:flex;flex-wrap:wrap;justify-content:center"></div><button class="alt" onclick="back('s1')">Indietro</button></div>
   <div id="s1c" class="hid"><p>Livello di difficoltà della CPU</p><button onclick="pickDiff(0)">😊 Facile</button><button onclick="pickDiff(1)">🙂 Media</button><button onclick="pickDiff(2)">😎 Difficile</button><div><button class="alt" onclick="back('s1b')">Indietro</button></div></div>
   <div id="s2" class="hid"><p>Come si chiamano i giocatori reali?</p><div id="ni"></div><button onclick="begin()">AVANTI</button><button class="alt" onclick="back('s1')">Indietro</button></div>
   <div id="s3" class="hid"><p><b>Menu principale</b><br><small class="ref">{{MENU_SUBTITLE}}</small></p>
     <div id="tp"><div class="tp-hd"><p class="mh">Scegli gli argomenti:</p>{{TOPIC_EDIT_BTN_HTML}}</div><div id="tpl" class="grid2"></div><p><small class="ref" id="tpn"></small></p></div>
     <button id="bPlayFull" class="wide btn-gold" onclick="play('full')">Scegli argomenti e avvia partita</button>
+    <button id="bSalotto" type="button" class="alt wide" onclick="openSalotto()">📱 Sala amici (QR)</button>
     <button id="bHelp" type="button" class="alt wide" onclick="openHelp('s3')">📖 Come si gioca · Regole</button>
     {{ROUND_TEST_HTML}}
     {{TOPICS_EDITOR_HTML}}

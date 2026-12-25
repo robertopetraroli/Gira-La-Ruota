@@ -2,19 +2,32 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AudioStudioModal } from './components/AudioStudioModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PlayStoreKitModal } from './components/PlayStoreKitModal';
 import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { PWAInstallButton } from './components/PWAInstallButton';
+import { SalottoControllerView } from './components/SalottoControllerView';
+import { SalottoLobbyModal } from './components/SalottoLobbyModal';
 import { VideoPromoModal } from './components/VideoPromoModal';
+import { useSalottoHost } from './hooks/useSalottoHost';
 import { shouldShowPreviewTools } from './preview_mode';
+import { extractRoomCodeFromLocation, isJoinPathname } from './shared/salotto';
 import { downloadStandaloneGameHtml, injectSavedCustomizations } from './utils/standaloneDownload';
 
 function isPrivacyPathname(): boolean {
   if (typeof window === 'undefined') return false;
   return /^\/privacy\/?$/i.test(window.location.pathname);
+}
+
+function getInitialJoinState(): { show: boolean; code: string | null } {
+  if (typeof window === 'undefined') return { show: false, code: null };
+  const code = extractRoomCodeFromLocation(window.location.pathname, window.location.search);
+  if (isJoinPathname(window.location.pathname) || code) {
+    return { show: true, code };
+  }
+  return { show: false, code: null };
 }
 
 export default function App() {
@@ -23,7 +36,10 @@ export default function App() {
   const [videoOpen, setVideoOpen] = useState(false);
   const [playStoreOpen, setPlayStoreOpen] = useState(false);
   const [showPrivacy, setShowPrivacy] = useState<boolean>(isPrivacyPathname);
+  const [joinState, setJoinState] = useState<{ show: boolean; code: string | null }>(getInitialJoinState);
   const [gameVersion, setGameVersion] = useState(0);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const salotto = useSalottoHost({ iframeRef });
   const showPreviewBar = shouldShowPreviewTools(
     import.meta.env.DEV,
     typeof window !== 'undefined' ? window.location.hostname : '',
@@ -31,7 +47,10 @@ export default function App() {
   );
 
   useEffect(() => {
-    const onPopState = () => setShowPrivacy(isPrivacyPathname());
+    const onPopState = () => {
+      setShowPrivacy(isPrivacyPathname());
+      setJoinState(getInitialJoinState());
+    };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
@@ -45,14 +64,19 @@ export default function App() {
   };
 
   const backToGameView = () => {
-    if (typeof window !== 'undefined' && isPrivacyPathname()) {
+    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
       window.history.pushState({}, '', '/');
     }
     setShowPrivacy(false);
+    setJoinState({ show: false, code: null });
   };
 
   if (showPrivacy) {
     return <PrivacyPolicyPage onBackToGame={backToGameView} />;
+  }
+
+  if (joinState.show) {
+    return <SalottoControllerView initialCode={joinState.code} onExit={backToGameView} />;
   }
 
   const handleBlobDownload = async (
@@ -197,6 +221,7 @@ export default function App() {
       <OfflineIndicator />
       <main className="relative flex-1 overflow-hidden">
         <iframe
+          ref={iframeRef}
           key={`${gameIframeSrc}-${gameVersion}`}
           src={gameIframeSrc}
           title="Gira la ruota"
@@ -204,7 +229,32 @@ export default function App() {
           allow="autoplay; fullscreen; microphone"
           allowFullScreen
         />
+        {salotto.room && !salotto.modalOpen && (
+          <button
+            type="button"
+            onClick={() => salotto.setModalOpen(true)}
+            className="fixed bottom-3 right-3 z-50 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-amber-300/70 bg-[#150f36]/95 px-3 py-2 text-xs font-extrabold text-amber-300 shadow-lg backdrop-blur transition hover:bg-[#231954]"
+            aria-label="Gestisci sala amici"
+          >
+            <span>📱 Sala {salotto.room.code}</span>
+            <span className="rounded-md bg-amber-400/20 px-1.5 py-0.5 text-[11px] text-white">
+              {salotto.room.players.filter(p => p.connected).length}
+            </span>
+          </button>
+        )}
       </main>
+      <SalottoLobbyModal
+        open={salotto.modalOpen}
+        connected={salotto.connected}
+        room={salotto.room}
+        error={salotto.error}
+        onClose={() => salotto.setModalOpen(false)}
+        onCloseRoom={salotto.closeRoom}
+        onCreateRoom={salotto.createRoom}
+        onKick={salotto.kickPlayer}
+        onSettings={salotto.updateSettings}
+        onStart={salotto.startMatch}
+      />
       {showPreviewBar && (
         <>
           <AudioStudioModal

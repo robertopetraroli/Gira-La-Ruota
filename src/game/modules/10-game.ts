@@ -298,6 +298,7 @@ function ui(): void {
   render();
   syncWheelLed();
   aiKick();
+  if (typeof salottoSync === "function") salottoSync();
 }
 
 function kb(): void {
@@ -865,6 +866,7 @@ function menu(): void {
   $("finSt").textContent = "";
   step("s3");
   tpRender();
+  if (typeof salottoSync === "function") salottoSync();
 }
 
 let FT = 0;
@@ -961,6 +963,7 @@ function fastStep(): void {
   g.used.add(t.dataset.l || "");
   tone(880, 0.06, "square", 0, 0.06);
   render();
+  if (typeof salottoSync === "function") salottoSync();
   fastGo();
 }
 

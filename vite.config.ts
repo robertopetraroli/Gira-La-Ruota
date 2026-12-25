@@ -90,7 +90,7 @@ export default defineConfig(() => {
           skipWaiting: true,
           clientsClaim: true,
           navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/assets\//, /^\/\.well-known\//, /^\/privacy\.html$/],
+          navigateFallbackDenylist: [/^\/assets\//, /^\/\.well-known\//, /^\/privacy\.html$/, /^\/api\//, /^\/ws\//],
           runtimeCaching: [
             {
               urlPattern: /\/assets\/aistudio\/Gira_la_ruota\.html$/i,

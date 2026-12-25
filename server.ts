@@ -20,6 +20,7 @@ import {
   buildAssetLinksPayload,
   parseAndNormalizeAssetLinksJson,
 } from './src/utils/playStoreKit.ts';
+import { attachSalottoWs } from './src/server/salotto.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
@@ -101,6 +102,7 @@ function getActiveApiKey(): string {
 async function startServer(): Promise<void> {
   const app = express();
   const httpServer = createServer(app);
+  attachSalottoWs(httpServer);
   app.disable('x-powered-by');
 
   app.get('/api/tts/status', (_req, res) => {
