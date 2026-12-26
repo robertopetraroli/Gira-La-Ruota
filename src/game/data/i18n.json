@@ -723,8 +723,24 @@
       "Import completed!"
     ],
     [
-      "Scegli gli argomenti e avvia la partita completa.",
-      "Choose the topics and start the full game."
+      "Scegli gli argomenti e avvia una partita completa o rapida.",
+      "Choose topics and start a full or quick match."
+    ],
+    [
+      "⚡ Partita rapida (1 round):",
+      "⚡ Quick Match (1 round):"
+    ],
+    [
+      "🎯 1 Manche",
+      "🎯 1 Round"
+    ],
+    [
+      "⏱ Round veloce",
+      "⏱ Speed Round"
+    ],
+    [
+      "Vuoi azzerare la cronologia delle frasi già giocate?",
+      "Reset the history of previously played phrases?"
     ],
     [
       "Collauda un solo round:",

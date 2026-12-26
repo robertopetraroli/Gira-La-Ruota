@@ -2,7 +2,12 @@ import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { Copy, Check, Users, X, Play, Wifi, WifiOff, Trash2, RefreshCw } from 'lucide-react';
 import type { SalottoRejoinInfo } from '../hooks/useSalottoHost';
-import { SALOTTO_MAX_PLAYERS, type SalottoRoomPublicState } from '../shared/salotto';
+import {
+  SALOTTO_GAME_MODES,
+  SALOTTO_MAX_PLAYERS,
+  type SalottoGameMode,
+  type SalottoRoomPublicState,
+} from '../shared/salotto';
 
 interface SalottoLobbyModalProps {
   open: boolean;
@@ -16,7 +21,7 @@ interface SalottoLobbyModalProps {
   onKick: (playerId: string) => void;
   onAllowRejoin: (playerId: string) => void;
   onClearRejoinInfo: () => void;
-  onSettings: (cpuCount: number, cpuDiff: 0 | 1 | 2) => void;
+  onSettings: (cpuCount: number, cpuDiff: 0 | 1 | 2, mode?: SalottoGameMode) => void;
   onStart: () => void;
 }
 
@@ -282,9 +287,31 @@ export function SalottoLobbyModal({
                   )}
                 </div>
 
-                {/* Optional CPU */}
+                {/* Mode & Optional CPU */}
                 {!isPlaying && (
-                  <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-white/5 p-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <label htmlFor="salotto-mode" className="text-xs font-bold text-slate-200">
+                        Modalità di gioco
+                      </label>
+                      <select
+                        id="salotto-mode"
+                        value={room.mode || 'full'}
+                        onChange={e => onSettings(room.cpuCount, room.cpuDiff, e.target.value as SalottoGameMode)}
+                        className="rounded-lg border border-amber-300/40 bg-[#120d2e] px-2.5 py-1.5 text-xs font-bold text-amber-200"
+                      >
+                        {SALOTTO_GAME_MODES.map(m => (
+                          <option key={m.id} value={m.id}>
+                            {m.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    {room.mode && room.mode !== 'full' && (
+                      <p className="text-[11px] leading-snug text-amber-200/90">
+                        Partita rapida: le frasi già giocate vengono evitate automaticamente.
+                      </p>
+                    )}
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <label htmlFor="salotto-cpu" className="text-xs font-bold text-slate-200">
                         Giocatori CPU aggiuntivi
@@ -303,7 +330,7 @@ export function SalottoLobbyModal({
                       </select>
                     </div>
                     {room.cpuCount > 0 && (
-                      <div className="mt-2 flex items-center justify-between gap-2">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="text-xs text-slate-300">Difficoltà CPU</span>
                         <div className="flex gap-1.5">
                           {([0, 1, 2] as const).map(d => (

@@ -140,11 +140,11 @@ export function buildVariantHtml(withImages, locked = false) {
     : '';
 
   const menuSubtitle = locked
-    ? 'Scegli gli argomenti e avvia la partita completa.'
+    ? 'Scegli gli argomenti e avvia una partita completa o rapida.'
     : 'Gioca la partita completa o collauda un solo round: a fine round si torna qui.';
   const roundTestHtml = locked
-    ? '<button id="bLb" class="alt wide" onclick="showLB()" style="margin-top:6px">🏆 Classifica generale</button><div id="lbv" class="hid"></div>'
-    : '<p class="mh">Collauda un solo round:</p><div id="rl" class="grid2"></div><div id="lbv" class="hid"></div>';
+    ? '<p class="mh">⚡ Partita rapida (1 round):</p><div id="qpl" class="grid2"></div><p class="ref" id="seenInfo" style="margin:6px 0"></p><button id="bLb" class="alt wide" onclick="showLB()" style="margin-top:6px">🏆 Classifica generale</button><div id="lbv" class="hid"></div>'
+    : '<p class="mh">Collauda un solo round:</p><div id="rl" class="grid2"></div><p class="ref" id="seenInfo" style="margin:6px 0"></p><div id="lbv" class="hid"></div>';
   const topicsEditorHtml = locked
     ? ''
     : '<button class="alt wide" onclick="togEd()">⚙ Fonti &amp; Quesiti (Live / JSON)</button><div id="edBox" class="hid"></div>';

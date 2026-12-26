@@ -237,8 +237,9 @@ function salottoHandleMsg(e: MessageEvent): void {
     try {
       endIntro();
     } catch (err) {}
+    const mode = typeof d.mode === "string" && PLAY_MODES.has(d.mode) ? d.mode : "full";
     SAVED = { n: allNames.length, ns: allNames, cp, df: diff };
-    go(allNames.length, allNames, cp, diff, "full");
+    go(allNames.length, allNames, cp, diff, mode);
     salottoSync(true);
     return;
   }

@@ -674,7 +674,7 @@ test('Modular /src/game/ sources build both HTML files deterministically with id
 
   assert.equal(byName['La_Ruota_Biblica_d926ea99.html'].html, diskWithImg, 'With-image HTML on disk is out of sync with /src/game/');
   assert.equal(byName['Gira_la_ruota.html'].html, diskPublic, 'Public locked HTML on disk is out of sync with /src/game/');
-  assert.ok(Buffer.byteLength(diskWithImg, 'utf8') < 400_000, 'Optimized with-image HTML should stay compact under 400 KB');
+  assert.ok(Buffer.byteLength(diskWithImg, 'utf8') < 410_000, 'Optimized with-image HTML should stay compact under 410 KB');
   assert.ok(Buffer.byteLength(diskPublic, 'utf8') < 360_000, 'Optimized public locked HTML should stay compact under 360 KB');
 
   for (const html of [diskWithImg, diskPublic]) {
@@ -1859,7 +1859,7 @@ test('Full phrase export includes all built-in phrases, downloads/copies reliabl
   assert.equal(phOvr[removedId].del, true);
 });
 
-test('Public locked build (Gira_la_ruota.html) omits editors & round tests, locks overrides, forces full mode, and keeps PayPal & leaderboard working', () => {
+test('Public locked build (Gira_la_ruota.html) omits editors & round tests, locks overrides, enables quick match, and keeps leaderboard working', () => {
   const pubHtml = fs.readFileSync('public/assets/aistudio/Gira_la_ruota.html', 'utf8');
   const bodyHtml = pubHtml.split('<script>')[0];
   for (const forbiddenMarkup of [
@@ -1891,7 +1891,9 @@ test('Public locked build (Gira_la_ruota.html) omits editors & round tests, lock
     assert.equal(pubHtml.includes(forbidden), false, `Public locked HTML must not include: ${forbidden}`);
   }
   assert.ok(pubHtml.includes('id="bLb"'), 'Public locked HTML must keep direct Leaderboard button');
-  assert.ok(pubHtml.includes('Scegli gli argomenti e avvia la partita completa.'), 'Public locked HTML must show locked menu subtitle');
+  assert.ok(pubHtml.includes('id="qpl"'), 'Public locked HTML must expose Quick Match (#qpl)');
+  assert.ok(pubHtml.includes('id="seenInfo"'), 'Public locked HTML must expose seen-phrase counter (#seenInfo)');
+  assert.ok(pubHtml.includes('Scegli gli argomenti e avvia una partita completa o rapida.'), 'Public locked HTML must show updated menu subtitle');
 
   // Seed localStorage tampering attempts BEFORE loading locked VM
   const { ctx, elements, storage } = loadGameVm('it', 'public/assets/aistudio/Gira_la_ruota.html');
@@ -1920,16 +1922,19 @@ test('Public locked build (Gira_la_ruota.html) omits editors & round tests, lock
   assert.equal(bib.nm.it, 'Domande bibliche');
   assert.equal(ctx.activePhrasesForTopic(bib).some((p: any) => p.id === 'cu1'), false);
 
-  // 3. play() forces mode = 'full' even if called with a single-round key
+  // 3. play() allows valid quick-match modes and rejects unknown modes back to 'full'
   vm.runInContext('SAVED = { n: 2, ns: ["Mario", "CPU 1"], cp: [false, true], df: 1 }; play("u");', ctx);
+  assert.equal(vm.runInContext('g.mode', ctx), 'u');
+  assert.equal(vm.runInContext('g.P.length', ctx), 1);
+  vm.runInContext('play("invalid_mode");', ctx);
   assert.equal(vm.runInContext('g.mode', ctx), 'full');
   assert.ok(vm.runInContext('g.P.length', ctx) >= 10);
 
   // 4. EN translation translates locked subtitle cleanly
   const { ctx: enCtx } = loadGameVm('en', 'public/assets/aistudio/Gira_la_ruota.html');
   assert.equal(
-    enCtx.TR('Scegli gli argomenti e avvia la partita completa.'),
-    'Choose the topics and start the full game.',
+    enCtx.TR('Scegli gli argomenti e avvia una partita completa o rapida.'),
+    'Choose topics and start a full or quick match.',
   );
 });
 

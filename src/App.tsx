@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AudioStudioModal } from './components/AudioStudioModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { PlayStoreFeedbackPrompt } from './components/PlayStoreFeedbackPrompt';
 import { PlayStoreKitModal } from './components/PlayStoreKitModal';
 import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { PWAInstallButton } from './components/PWAInstallButton';
@@ -244,6 +245,7 @@ export default function App() {
           allow="autoplay; fullscreen; microphone"
           allowFullScreen
         />
+        <PlayStoreFeedbackPrompt iframeRef={iframeRef} />
         {salotto.room && !salotto.modalOpen && (() => {
           const online = salotto.room.players.filter(p => p.connected).length;
           const offline = salotto.room.players.length - online;

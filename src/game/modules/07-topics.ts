@@ -214,6 +214,34 @@ function tpRender(): void {
     tpn.className = "ref";
     tpn.textContent = TR(sum + " frasi disponibili. Se i quesiti non bastano, completo con altri argomenti.");
   }
+  renderSeenInfo();
+}
+
+function renderSeenInfo(): void {
+  const el = $("seenInfo");
+  if (!el) return;
+  if (!SEL.size) { el.innerHTML = ""; return; }
+  const u = useMap();
+  const list = mkPool(SEL);
+  const tot = list.length;
+  const fresh = list.filter(p => !(u[p.id] || 0)).length;
+  const seen = tot - fresh;
+  el.innerHTML =
+    fresh + "/" + tot + " " + (LANG === "en" ? "new phrases left" : "frasi nuove rimaste") +
+    (seen > 0
+      ? ' · <a href="#" onclick="resetSeen();return false" style="color:inherit;text-decoration:underline">' +
+        (LANG === "en" ? "Reset history" : "Azzera cronologia") +
+        "</a>"
+      : "");
+}
+
+function resetSeen(): void {
+  openConfirm(
+    "Vuoi azzerare la cronologia delle frasi già giocate?",
+    () => { jSet(USEK, {}); jSet(HK, {}); tpRender(); },
+    LANG === "en" ? "YES" : "SI",
+    "NO",
+  );
 }
 
 function tpAll(): void {
@@ -298,13 +326,15 @@ const letterPresent = (vw: boolean): boolean =>
 const conPresentLeft = (): boolean => letterPresent(false);
 const vowPresentLeft = (): boolean => letterPresent(true);
 
+const PLAY_MODES = new Set(["full", "m0", "m1", "m2", "m3", "a", "e", "f", "u", "final"]);
+
 function play(m: string): void {
   if (!SAVED) return;
   if (!SEL.size) {
     tpRender();
     return;
   }
-  if (isAppLocked()) m = "full";
+  if (!PLAY_MODES.has(m)) m = "full";
   AUD();
   go(SAVED.n, SAVED.ns, SAVED.cp, SAVED.df, m);
 }

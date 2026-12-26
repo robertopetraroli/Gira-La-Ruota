@@ -5,6 +5,22 @@ export const SALOTTO_MAX_PLAYERS = 10;
 export const SALOTTO_MAX_NAME_LEN = 14;
 export const SALOTTO_MAX_SOLUTION_LEN = 120;
 
+export type SalottoGameMode = 'full' | 'm0' | 'a' | 'e' | 'f' | 'u' | 'final';
+
+export const SALOTTO_GAME_MODES: ReadonlyArray<{ id: SalottoGameMode; label: string }> = [
+  { id: 'full', label: '🏆 Partita completa' },
+  { id: 'm0', label: '🎯 1 Manche classica' },
+  { id: 'a', label: '🦁 Regno animale' },
+  { id: 'e', label: '⚡ Round Express' },
+  { id: 'f', label: '⏱ Round veloce (3 frasi)' },
+  { id: 'u', label: '🔥 Ultimo round' },
+  { id: 'final', label: '🌟 Finale' },
+];
+
+export function isValidSalottoMode(raw: unknown): raw is SalottoGameMode {
+  return typeof raw === 'string' && SALOTTO_GAME_MODES.some(m => m.id === raw);
+}
+
 export const SALOTTO_PLAYER_COLORS = [
   '#e0189a',
   '#e8930c',
@@ -71,6 +87,7 @@ export type SalottoRoomPublicState = {
   players: SalottoPlayerInfo[];
   cpuCount: number;
   cpuDiff: 0 | 1 | 2;
+  mode: SalottoGameMode;
   game: SalottoGameSnapshot | null;
 };
 
@@ -91,7 +108,7 @@ export type SalottoCommandPayload =
 export type SalottoClientMsg =
   | { type: 'host:create' }
   | { type: 'host:reconnect'; code: string; hostToken: string }
-  | { type: 'host:settings'; cpuCount?: number; cpuDiff?: number }
+  | { type: 'host:settings'; cpuCount?: number; cpuDiff?: number; mode?: SalottoGameMode }
   | { type: 'host:kick'; playerId: string }
   | { type: 'host:allowRejoin'; playerId: string }
   | { type: 'host:start' }
@@ -106,7 +123,7 @@ export type SalottoClientMsg =
 export type SalottoServerMsg =
   | { type: 'host:created'; code: string; hostToken: string; room: SalottoRoomPublicState }
   | { type: 'host:rejoinReady'; playerId: string; playerName: string; code: string; rejoinToken: string }
-  | { type: 'host:startGame'; names: string[]; cpuCount: number; cpuDiff: 0 | 1 | 2 }
+  | { type: 'host:startGame'; names: string[]; cpuCount: number; cpuDiff: 0 | 1 | 2; mode: SalottoGameMode }
   | { type: 'host:playerCmd'; seatIndex: number; playerName: string; cmd: SalottoCommandPayload }
   | { type: 'host:playerLeft'; seatIndex: number; playerName: string }
   | { type: 'player:joined'; playerId: string; clientId: string; seatIndex: number; room: SalottoRoomPublicState }

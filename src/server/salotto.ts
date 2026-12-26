@@ -5,6 +5,7 @@ import {
   canSeatExecuteCommand,
   generateRoomCode,
   isValidRoomCode,
+  isValidSalottoMode,
   normalizeRoomCode,
   SALOTTO_MAX_PLAYERS,
   SALOTTO_PLAYER_COLORS,
@@ -15,6 +16,7 @@ import {
   sanitizeRejoinToken,
   validateCommand,
   type SalottoClientMsg,
+  type SalottoGameMode,
   type SalottoGameSnapshot,
   type SalottoPlayerInfo,
   type SalottoRoomPublicState,
@@ -57,6 +59,7 @@ interface Room {
   players: RoomPlayer[];
   cpuCount: number;
   cpuDiff: 0 | 1 | 2;
+  mode: SalottoGameMode;
   game: SalottoGameSnapshot | null;
   lastActivity: number;
 }
@@ -86,6 +89,7 @@ function toPublicRoom(room: Room): SalottoRoomPublicState {
     players: room.players.map(toPublicPlayer),
     cpuCount: room.cpuCount,
     cpuDiff: room.cpuDiff,
+    mode: room.mode,
     game: room.game,
   };
 }
@@ -273,6 +277,7 @@ export function attachSalottoWs(httpServer: HttpServer): { close: () => void } {
           players: [],
           cpuCount: 0,
           cpuDiff: 1,
+          mode: 'full',
           game: null,
           lastActivity: now,
         };
@@ -433,6 +438,9 @@ export function attachSalottoWs(httpServer: HttpServer): { close: () => void } {
             if (msg.cpuDiff === 0 || msg.cpuDiff === 1 || msg.cpuDiff === 2) {
               room.cpuDiff = msg.cpuDiff;
             }
+            if (isValidSalottoMode(msg.mode)) {
+              room.mode = msg.mode;
+            }
             broadcastRoom(room);
             return;
           }
@@ -490,6 +498,7 @@ export function attachSalottoWs(httpServer: HttpServer): { close: () => void } {
               names,
               cpuCount: room.cpuCount,
               cpuDiff: room.cpuDiff,
+              mode: room.mode,
             });
             broadcastRoom(room);
             return;

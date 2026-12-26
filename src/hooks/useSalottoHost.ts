@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   SALOTTO_WS_PATH,
   type SalottoCommandPayload,
+  type SalottoGameMode,
   type SalottoGameSnapshot,
   type SalottoRoomPublicState,
   type SalottoServerMsg,
@@ -123,6 +124,7 @@ export function useSalottoHost({ iframeRef }: UseSalottoHostOptions) {
           names: msg.names,
           cpuCount: msg.cpuCount,
           cpuDiff: msg.cpuDiff,
+          mode: msg.mode,
         });
       } else if (msg.type === 'host:playerCmd') {
         postToIframe({
@@ -218,8 +220,8 @@ export function useSalottoHost({ iframeRef }: UseSalottoHostOptions) {
   }, []);
 
   const updateSettings = useCallback(
-    (cpuCount: number, cpuDiff: 0 | 1 | 2) => {
-      sendWs({ type: 'host:settings', cpuCount, cpuDiff });
+    (cpuCount: number, cpuDiff: 0 | 1 | 2, mode?: SalottoGameMode) => {
+      sendWs({ type: 'host:settings', cpuCount, cpuDiff, ...(mode ? { mode } : {}) });
     },
     [sendWs],
   );

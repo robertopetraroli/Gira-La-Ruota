@@ -245,3 +245,115 @@ test('player:leave removes seat, shifts higher seats, and notifies host and leav
     await new Promise<void>(resolve => server.close(() => resolve()));
   }
 });
+
+test('PlayStoreFeedbackPrompt targets Android/TWA context and uses official Play Store URL', async () => {
+  const { isAndroidPlayStoreContext, PLAY_STORE_DETAILS_URL } = await import(
+    './components/PlayStoreFeedbackPrompt'
+  );
+  assert.equal(
+    PLAY_STORE_DETAILS_URL,
+    'https://play.google.com/store/apps/details?id=run.cloud.giralaruota.twa',
+  );
+  assert.equal(
+    isAndroidPlayStoreContext({
+      referrer: 'android-app://run.cloud.giralaruota.twa',
+      userAgent: 'Mozilla/5.0 Android',
+      standalone: false,
+      search: '',
+    }),
+    true,
+  );
+  assert.equal(
+    isAndroidPlayStoreContext({
+      referrer: '',
+      userAgent: 'Mozilla/5.0 (Linux; Android 14)',
+      standalone: true,
+      search: '',
+    }),
+    true,
+  );
+  assert.equal(
+    isAndroidPlayStoreContext({
+      referrer: '',
+      userAgent: 'Mozilla/5.0 (Windows NT 10.0)',
+      standalone: false,
+      search: '',
+    }),
+    false,
+  );
+  assert.equal(
+    isAndroidPlayStoreContext({
+      referrer: '',
+      userAgent: 'Mozilla/5.0 (Windows NT 10.0)',
+      standalone: false,
+      search: '?feedback=1',
+    }),
+    true,
+  );
+});
+
+test('Salotto quick-match mode validator and WS settings/start forwarding', async () => {
+  const { isValidSalottoMode } = await import('./shared/salotto');
+  assert.equal(isValidSalottoMode('full'), true);
+  assert.equal(isValidSalottoMode('e'), true);
+  assert.equal(isValidSalottoMode('f'), true);
+  assert.equal(isValidSalottoMode('invalid'), false);
+
+  const http = await import('node:http');
+  const { WebSocket } = await import('ws');
+  const { attachSalottoWs } = await import('./server/salotto');
+
+  const server = http.createServer();
+  const salotto = attachSalottoWs(server);
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address() as { port: number };
+  const host = new WebSocket(`ws://127.0.0.1:${addr.port}/ws/salotto`);
+  const p1 = new WebSocket(`ws://127.0.0.1:${addr.port}/ws/salotto`);
+
+  const nextMsg = (ws: InstanceType<typeof WebSocket>, pred: (m: Record<string, unknown>) => boolean) =>
+    new Promise<Record<string, unknown>>((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error('WS timeout')), 3000);
+      const handler = (raw: Buffer) => {
+        const msg = JSON.parse(raw.toString('utf8')) as Record<string, unknown>;
+        if (pred(msg)) {
+          clearTimeout(t);
+          ws.off('message', handler);
+          resolve(msg);
+        }
+      };
+      ws.on('message', handler);
+    });
+
+  try {
+    await Promise.all([
+      new Promise<void>(r => host.once('open', r)),
+      new Promise<void>(r => p1.once('open', r)),
+    ]);
+
+    const createdP = nextMsg(host, m => m.type === 'host:created');
+    host.send(JSON.stringify({ type: 'host:create' }));
+    const created = await createdP;
+    const code = String(created.code);
+
+    const joinedP = nextMsg(p1, m => m.type === 'player:joined');
+    p1.send(JSON.stringify({ type: 'player:join', code, name: 'Elena' }));
+    await joinedP;
+
+    const stateModeP = nextMsg(
+      host,
+      m => m.type === 'room:state' && (m.room as { mode: string }).mode === 'f',
+    );
+    host.send(JSON.stringify({ type: 'host:settings', mode: 'f' }));
+    await stateModeP;
+
+    const startP = nextMsg(host, m => m.type === 'host:startGame');
+    host.send(JSON.stringify({ type: 'host:start' }));
+    const started = await startP;
+    assert.equal(started.mode, 'f');
+  } finally {
+    host.close();
+    p1.close();
+    salotto.close();
+    await new Promise<void>(resolve => server.close(() => resolve()));
+  }
+});

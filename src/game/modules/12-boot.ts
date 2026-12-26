@@ -1,6 +1,15 @@
 if (!isAppLocked() && $("rl")) {
   RL.forEach(([k, t]) => $("rl").appendChild(mkBtn(t, () => play(k))));
   $("rl").appendChild(mkBtn("🏆 Classifica generale", showLB, "alt"));
+} else if (isAppLocked() && $("qpl")) {
+  ([
+    ["m0", "🎯 1 Manche"],
+    ["a", "🦁 Regno animale"],
+    ["e", "⚡ Round Express"],
+    ["f", "⏱ Round veloce"],
+    ["u", "🔥 Ultimo round"],
+    ["final", "🌟 Finale"],
+  ] as [string, string][]).forEach(([k, t]) => $("qpl").appendChild(mkBtn(t, () => play(k), "alt")));
 }
 
 try {
